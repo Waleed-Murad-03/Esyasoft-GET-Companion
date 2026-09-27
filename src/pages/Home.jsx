@@ -82,7 +82,7 @@ export default function Home() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <ExploreCard to="/learn" image={img('workspace')} eyebrow="Learn & Work" title="Business & technology" text="Verticals, technology and where Esyasoft operates." />
           <ExploreCard to="/life#gcc" image={img('bedroom')} eyebrow="Life at the GCC" title="Where you’ll stay" text="Real photos of your accommodation and campus." />
-          <ExploreCard to="/life#essentials" image={welcomeKitImage} eyebrow="Day-one essentials" title="Welcome kit & laptop" text="Your official T-shirt, company laptop and more." />
+          <ExploreCard to="/onboarding#day-one" image={welcomeKitImage} eyebrow="Day-one essentials" title="Welcome kit & laptop" text="Your official T-shirt, company laptop and more." />
           <ExploreCard to="/life#explore-nearby" image={img('recreation')} eyebrow="Weekends" title="Beyond the campus" text="City transport and places to explore nearby." />
         </div>
       </section>

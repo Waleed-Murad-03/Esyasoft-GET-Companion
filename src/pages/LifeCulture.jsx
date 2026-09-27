@@ -2,13 +2,12 @@ import PageHeader from '../components/ui/PageHeader'
 import { SectionHeader } from '../components/ui/primitives'
 import AccommodationGallery from '../components/life/AccommodationGallery'
 import {
-  DailyLife, DayOneEssentials, ExploreNearby, GccHighlights, Guidelines, WeekendTransport,
+  DailyLife, ExploreNearby, GccHighlights, Guidelines, WeekendTransport,
 } from '../components/life/LifeSections'
 import { placesIntro } from '../data/placesData'
 
 const sections = [
   { id: 'gcc', label: 'Life at the GCC' },
-  { id: 'essentials', label: 'Day-One Essentials' },
   { id: 'daily-life', label: 'Daily Life' },
   { id: 'guidelines', label: 'Guidelines' },
   { id: 'explore-nearby', label: 'Weekends & Nearby' },
@@ -20,7 +19,7 @@ export default function LifeCulture() {
       <PageHeader
         eyebrow="Life & Culture"
         title="Life at Esyasoft"
-        description="Where you’ll live and learn, what you receive on day one, how a typical day runs, and how to make the most of your weekends."
+        description="ll’ll live and learn, what you receive on day one, how a typical day runs, and how to make the most of your weekends."
       >
         <nav aria-label="Page sections" className="mt-6 flex flex-wrap gap-2">
           {sections.map((s) => (
@@ -44,15 +43,6 @@ export default function LifeCulture() {
           />
           <GccHighlights />
           <AccommodationGallery />
-        </section>
-
-        <section id="essentials" aria-labelledby="essentials-title">
-          <SectionHeader
-            eyebrow="Day-one essentials"
-            title={<span id="essentials-title">What you receive</span>}
-            description="Your welcome kit — including the official T-shirt for Days 1–2 — and the company laptop you’ll use for training and work."
-          />
-          <DayOneEssentials />
         </section>
 
         <section id="daily-life" aria-labelledby="daily-title">

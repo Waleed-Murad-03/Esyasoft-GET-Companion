@@ -11,7 +11,7 @@ import { useProgress } from '../context/progress'
 const titles = {
   'before-you-join': ['Before you join', 'A few things to know before your first day.'],
   travel: ['Travel & arrival', 'Getting to the GCC is organised and supported — wherever you’re joining from.'],
-  'day-one': ['Day 1', 'What to expect when you arrive for your first day.'],
+  'day-one': ['Day 1', 'What to expect on your first day, and what you receive.'],
   documents: ['Documents & profile', 'Everything you’ll provide through your Zoho onboarding link. Tick items off as you go.'],
   zoho: ['Zoho setup', 'Set up your employee profile and learn how attendance, leave and holidays work.'],
   essentials: ['Workplace essentials', 'The day-to-day basics. Full details live in Life & Culture.'],

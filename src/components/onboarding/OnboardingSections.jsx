@@ -2,14 +2,14 @@ import { Link } from 'react-router-dom'
 import {
   Plane, Home as HomeIcon, Route, MapPinned, Building2, BedDouble, Flag, Globe2, MapPin, ArrowRight, Gift, Presentation,
   LayoutGrid, Clock, Shirt, Laptop, ShieldCheck, CalendarCheck2, CalendarX2, PartyPopper, Info, ArrowUpRight, Briefcase,
-  FileText, Contact,
+  FileText, Contact, Check,
 } from 'lucide-react'
 import { beforeYouJoin, dayOne } from '../../data/onboardingData'
 import { travelAudiences, arrivalJourney, travelContactIds } from '../../data/travelData'
 import { contacts } from '../../data/contacts'
 import { externalLinks } from '../../data/links'
 import { dailySchedule, dressCode } from '../../data/guidelinesData'
-import { companyLaptop } from '../../data/campusData'
+import { welcomeKitImage, welcomeKitItems, companyLaptop } from '../../data/accommodationData'
 import { useProgress } from '../../context/progress'
 import { CheckMark, IconTile, ProgressRing } from '../ui/primitives'
 
@@ -120,16 +120,17 @@ export function TravelArrival() {
 }
 
 /* ─────────────────────────── Day 1 ─────────────────────────── */
-const dayOneIcons = { kit: Gift, orientation: Presentation, zoho: LayoutGrid, time: Clock }
+const dayOneIcons = { orientation: Presentation, zoho: LayoutGrid, time: Clock }
 
 export function DayOne() {
   return (
+    <div className="space-y-5">
     <div className="card overflow-hidden">
-      <ol className="grid divide-y divide-esy-border sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
+      <ol className="grid divide-y divide-esy-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {dayOne.map((d, i) => {
           const Icon = dayOneIcons[d.id]
           return (
-            <li key={d.id} className={`p-5 ${i > 0 ? 'lg:border-l lg:border-esy-border' : ''} ${i % 2 ? 'sm:border-l sm:border-esy-border' : ''} ${i > 1 ? 'sm:border-t lg:border-t-0' : ''}`}>
+            <li key={d.id} className="p-5">
               <IconTile icon={Icon} tone={i === 0 ? 'solid' : 'green'} size="sm" />
               <p className="mt-4 text-[15px] font-semibold text-esy-dark">{d.title}</p>
               <p className="mt-1 text-sm leading-relaxed text-esy-text">{d.text}</p>
@@ -143,6 +144,64 @@ export function DayOne() {
       >
         See Day 1 in your 90-day journey <ArrowRight className="size-4" />
       </Link>
+    </div>
+    <DayOneEssentials />
+    </div>
+  )
+}
+
+/* ─────────────────────────── Day-one essentials ─────────────────────────── */
+function DayOneEssentials() {
+  return (
+    <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
+      {/* Welcome kit */}
+      <div className="card grid overflow-hidden md:grid-cols-[1.15fr_1fr]">
+        <div className="bg-white p-4 sm:p-6">
+          <img src={welcomeKitImage} alt="The Esyasoft welcome kit" loading="lazy" className="mx-auto w-full rounded-xl" />
+        </div>
+        <div className="flex flex-col justify-center border-t border-esy-border bg-esy-background/50 p-6 md:border-l md:border-t-0">
+          <div className="flex items-center gap-3">
+            <IconTile icon={Gift} tone="solid" size="sm" />
+            <h3 className="text-lg font-bold">Welcome kit</h3>
+          </div>
+          <ul className="mt-5 space-y-2.5">
+            {welcomeKitItems.map((item) => (
+              <li key={item.label} className="flex items-start gap-2.5">
+                <span className="mt-0.5 flex size-[18px] shrink-0 items-center justify-center rounded-full bg-esy-green text-white">
+                  <Check className="size-3" strokeWidth={3} aria-hidden="true" />
+                </span>
+                <span className="text-sm text-esy-charcoal">
+                  {item.label}
+                  {item.note && (
+                    <span className="ml-1.5 whitespace-nowrap rounded-full bg-esy-green-light px-1.5 py-0.5 text-[10px] font-semibold text-esy-green-dark">
+                      {item.note}
+                    </span>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Company laptop */}
+      <div className="relative flex flex-col overflow-hidden rounded-2xl bg-esy-dark p-7 text-white">
+        <div className="grid-motif pointer-events-none absolute inset-0" />
+        <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-esy-green/25 blur-3xl" />
+        <div className="relative mx-auto mt-2 w-full max-w-[260px]" aria-hidden="true">
+          <div className="rounded-t-xl border border-white/15 bg-white/[0.06] p-2.5">
+            <div className="grid aspect-[16/10] place-items-center rounded-md bg-gradient-to-br from-esy-green/40 to-esy-green/5">
+              <Laptop className="size-12 text-white/85" strokeWidth={1.25} />
+            </div>
+          </div>
+          <div className="mx-[-8%] h-3 rounded-b-xl border border-t-0 border-white/15 bg-white/10" />
+        </div>
+        <div className="relative mt-auto pt-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-esy-green-accent">Provided</p>
+          <h3 className="mt-1 text-xl font-bold text-white">{companyLaptop.title}</h3>
+          <p className="mt-1.5 text-sm leading-relaxed text-white/70">{companyLaptop.text}</p>
+        </div>
+      </div>
     </div>
   )
 }
@@ -238,11 +297,10 @@ export function WorkplaceEssentials() {
   const items = [
     { icon: Clock, title: 'Timings', text: `Sessions start at ${dailySchedule.start}, ${dailySchedule.workingDays}.`, to: '/life#daily-life' },
     { icon: Shirt, title: 'Dress code', text: `${dressCode[0].what} on ${dressCode[0].when}, then ${dressCode[1].what.toLowerCase()}.`, to: '/life#daily-life' },
-    { icon: Laptop, title: companyLaptop.title, text: companyLaptop.text, to: '/life#essentials' },
     { icon: ShieldCheck, title: 'Campus guidelines', text: 'Sign-out, return timings, overnight stays and conduct.', to: '/life#guidelines' },
   ]
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-3 sm:grid-cols-3">
       {items.map((it) => (
         <Link key={it.title} to={it.to} className="group card card-hover flex flex-col p-5">
           <IconTile icon={it.icon} tone="green" size="sm" />
