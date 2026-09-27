@@ -2,5 +2,7 @@ node_modules
 dist
 *.local
 
-
-
+# Secrets — never commit
+.env
+.env.*
+!.env.example

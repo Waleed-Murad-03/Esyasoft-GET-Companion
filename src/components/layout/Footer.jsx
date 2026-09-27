@@ -13,8 +13,8 @@ export default function Footer() {
             <img src={logo} alt="Esyasoft" className="h-9 w-auto" />
           </div>
           <p className="mt-5 max-w-sm text-sm leading-relaxed">
-            Joining a new company can be overwhelming. The GET Companion gives every Graduate Engineer Trainee one place to
-            understand today, what comes next, what they are learning and where to get help.
+            Joining a new company can be overwhelming. The GET Companion guides every Graduate Engineer Trainee from arrival and onboarding through their first 90 days — today, what comes
+            next, where Esyasoft operates, life at the GCC and where to get trusted help.
           </p>
         </div>
         <div>
@@ -32,10 +32,10 @@ export default function Footer() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/40">Need help?</p>
           <ul className="mt-4 space-y-2.5 text-sm">
-            <li><Link to="/resources#ask-hr" className="transition hover:text-esy-green-accent">Ask HR Assistant</Link></li>
-            <li><Link to="/resources#support" className="transition hover:text-esy-green-accent">Support Directory</Link></li>
-            <li><Link to="/resources#faq" className="transition hover:text-esy-green-accent">FAQ</Link></li>
-            <li><Link to="/life#guidelines" className="transition hover:text-esy-green-accent">Workplace Guidelines</Link></li>
+            <li><Link to="/onboarding" className="transition hover:text-esy-green-accent">Onboarding guide</Link></li>
+            <li><Link to="/resources#contacts" className="transition hover:text-esy-green-accent">Who to Contact</Link></li>
+            <li><Link to="/resources#benefits" className="transition hover:text-esy-green-accent">Benefits</Link></li>
+            <li><Link to="/life#guidelines" className="transition hover:text-esy-green-accent">Campus Guidelines</Link></li>
           </ul>
         </div>
       </div>

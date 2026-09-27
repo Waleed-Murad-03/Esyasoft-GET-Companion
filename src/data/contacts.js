@@ -1,64 +1,34 @@
-import { HeartHandshake, GraduationCap, Laptop, Building, UserRoundCheck, Siren } from 'lucide-react'
-
 /**
- * Support directory.
- * Actual contact details have NOT been provided. Fill in `email`, `phone`
- * or `channel` for each team — anything left `null` shows "To be configured".
+ * Who to contact — from the official contact reference.
+ * The reference shows Email / Call actions but not the addresses or numbers themselves.
+ * Paste the real values into `email` / `phone` to activate the buttons.
  */
-export const supportContacts = [
+export const contacts = [
   {
-    id: 'hr',
-    title: 'HR & Onboarding',
-    icon: HeartHandshake,
-    helpsWith: ['Zoho onboarding & profile', 'Attendance, leave & holidays', 'Benefits & payroll queries'],
+    id: 'chiranth',
+    area: 'Travel & Logistics',
+    name: 'Chiranth AR Hegde',
+    role: 'Travel & Logistics Specialist',
+    description: 'Travel and logistics queries related to reaching the Mangalore training centre.',
     email: null,
     phone: null,
-    channel: null,
   },
   {
-    id: 'training',
-    title: 'Training / Programme',
-    icon: GraduationCap,
-    helpsWith: ['Session schedules & agendas', 'Learning materials', 'Programme activities'],
+    id: 'anneyappa',
+    area: 'Travel & Logistics',
+    name: 'Anneyappa P',
+    role: 'Logistics Coordinator',
+    description: 'Travel and logistics queries.',
     email: null,
     phone: null,
-    channel: null,
   },
   {
-    id: 'it',
-    title: 'IT & Laptop',
-    icon: Laptop,
-    helpsWith: ['Company laptop issues', 'Accounts & access', 'Network & software'],
+    id: 'prabhu',
+    area: 'HR / Policies',
+    name: 'Prabhu D',
+    role: 'HR & Program Manager',
+    description: 'HR policies and process-related queries after the training program starts.',
     email: null,
     phone: null,
-    channel: null,
-  },
-  {
-    id: 'facility',
-    title: 'Building / Facility Support',
-    icon: Building,
-    helpsWith: ['Accommodation & room issues', 'Cafeteria & common areas', 'Maintenance requests'],
-    email: null,
-    phone: null,
-    channel: null,
-  },
-  {
-    id: 'manager',
-    title: 'Manager / Mentor',
-    icon: UserRoundCheck,
-    helpsWith: ['Day-to-day guidance', 'Overnight stay notifications', 'Learning & career questions'],
-    email: null,
-    phone: null,
-    channel: null,
-  },
-  {
-    id: 'emergency',
-    title: 'Emergency Assistance',
-    icon: Siren,
-    emphasis: true,
-    helpsWith: ['Medical or safety emergencies', 'Alert on-site staff immediately', 'India national emergency number: 112'],
-    email: null,
-    phone: null,
-    channel: null,
   },
 ]

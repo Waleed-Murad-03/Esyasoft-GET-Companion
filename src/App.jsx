@@ -1,11 +1,16 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import Layout from './components/layout/Layout'
 import { ProgressProvider } from './context/ProgressContext'
 import Home from './pages/Home'
-import Journey from './pages/Journey'
-import LearnWork from './pages/LearnWork'
-import LifeCulture from './pages/LifeCulture'
-import Resources from './pages/Resources'
+
+// Secondary pages load on demand (keeps the first load light; the map data only loads on Learn & Work).
+const Journey = lazy(() => import('./pages/Journey'))
+const Onboarding = lazy(() => import('./pages/Onboarding'))
+const LearnWork = lazy(() => import('./pages/LearnWork'))
+const LifeCulture = lazy(() => import('./pages/LifeCulture'))
+const Resources = lazy(() => import('./pages/Resources'))
+const page = (el) => <Suspense fallback={<div className="min-h-[60vh]" />}>{el}</Suspense>
 
 function NotFound() {
   return (
@@ -26,10 +31,11 @@ export default function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Home />} />
-            <Route path="journey" element={<Journey />} />
-            <Route path="learn" element={<LearnWork />} />
-            <Route path="life" element={<LifeCulture />} />
-            <Route path="resources" element={<Resources />} />
+            <Route path="journey" element={page(<Journey />)} />
+            <Route path="onboarding" element={page(<Onboarding />)} />
+            <Route path="learn" element={page(<LearnWork />)} />
+            <Route path="life" element={page(<LifeCulture />)} />
+            <Route path="resources" element={page(<Resources />)} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

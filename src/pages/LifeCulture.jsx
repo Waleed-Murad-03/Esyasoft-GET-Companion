@@ -2,16 +2,16 @@ import PageHeader from '../components/ui/PageHeader'
 import { SectionHeader } from '../components/ui/primitives'
 import AccommodationGallery from '../components/life/AccommodationGallery'
 import {
-  DailyLife, GccHighlights, Guidelines, NetworkSection, ValuesSection, WelcomeKit,
+  DailyLife, DayOneEssentials, ExploreNearby, GccHighlights, Guidelines, WeekendTransport,
 } from '../components/life/LifeSections'
+import { placesIntro } from '../data/placesData'
 
 const sections = [
   { id: 'gcc', label: 'Life at the GCC' },
-  { id: 'welcome-kit', label: 'Welcome Kit' },
+  { id: 'essentials', label: 'Day-One Essentials' },
   { id: 'daily-life', label: 'Daily Life' },
   { id: 'guidelines', label: 'Guidelines' },
-  { id: 'culture', label: 'Culture' },
-  { id: 'network', label: 'Network' },
+  { id: 'explore-nearby', label: 'Weekends & Nearby' },
 ]
 
 export default function LifeCulture() {
@@ -20,7 +20,7 @@ export default function LifeCulture() {
       <PageHeader
         eyebrow="Life & Culture"
         title="Life at Esyasoft"
-        description="Where you’ll live and learn, how a typical day runs, the guidelines to know, and the culture and people you’ll grow with."
+        description="Where you’ll live and learn, what you receive on day one, how a typical day runs, and how to make the most of your weekends."
       >
         <nav aria-label="Page sections" className="mt-6 flex flex-wrap gap-2">
           {sections.map((s) => (
@@ -46,8 +46,13 @@ export default function LifeCulture() {
           <AccommodationGallery />
         </section>
 
-        <section id="welcome-kit" aria-label="Welcome kit">
-          <WelcomeKit />
+        <section id="essentials" aria-labelledby="essentials-title">
+          <SectionHeader
+            eyebrow="Day-one essentials"
+            title={<span id="essentials-title">What you receive</span>}
+            description="Your welcome kit — including the official T-shirt for Days 1–2 — and the company laptop you’ll use for training and work."
+          />
+          <DayOneEssentials />
         </section>
 
         <section id="daily-life" aria-labelledby="daily-title">
@@ -68,23 +73,14 @@ export default function LifeCulture() {
           <Guidelines />
         </section>
 
-        <section id="culture" aria-labelledby="culture-title">
+        <section id="explore-nearby" aria-labelledby="nearby-title" className="space-y-8">
           <SectionHeader
-            align="center"
-            eyebrow="Our culture"
-            title={<span id="culture-title">Explore. Grow. Prosper.</span>}
-            description="A people-first culture built on respect, collaboration and continuous learning."
+            eyebrow={placesIntro.title}
+            title={<span id="nearby-title">Make the most of your weekends.</span>}
+            description={`${placesIntro.subtitle}.`}
           />
-          <ValuesSection />
-        </section>
-
-        <section id="network" aria-labelledby="network-title">
-          <SectionHeader
-            eyebrow="People"
-            title={<span id="network-title">Your network</span>}
-            description="You won’t navigate the programme alone. These are the people and moments that will shape your journey."
-          />
-          <NetworkSection />
+          <WeekendTransport />
+          <ExploreNearby />
         </section>
       </div>
     </>

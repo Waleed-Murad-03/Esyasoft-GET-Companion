@@ -1,19 +1,18 @@
+import { MapPin } from 'lucide-react'
 import DayCard from './DayCard'
-import { weekThemes } from '../../data/calendarData'
-import { formatShort } from '../../lib/dates'
-import { STATUS_META, SPECIAL_META, LEGEND } from './status'
+import { journeyStages } from '../../data/journeyData'
+import { formatShort, parseISO } from '../../lib/dates'
+import { LEGEND } from './status'
 
-function chunkWeeks(days) {
-  const weeks = []
-  for (let i = 0; i < days.length; i += 7) weeks.push(days.slice(i, i + 7))
-  return weeks
-}
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+const isActivity = (d) => d.type === 'session' || d.type === 'event'
+/** Monday-based weekday index (0 = Mon … 6 = Sun). */
+const mondayIndex = (iso) => (parseISO(iso).getDay() + 6) % 7
 
 export function Legend() {
-  const items = [...LEGEND.map((k) => ({ key: k, ...STATUS_META[k] })), { key: 'special', ...SPECIAL_META }]
   return (
     <ul className="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Legend">
-      {items.map((it) => (
+      {LEGEND.map((it) => (
         <li key={it.key} className="flex items-center gap-2 text-xs font-medium text-esy-text">
           <span className={`size-3.5 rounded-[4px] border ${it.swatch}`} aria-hidden="true" />
           {it.label}
@@ -23,77 +22,131 @@ export function Legend() {
   )
 }
 
-/** The 30-day journey, grouped into weeks so it reads as a path, not a month grid. */
-export default function CalendarGrid({ days, onSelect }) {
-  const weeks = chunkWeeks(days)
+/** Segmented control for the three 30-day stages. */
+export function StageSelector({ days, selected, onSelect, currentDay, phase }) {
   return (
-    <div className="space-y-8">
-      {weeks.map((week, wi) => {
-        const theme = weekThemes[wi]?.theme
-        const hasToday = week.some((d) => d.status === 'today')
-        const activities = week.filter((d) => d.type === 'session' || d.type === 'event')
-        const done = activities.filter((d) => d.isDone).length
+    <div role="tablist" aria-label="Journey stages" className="grid gap-3 md:grid-cols-3">
+      {journeyStages.map((stage) => {
+        const stageDays = days.filter((d) => d.day >= stage.from && d.day <= stage.to)
+        const acts = stageDays.filter(isActivity)
+        const done = acts.filter((d) => d.isDone).length
+        const confirmed = acts.filter((d) => !d.contentPending).length
+        const isSelected = selected === stage.id
+        const isCurrent = phase === 'during' && currentDay >= stage.from && currentDay <= stage.to
+        const pct = acts.length ? Math.round((done / acts.length) * 100) : 0
         return (
-          <section key={wi} aria-labelledby={`week-${wi + 1}`} className="relative">
-            <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span
-                className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] ${
-                  hasToday ? 'bg-esy-green text-white' : 'bg-esy-dark text-white'
-                }`}
-              >
-                Week {wi + 1}
-              </span>
-              <h3 id={`week-${wi + 1}`} className="text-[15px] font-semibold text-esy-dark">
-                {theme}
-              </h3>
-              <span className="text-xs text-esy-muted">
-                {formatShort(week[0].date)} – {formatShort(week[week.length - 1].date)}
-              </span>
-              {activities.length > 0 && (
-                <span className="ml-auto text-xs font-medium text-esy-muted tabular-nums">
-                  {done}/{activities.length} completed
+          <button
+            key={stage.id}
+            type="button"
+            role="tab"
+            aria-selected={isSelected}
+            aria-controls="stage-panel"
+            onClick={() => onSelect(stage.id)}
+            className={`group relative overflow-hidden rounded-2xl border p-5 text-left transition duration-200 ${
+              isSelected
+                ? 'border-esy-dark bg-esy-dark text-white shadow-lift'
+                : 'border-esy-border bg-white hover:-translate-y-0.5 hover:border-esy-green/40 hover:shadow-lift'
+            }`}
+          >
+            {isSelected && <span className="grid-motif pointer-events-none absolute inset-0" aria-hidden="true" />}
+            <div className="relative flex items-start justify-between gap-3">
+              <div>
+                <p className={`text-xs font-semibold tabular-nums ${isSelected ? 'text-white/60' : 'text-esy-muted'}`}>
+                  Days {stage.from}–{stage.to}
+                </p>
+                <p className={`mt-1 text-lg font-extrabold uppercase tracking-wide ${isSelected ? 'text-white' : 'text-esy-dark'}`}>
+                  {stage.label}
+                </p>
+              </div>
+              {isCurrent && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-esy-green px-2 py-0.5 text-[11px] font-semibold text-white">
+                  <MapPin className="size-3" aria-hidden="true" /> You are here
                 </span>
               )}
             </div>
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
-              {week.map((d) => (
-                <DayCard key={d.day} entry={d} onSelect={onSelect} />
-              ))}
+            <p className={`relative mt-2 text-[13px] leading-snug ${isSelected ? 'text-white/70' : 'text-esy-text'}`}>{stage.description}</p>
+            <div className="relative mt-4">
+              <div className={`h-1 overflow-hidden rounded-full ${isSelected ? 'bg-white/15' : 'bg-esy-green-light/70'}`}>
+                <div className="h-full rounded-full bg-esy-green transition-[width] duration-700" style={{ width: `${pct}%` }} />
+              </div>
+              <p className={`mt-2 flex justify-between text-[11px] font-medium tabular-nums ${isSelected ? 'text-white/55' : 'text-esy-muted'}`}>
+                <span>
+                  {done}/{acts.length} completed
+                </span>
+                <span>{confirmed ? `${confirmed} confirmed sessions` : 'Details coming soon'}</span>
+              </p>
             </div>
-          </section>
+          </button>
         )
       })}
     </div>
   )
 }
 
-/** Compact 30-segment strip: the whole month at a glance. */
-export function JourneyStrip({ days, onSelect }) {
+/**
+ * Calendar for one stage: rows are real Mon–Sun weeks, so weekdays line up.
+ * Blank cells pad weeks that start/end outside the stage (desktop only).
+ */
+export function StageCalendar({ days, stage, onSelect, highlightDay }) {
+  const stageDays = days.filter((d) => d.day >= stage.from && d.day <= stage.to)
+  const weeks = []
+  let current = []
+  stageDays.forEach((d, i) => {
+    if (i === 0) for (let k = 0; k < mondayIndex(d.date); k++) current.push(null)
+    current.push(d)
+    if (mondayIndex(d.date) === 6) {
+      weeks.push(current)
+      current = []
+    }
+  })
+  if (current.length) weeks.push(current)
+
   return (
-    <div className="flex h-9 items-stretch gap-[3px]" role="list" aria-label="30-day overview">
-      {days.map((d) => {
-        const cls = {
-          today: 'bg-esy-green ring-2 ring-esy-green/30 ring-offset-2 ring-offset-white flex-[1.8]',
-          completed: 'bg-esy-green-accent/70',
-          upcoming: 'bg-esy-border',
-          pending: 'bg-white border border-dashed border-esy-muted',
-          weekend: 'hatch bg-esy-background border border-esy-border/70',
-          holiday: 'bg-esy-background border border-dashed border-esy-charcoal/40',
-        }[d.status]
+    <div id="stage-panel" role="tabpanel" className="space-y-7">
+      <div className="hidden grid-cols-[104px_repeat(7,minmax(0,1fr))] gap-2.5 lg:grid" aria-hidden="true">
+        <span />
+        {WEEKDAYS.map((w) => (
+          <span key={w} className="text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-esy-muted">
+            {w}
+          </span>
+        ))}
+      </div>
+      {weeks.map((week) => {
+        const real = week.filter(Boolean)
+        const first = real[0]
+        const last = real[real.length - 1]
+        const weekNo = Math.ceil(first.day / 7)
+        const hasToday = real.some((d) => d.status === 'today')
+        const acts = real.filter(isActivity)
         return (
-          <button
-            key={d.day}
-            type="button"
-            role="listitem"
-            onClick={() => onSelect(d)}
-            title={`Day ${d.day} · ${d.short}`}
-            aria-label={`Day ${d.day}: ${d.short}`}
-            className={`relative flex-1 rounded-[5px] transition hover:opacity-80 ${cls}`}
-          >
-            {d.isSpecial && d.status !== 'today' && (
-              <span className="absolute inset-x-0 top-0 h-[3px] rounded-t-[5px] bg-esy-dark" aria-hidden="true" />
-            )}
-          </button>
+          <section key={first.day} aria-label={`Programme week ${weekNo}`} className="lg:grid lg:grid-cols-[104px_1fr] lg:gap-2.5">
+            <div className="mb-2.5 flex items-center gap-3 lg:mb-0 lg:flex-col lg:items-start lg:justify-center lg:gap-1">
+              <span
+                className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] ${
+                  hasToday ? 'bg-esy-green text-white' : 'bg-esy-dark text-white'
+                }`}
+              >
+                Week {weekNo}
+              </span>
+              <span className="whitespace-nowrap text-xs text-esy-muted">
+                {formatShort(first.date)} – {formatShort(last.date)}
+              </span>
+              {acts.length > 0 && (
+                <span className="ml-auto text-xs font-medium tabular-nums text-esy-muted lg:ml-0">
+                  {acts.filter((d) => d.isDone).length}/{acts.length} done
+                </span>
+              )}
+            </div>
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+              {week.map((d, i) =>
+                d ? (
+                  <DayCard key={d.day} entry={d} onSelect={onSelect} highlight={highlightDay === d.day} />
+                ) : (
+                  <span key={`pad-${i}`} className="hidden rounded-2xl border border-dashed border-esy-border/60 lg:block" aria-hidden="true" />
+                ),
+              )}
+            </div>
+          </section>
         )
       })}
     </div>

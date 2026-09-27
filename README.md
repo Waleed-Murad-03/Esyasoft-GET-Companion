@@ -1,51 +1,47 @@
 # Esyasoft GET Companion
 
-**Your First 30 Days at Esyasoft**: a frontend-only onboarding companion for Graduate Engineer Trainees.
+**Your First 90 Days at Esyasoft** — a companion that guides Graduate Engineer Trainees from arrival and onboarding through their first 90 days.
 
-Built with React, Vite, Tailwind CSS v4, React Router and Lucide icons. Progress is saved in `localStorage`.
+Built with React, Vite, Tailwind CSS v4 and React Router, plus a small server-side endpoint for the AI assistant.
+
+## Run it
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build → dist/
-npm run preview  # serve the production build
+cp .env.example .env   # then add your OPENAI_API_KEY
+npm run dev            # http://localhost:5173 (includes /api/chat)
+npm run build          # production build → dist/
+npm start              # serve dist/ + /api on http://localhost:4173
 ```
 
-## Presenting (suggested 3-minute path)
+## The assistant (secure setup)
 
-**Home → My 30 Days → Learn & Work → Life & Culture (Life at the GCC) → Resources**
+- The browser only calls this app's own `POST /api/chat`. **Only the server talks to OpenAI.**
+- `OPENAI_API_KEY` and `OPENAI_MODEL` (default `gpt-4.1-mini`) are read from `.env` on the server. Never prefix them with `VITE_`. `.env` is git-ignored.
+- It answers **only** Esyasoft / GET questions, using knowledge built from the same `src/data/*.js` files the UI renders, plus `shared/companyKnowledge.json`. Out-of-scope questions get no reply.
+- Without a key, the assistant shows an "unavailable" state and everything else keeps working.
+- Code: `server/chat.js` (handler, scope, rate limiting), `server/knowledge.js` (knowledge builder), `src/components/assistant/ChatWidget.jsx` (UI).
 
-"Today" follows the real date. To preview a specific day, add `?date=YYYY-MM-DD` to any URL. For example, `/?date=2026-09-18` shows *Project Management & Agile Practices* as today, with *BESS & Communication Tech* next. A slim banner shows while a preview date is active, and **Use real date** turns it off. You can also set `demoDate` in `src/config/programme.js`.
+## Presenting
 
-To clear saved progress, use **Resources → Progress & Check-Ins → Reset saved progress**.
+Suggested path: **Home → My 90 Days → Onboarding → Learn & Work (map) → Life & Culture → Resources**, with the assistant open at any point.
 
-## Editing content
+Add `?date=YYYY-MM-DD` to any URL to preview a specific day. For example, `/?date=2026-09-18` shows *Project Management & Agile Practices* as today. **Use real date** in the banner turns the preview off.
 
-All content lives in `src/data/`. Components don't need to change.
+## Editing content (`src/data/`)
 
 | File | Contents |
 | --- | --- |
-| `calendarData.js` | The 30 days: titles, speakers, categories, prep, week themes, programme phases |
-| `companyData.js` | Business verticals, impact stats, learning journey |
-| `technologyData.js` | Technology landscape |
-| `cultureData.js` | Values (Explore / Grow / Prosper), themes, network roles |
-| `guidelinesData.js` | Daily schedule, dress code, campus conduct |
-| `accommodationData.js` | GCC and accommodation photos with captions, welcome-kit items |
-| `onboardingData.js` | Getting Started checklist and check-ins |
-| `faqData.js` | FAQ entries (these also power the Ask HR Assistant) |
-| `benefitsData.js` | Benefits |
-| `contacts.js` | Support directory. **Add real contact details here** |
-| `links.js` | Zoho and other system links. **Add real URLs here** |
+| `journeyData.js` | `PROGRAM_START_DATE`, 3 stages, confirmed sessions (keyed by date), holidays. Unlisted weekdays show "Details coming soon". |
+| `onboardingData.js` | Onboarding steps, Day 1, documents & Zoho checklist, check-ins |
+| `travelData.js` | Travel & arrival (India / international) |
+| `contacts.js` | Who to contact. **Add emails and phone numbers here** to activate the buttons. |
+| `benefitsData.js` | Salary, Health Insurance, Parents Insurance, NPS |
+| `campusData.js` | GCC facts, gallery captions, welcome kit, company laptop |
+| `placesData.js` | Places to explore nearby, weekend city transport |
+| `locationsData.js` | Esyasoft locations for the map |
+| `guidelinesData.js` | Daily schedule, dress code, campus rules |
+| `companyData.js` / `technologyData.js` | Verticals, impact, learning journey, technology landscape |
+| `links.js` | Zoho links (`null` shows "Link to be configured") and quick actions |
 
-Brand colours are defined once as tokens in `src/index.css` (`@theme`). The primary green is `#5D9A1B`.
-
-### Placeholders to fill in
-
-- **Links** (`links.js`): Zoho URLs are `null` and show "Link to be configured".
-- **Contacts** (`contacts.js`): email, phone and channel are `null` and show "Contact details to be configured".
-- **Day 1 date**: Day 1 is assumed to be **Mon 7 Sep 2026**, which allows two orientation days before the first known session on 9 Sep. Adjust the dates in `calendarData.js` if this is wrong.
-- **Generic days** (`confirmed: false`) use safe labels such as *Domain Learning* or *Technical Foundation* until the Training Team shares the agenda.
-
-### Ask HR Assistant
-
-`src/services/hrAssistant.js` matches questions against the local FAQ. It is not an AI service. To connect a backend, replace `askHR()` with an API call that returns the same shape: `{ answer, source, related, matched }`.
+To add Days 31–90 content, add entries to `programmeSessions` in `journeyData.js` using the date as the key. The UI and the assistant pick them up automatically.

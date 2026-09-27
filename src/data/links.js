@@ -1,8 +1,8 @@
-import { LayoutGrid, CalendarCheck2, MessagesSquare, Laptop, Building, CalendarDays } from 'lucide-react'
+import { LayoutGrid, CalendarCheck2, Sparkles, ClipboardList, Contact, CalendarDays } from 'lucide-react'
 
 /**
- * External / internal system links.
- * Internal URLs have NOT been provided — they are intentionally left as `null`.
+ * External system links.
+ * Internal URLs have NOT been provided — they are intentionally `null`.
  * Paste the real URL to activate a link; `null` renders as "Link to be configured".
  */
 export const externalLinks = {
@@ -11,52 +11,24 @@ export const externalLinks = {
   zohoHolidayCalendar: null,
 }
 
+/** Tools listed on the Resources page. */
+export const tools = [
+  { id: 'zoho', label: 'Zoho People', description: 'Employee profile and onboarding', href: externalLinks.zoho },
+  { id: 'attendance', label: 'Attendance & Leave', description: 'Apply for and track leave in Zoho', href: externalLinks.zohoAttendanceLeave },
+  { id: 'holidays', label: 'Holiday calendar', description: 'Official holiday list in Zoho', href: externalLinks.zohoHolidayCalendar },
+]
+
 /**
  * Home › Quick actions.
- * - `to`   → in-app route (always works)
- * - `href` → external link (null = not configured yet)
+ * - `to`     → in-app route
+ * - `href`   → external link (null = not configured yet)
+ * - `action` → 'open-chat' opens the global assistant
  */
 export const quickActions = [
-  {
-    id: 'zoho',
-    label: 'Zoho',
-    description: 'Profile & onboarding',
-    icon: LayoutGrid,
-    href: externalLinks.zoho,
-  },
-  {
-    id: 'attendance',
-    label: 'Attendance & Leave',
-    description: 'Managed through Zoho',
-    icon: CalendarCheck2,
-    href: externalLinks.zohoAttendanceLeave,
-  },
-  {
-    id: 'ask-hr',
-    label: 'Ask HR',
-    description: 'Instant answers from the FAQ',
-    icon: MessagesSquare,
-    to: '/resources#ask-hr',
-  },
-  {
-    id: 'it',
-    label: 'IT Support',
-    description: 'Laptop & access issues',
-    icon: Laptop,
-    to: '/resources#support',
-  },
-  {
-    id: 'facility',
-    label: 'Facility Support',
-    description: 'Building & accommodation',
-    icon: Building,
-    to: '/resources#support',
-  },
-  {
-    id: 'calendar',
-    label: 'View Calendar',
-    description: 'Your first 30 days',
-    icon: CalendarDays,
-    to: '/journey',
-  },
+  { id: 'zoho', label: 'Zoho', description: 'Profile & onboarding', icon: LayoutGrid, href: externalLinks.zoho },
+  { id: 'attendance', label: 'Attendance & Leave', description: 'Managed through Zoho', icon: CalendarCheck2, href: externalLinks.zohoAttendanceLeave },
+  { id: 'assistant', label: 'Ask the Companion', description: 'Instant answers about the GET programme', icon: Sparkles, action: 'open-chat' },
+  { id: 'onboarding', label: 'Onboarding', description: 'Documents, Zoho & arrival', icon: ClipboardList, to: '/onboarding' },
+  { id: 'contacts', label: 'Who to Contact', description: 'Travel, logistics & HR', icon: Contact, to: '/resources#contacts' },
+  { id: 'calendar', label: 'View Calendar', description: 'Your first 90 days', icon: CalendarDays, to: '/journey' },
 ]

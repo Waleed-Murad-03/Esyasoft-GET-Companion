@@ -125,6 +125,14 @@
   background-image: repeating-linear-gradient(135deg, rgba(61,63,58,0.05) 0 6px, transparent 6px 12px);
 }
 
+/* Weekend bus gently travelling along its route */
+@keyframes bus-drive {
+  0% { left: 0; }
+  50% { left: calc(100% - 2.5rem); }
+  100% { left: 0; }
+}
+.bus-drive { left: 0; animation: bus-drive 7s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

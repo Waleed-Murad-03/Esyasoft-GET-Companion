@@ -4,7 +4,17 @@ import {
   X, ChevronLeft, ChevronRight, CalendarDays, Tag, Mic2, ListChecks, ArrowUpRight, Check, Info, Sparkles, RotateCcw,
 } from 'lucide-react'
 import { formatLong } from '../../lib/dates'
-import { CATEGORY_STYLES } from '../../data/calendarData'
+import { stageForDay, PROGRAM_TOTAL_DAYS } from '../../data/journeyData'
+
+const CATEGORY_STYLES = {
+  'Leadership Orientation': 'bg-esy-dark text-white',
+  'HR & Culture Orientation': 'bg-esy-dark text-white',
+  'Domain Foundation': 'bg-esy-green-light text-esy-green-dark',
+  'Business Capability Development': 'bg-[#EEF0EA] text-esy-charcoal',
+  'To be confirmed': 'bg-white text-esy-muted border border-dashed border-esy-green/50',
+  'Weekend / Off': 'bg-white text-esy-muted border border-esy-border',
+  Holiday: 'bg-white text-esy-muted border border-esy-border',
+}
 import { STATUS_META, SPECIAL_META } from './status'
 import { useProgress } from '../../context/progress'
 
@@ -104,7 +114,7 @@ export default function DayDetailsDrawer({ entry, onClose, onPrev, onNext, hasPr
           <div className="grid-motif pointer-events-none absolute inset-0" />
           <div className="relative flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">
-              Day {entry.day} of 30
+              Day {entry.day} of {PROGRAM_TOTAL_DAYS} · {stageForDay(entry.day).label}
             </span>
             <div className="flex items-center gap-1">
               <button
@@ -137,7 +147,7 @@ export default function DayDetailsDrawer({ entry, onClose, onPrev, onNext, hasPr
             </div>
           </div>
           <h2 id="drawer-title" className="relative mt-6 text-2xl font-bold leading-tight text-white">
-            {entry.title}
+            {entry.fullTitle}
           </h2>
           <div className="relative mt-4 flex flex-wrap items-center gap-2">
             <StatusBadge status={entry.status} />
@@ -161,15 +171,15 @@ export default function DayDetailsDrawer({ entry, onClose, onPrev, onNext, hasPr
 
           <div className="rounded-2xl border border-esy-border bg-esy-background/60 p-4">
             <p className="text-[15px] leading-relaxed text-esy-text">{entry.description}</p>
-            {!entry.confirmed && isActivity && (
+            {entry.contentPending && (
               <p className="mt-3 flex items-start gap-2 text-xs text-esy-muted">
                 <Info className="mt-px size-3.5 shrink-0" aria-hidden="true" />
-                Placeholder — detailed agenda to be shared by the Training Team.
+                Details coming soon — this day will be updated once the programme agenda is confirmed.
               </p>
             )}
           </div>
 
-          {isActivity && (
+          {isActivity && !entry.contentPending && (
             <Row icon={Mic2} label={entry.speakers.length > 1 ? 'Speakers' : 'Speaker'}>
               {entry.speakers.length ? (
                 <ul className="flex flex-wrap gap-2">

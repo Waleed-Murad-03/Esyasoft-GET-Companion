@@ -1,15 +1,13 @@
+import { Sparkles } from 'lucide-react'
 import PageHeader from '../components/ui/PageHeader'
 import { SectionHeader } from '../components/ui/primitives'
-import HRAssistant from '../components/resources/HRAssistant'
-import FAQ from '../components/resources/FAQ'
-import { Benefits, CheckIns, SupportDirectory, ZohoSection } from '../components/resources/ResourceSections'
+import { Benefits, Tools, WhoToContact } from '../components/resources/ResourceSections'
+import { openAssistant } from '../lib/assistantEvents'
 
 const sections = [
-  { id: 'ask-hr', label: 'Ask HR' },
-  { id: 'support', label: 'Support' },
-  { id: 'zoho', label: 'Zoho & Onboarding' },
   { id: 'benefits', label: 'Benefits' },
-  { id: 'check-ins', label: 'Progress & Check-Ins' },
+  { id: 'contacts', label: 'Who to Contact' },
+  { id: 'tools', label: 'Tools' },
 ]
 
 export default function Resources() {
@@ -17,8 +15,23 @@ export default function Resources() {
     <>
       <PageHeader
         eyebrow="Resources"
-        title="Help, answers and essentials"
-        description="Get quick answers, find the right team, complete your Zoho onboarding and understand your benefits."
+        title="Services, benefits and people"
+        description="The important services, benefits and people you may need during the programme."
+        aside={
+          <button
+            type="button"
+            onClick={() => openAssistant()}
+            className="group flex items-center gap-3 rounded-2xl border border-esy-border bg-white p-4 pr-5 text-left shadow-card transition hover:border-esy-green/40"
+          >
+            <span className="flex size-10 items-center justify-center rounded-xl bg-esy-green text-white">
+              <Sparkles className="size-5" aria-hidden="true" />
+            </span>
+            <span>
+              <span className="block text-sm font-semibold text-esy-dark">Have a question?</span>
+              <span className="block text-xs text-esy-muted">Ask the GET Companion assistant</span>
+            </span>
+          </button>
+        }
       >
         <nav aria-label="Page sections" className="mt-6 flex flex-wrap gap-2">
           {sections.map((s) => (
@@ -34,48 +47,27 @@ export default function Resources() {
       </PageHeader>
 
       <div className="container-page space-y-20 py-12">
-        <section id="ask-hr" aria-labelledby="ask-title">
-          <SectionHeader
-            eyebrow="Ask HR"
-            title={<span id="ask-title">Got a question?</span>}
-            description="Ask in your own words or browse the FAQ. Answers come from the programme information in this companion."
-          />
-          <div className="grid gap-5 lg:grid-cols-2" id="faq">
-            <HRAssistant />
-            <FAQ />
-          </div>
-        </section>
-
-        <section id="support" aria-labelledby="support-title">
-          <SectionHeader
-            eyebrow="Support directory"
-            title={<span id="support-title">Who to contact</span>}
-            description="The right team for every kind of question. Contact details will be added by the programme team."
-          />
-          <SupportDirectory />
-        </section>
-
-        <section id="zoho" aria-labelledby="zoho-title">
-          <SectionHeader
-            eyebrow="Zoho & onboarding"
-            title={<span id="zoho-title">Your HR system</span>}
-            description="Zoho is where your onboarding profile, attendance, leave and holidays live."
-          />
-          <ZohoSection />
-        </section>
-
         <section id="benefits" aria-labelledby="benefits-title">
           <SectionHeader eyebrow="Benefits" title={<span id="benefits-title">What’s included</span>} />
           <Benefits />
         </section>
 
-        <section id="check-ins" aria-labelledby="checkins-title">
+        <section id="contacts" aria-labelledby="contacts-title">
           <SectionHeader
-            eyebrow="Progress & check-ins"
-            title={<span id="checkins-title">Track your first month</span>}
-            description="Short, professional check-ins to pause, reflect and make sure you have what you need."
+            eyebrow="Who to contact"
+            title={<span id="contacts-title">Not sure who to ask? Start here.</span>}
+            description="The people who support Graduate Engineer Trainees with travel, logistics and HR."
           />
-          <CheckIns />
+          <WhoToContact />
+        </section>
+
+        <section id="tools" aria-labelledby="tools-title">
+          <SectionHeader
+            eyebrow="Tools"
+            title={<span id="tools-title">Systems you’ll use</span>}
+            description="Links will be activated once the programme team shares them."
+          />
+          <Tools />
         </section>
       </div>
     </>

@@ -1,0 +1,21 @@
+{
+  "_about": "Supplementary approved facts for the GET Companion assistant. Most knowledge is read directly from src/data/*.js — add only approved statements here that do not already live in a data file.",
+  "programmeNotes": [
+    "Everyone initially joins Esyasoft as a Graduate Engineer Trainee (GET).",
+    "A trainee's final department/team has not yet been assigned. Final role/team alignment depends on programme progression and organizational requirements.",
+    "Possible directions after the programme include Software Engineering, Data & Analytics, AI / ML, Business Analysis, Energy Technology, Engineering / Product and Project Delivery — but no individual assignment is decided in advance.",
+    "Attendance, leave and holiday-related processes are handled through Zoho.",
+    "The GET Companion website does not connect to Zoho; trainees use the Zoho onboarding link shared with them.",
+    "Progress, checklists and check-in notes in the GET Companion are saved only in the trainee's own browser."
+  ],
+  "notYetProvided": [
+    "Email addresses and phone numbers for the programme contacts",
+    "Internal system links (Zoho URLs)",
+    "Insurance coverage amounts, policy terms and eligibility",
+    "Salary amounts",
+    "Detailed programme content for days marked 'details to be confirmed'",
+    "Specific flight classes, airlines, visa policies, reimbursement values, pickup times or booking processes",
+    "Weekend transport schedules and pickup locations",
+    "Distances, directions or opening times for places to visit"
+  ]
+}

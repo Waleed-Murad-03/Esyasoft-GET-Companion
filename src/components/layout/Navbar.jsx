@@ -7,7 +7,8 @@ import { ProgressRing } from '../ui/primitives'
 
 export const NAV_ITEMS = [
   { to: '/', label: 'Home', end: true },
-  { to: '/journey', label: 'My 30 Days' },
+  { to: '/journey', label: 'My 90 Days' },
+  { to: '/onboarding', label: 'Onboarding' },
   { to: '/learn', label: 'Learn & Work' },
   { to: '/life', label: 'Life & Culture' },
   { to: '/resources', label: 'Resources' },
@@ -28,7 +29,7 @@ export default function Navbar() {
   }, [])
 
   const dayLabel =
-    journey.phase === 'before' ? 'Starts soon' : journey.phase === 'after' ? '30 days complete' : `Day ${journey.currentDay} of 30`
+    journey.phase === 'before' ? 'Starts soon' : journey.phase === 'after' ? '90 days complete' : `Day ${journey.currentDay} of 90`
 
   return (
     <header
@@ -53,7 +54,7 @@ export default function Navbar() {
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `relative rounded-lg px-3.5 py-2 text-sm font-medium transition ${
+                  `relative rounded-lg px-3 py-2 text-sm font-medium transition ${
                     isActive ? 'text-esy-dark' : 'text-esy-muted hover:bg-esy-background hover:text-esy-charcoal'
                   }`
                 }
@@ -62,7 +63,7 @@ export default function Navbar() {
                   <>
                     {item.label}
                     <span
-                      className={`absolute inset-x-3.5 -bottom-[15px] h-[2px] rounded-full bg-esy-green transition-opacity ${
+                      className={`absolute inset-x-3 -bottom-[15px] h-[2px] rounded-full bg-esy-green transition-opacity ${
                         isActive ? 'opacity-100' : 'opacity-0'
                       }`}
                     />

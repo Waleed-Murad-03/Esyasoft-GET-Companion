@@ -1,21 +1,30 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Eye } from 'lucide-react'
 import Navbar from './Navbar'
 import Footer from './Footer'
+import ChatWidget from '../assistant/ChatWidget'
 import { useProgress } from '../../context/progress'
 import { formatLong } from '../../lib/dates'
 
 /** Scroll to top on route change, or to the #hash target when present. */
 function ScrollManager() {
   const { pathname, hash } = useLocation()
+  const lastPath = useRef(null)
   useEffect(() => {
+    const samePage = lastPath.current === pathname
+    lastPath.current = pathname
     if (hash) {
       const id = decodeURIComponent(hash.slice(1))
-      // wait a frame so the new page has rendered
-      const t = setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }, 60)
+      // Pages load lazily — poll briefly until the target section exists.
+      let tries = 0
+      let t
+      const attempt = () => {
+        const el = document.getElementById(id)
+        if (el) el.scrollIntoView({ behavior: samePage ? 'smooth' : 'instant', block: 'start' })
+        else if (tries++ < 30) t = setTimeout(attempt, 50)
+      }
+      t = setTimeout(attempt, 30)
       return () => clearTimeout(t)
     }
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -55,6 +64,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <ChatWidget />
     </div>
   )
 }

@@ -1,11 +1,10 @@
 /**
  * Programme-level configuration.
- * Everything here is safe to edit without touching components.
+ * The start date and length live in src/data/journeyData.js (PROGRAM_START_DATE).
  */
 export const PROGRAMME = {
   name: 'Graduate Engineer Trainee Programme',
   shortName: 'GET Programme',
-  totalDays: 30,
 
   /**
    * Presentation helper. Set to an ISO date (e.g. '2026-09-18') to preview

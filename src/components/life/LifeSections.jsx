@@ -1,82 +1,10 @@
-import { Clock, CalendarDays, Sun, Shirt, Briefcase, Home, Building2, Gift, Check } from 'lucide-react'
-import { values, cultureThemes, network, networkingActivities } from '../../data/cultureData'
+import {
+  Clock, CalendarDays, Sun, Shirt, Briefcase, Home, Building2, Check, Laptop, Bus, MapPin, Waves, TreePalm, Droplets, Sunset, Gift,
+} from 'lucide-react'
 import { dailySchedule, dressCode, conductRules } from '../../data/guidelinesData'
-import { welcomeKitImage, welcomeKitItems } from '../../data/accommodationData'
+import { welcomeKitImage, welcomeKitItems, companyLaptop, gccFacts } from '../../data/accommodationData'
+import { places, weekendTransport } from '../../data/placesData'
 import { IconTile } from '../ui/primitives'
-
-/* ─────────────────────────── Values ─────────────────────────── */
-export function ValuesSection() {
-  return (
-    <div>
-      <div className="grid gap-4 md:grid-cols-3">
-        {values.map((v, i) => (
-          <article
-            key={v.id}
-            className={`group relative overflow-hidden rounded-3xl p-7 transition duration-300 ${
-              i === 1 ? 'bg-esy-green text-white' : 'card card-hover'
-            }`}
-          >
-            {i === 1 && <div className="grid-motif pointer-events-none absolute inset-0 opacity-70" />}
-            <div className="relative">
-              <IconTile icon={v.icon} tone={i === 1 ? 'light' : 'green'} size="lg" />
-              <h3 className={`mt-8 text-2xl font-extrabold uppercase tracking-wide ${i === 1 ? 'text-white' : ''}`}>{v.title}</h3>
-              <p className={`mt-2 text-[15px] leading-relaxed ${i === 1 ? 'text-white/85' : 'text-esy-text'}`}>{v.description}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-      <ul className="mt-6 flex flex-wrap justify-center gap-2">
-        {cultureThemes.map((t) => (
-          <li key={t} className="chip px-3.5 py-1.5 text-[13px]">
-            <span className="size-1.5 rounded-full bg-esy-green" aria-hidden="true" />
-            {t}
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
-/* ─────────────────────────── Network ─────────────────────────── */
-export function NetworkSection() {
-  return (
-    <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
-      <div className="card p-6 sm:p-7">
-        <h3 className="text-lg font-bold">Meet your network</h3>
-        <p className="mt-1 text-sm text-esy-muted">The people who will support you through the programme.</p>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-          {network.map((n) => (
-            <li key={n.id} className="flex gap-3.5 rounded-2xl border border-esy-border p-4 transition hover:border-esy-green/30">
-              <IconTile icon={n.icon} tone="green" />
-              <div>
-                <p className="text-[15px] font-semibold text-esy-dark">{n.title}</p>
-                <p className="mt-0.5 text-xs leading-relaxed text-esy-muted">{n.description}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="relative overflow-hidden rounded-2xl bg-esy-dark p-6 text-white sm:p-7">
-        <div className="grid-motif pointer-events-none absolute inset-0" />
-        <div className="relative">
-          <h3 className="text-lg font-bold text-white">Connect & collaborate</h3>
-          <p className="mt-1 text-sm text-white/60">Ways you’ll build relationships during the programme.</p>
-          <ul className="mt-6 space-y-2.5">
-            {networkingActivities.map((a) => (
-              <li key={a.id} className="flex items-center gap-3.5 rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
-                <IconTile icon={a.icon} tone="light" size="sm" />
-                <div>
-                  <p className="text-sm font-semibold text-white">{a.title}</p>
-                  <p className="text-xs text-white/55">{a.description}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
-  )
-}
 
 /* ─────────────────────────── Daily life ─────────────────────────── */
 function DayFlow() {
@@ -200,8 +128,8 @@ export function Guidelines() {
 /* ─────────────────────────── GCC intro ─────────────────────────── */
 export function GccHighlights() {
   const points = [
-    { icon: Building2, title: 'Train & live on one campus', text: 'Training and residential accommodation are within the same GCC campus.' },
-    { icon: Home, title: 'No daily commute', text: 'Your room, the cafeteria and your sessions are all in the same place.' },
+    { icon: Building2, title: 'Train & live on one campus', text: gccFacts[0] },
+    { icon: Home, title: 'No daily commute', text: gccFacts[1] },
   ]
   return (
     <div className="mb-6 grid gap-3 sm:grid-cols-2">
@@ -218,37 +146,131 @@ export function GccHighlights() {
   )
 }
 
-/* ─────────────────────────── Welcome kit ─────────────────────────── */
-export function WelcomeKit() {
+/* ─────────────────────────── Day-one essentials ─────────────────────────── */
+export function DayOneEssentials() {
   return (
-    <div className="card grid overflow-hidden lg:grid-cols-[1.15fr_1fr]">
-      <div className="relative bg-white p-4 sm:p-8">
-        <img src={welcomeKitImage} alt="The Esyasoft welcome kit" loading="lazy" className="mx-auto w-full max-w-xl rounded-xl" />
+    <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
+      {/* Welcome kit */}
+      <div className="card grid overflow-hidden md:grid-cols-[1.15fr_1fr]">
+        <div className="bg-white p-4 sm:p-6">
+          <img src={welcomeKitImage} alt="The Esyasoft welcome kit" loading="lazy" className="mx-auto w-full rounded-xl" />
+        </div>
+        <div className="flex flex-col justify-center border-t border-esy-border bg-esy-background/50 p-6 md:border-l md:border-t-0">
+          <div className="flex items-center gap-3">
+            <IconTile icon={Gift} tone="solid" size="sm" />
+            <h3 className="text-lg font-bold">Welcome kit</h3>
+          </div>
+          <ul className="mt-5 space-y-2.5">
+            {welcomeKitItems.map((item) => (
+              <li key={item.label} className="flex items-start gap-2.5">
+                <span className="mt-0.5 flex size-[18px] shrink-0 items-center justify-center rounded-full bg-esy-green text-white">
+                  <Check className="size-3" strokeWidth={3} aria-hidden="true" />
+                </span>
+                <span className="text-sm text-esy-charcoal">
+                  {item.label}
+                  {item.note && (
+                    <span className="ml-1.5 whitespace-nowrap rounded-full bg-esy-green-light px-1.5 py-0.5 text-[10px] font-semibold text-esy-green-dark">
+                      {item.note}
+                    </span>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <div className="flex flex-col justify-center border-t border-esy-border bg-esy-background/50 p-6 sm:p-10 lg:border-l lg:border-t-0">
-        <IconTile icon={Gift} tone="solid" />
-        <h3 className="mt-5 text-2xl font-bold">Your welcome kit</h3>
-        <p className="mt-2 text-[15px] leading-relaxed text-esy-text">
-          Everything you need to start your GET journey — including the official T-shirt you’ll wear on Days 1–2.
-        </p>
-        <ul className="mt-6 space-y-3">
-          {welcomeKitItems.map((item) => (
-            <li key={item.label} className="flex items-start gap-3">
-              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-esy-green text-white">
-                <Check className="size-3" strokeWidth={3} aria-hidden="true" />
-              </span>
-              <span className="text-[15px] text-esy-charcoal">
-                {item.label}
-                {item.note && (
-                  <span className="ml-2 rounded-full bg-esy-green-light px-2 py-0.5 text-[11px] font-semibold text-esy-green-dark">
-                    {item.note}
-                  </span>
-                )}
-              </span>
-            </li>
-          ))}
-        </ul>
+
+      {/* Company laptop */}
+      <div className="relative flex flex-col overflow-hidden rounded-2xl bg-esy-dark p-7 text-white">
+        <div className="grid-motif pointer-events-none absolute inset-0" />
+        <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-esy-green/25 blur-3xl" />
+        <div className="relative mx-auto mt-2 w-full max-w-[260px]" aria-hidden="true">
+          <div className="rounded-t-xl border border-white/15 bg-white/[0.06] p-2.5">
+            <div className="grid aspect-[16/10] place-items-center rounded-md bg-gradient-to-br from-esy-green/40 to-esy-green/5">
+              <Laptop className="size-12 text-white/85" strokeWidth={1.25} />
+            </div>
+          </div>
+          <div className="mx-[-8%] h-3 rounded-b-xl border border-t-0 border-white/15 bg-white/10" />
+        </div>
+        <div className="relative mt-auto pt-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-esy-green-accent">Provided</p>
+          <h3 className="mt-1 text-xl font-bold text-white">{companyLaptop.title}</h3>
+          <p className="mt-1.5 text-sm leading-relaxed text-white/70">{companyLaptop.text}</p>
+        </div>
       </div>
     </div>
+  )
+}
+
+/* ─────────────────────────── Weekend transport ─────────────────────────── */
+export function WeekendTransport() {
+  return (
+    <div className="relative overflow-hidden rounded-3xl bg-esy-dark p-7 text-white sm:p-9">
+      <div className="grid-motif pointer-events-none absolute inset-0" />
+      <div className="relative grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:items-center">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-esy-green-accent">Weekends</p>
+          <h3 className="mt-2 text-2xl font-bold text-white">{weekendTransport.title}</h3>
+          <p className="mt-2 text-[15px] leading-relaxed text-white/70">{weekendTransport.text}</p>
+        </div>
+        <div className="flex items-center gap-3" role="img" aria-label={`Route from ${weekendTransport.from} to ${weekendTransport.to}`}>
+          <div className="flex shrink-0 flex-col items-center gap-2 text-center">
+            <span className="flex size-12 items-center justify-center rounded-full border border-white/15 bg-white/10">
+              <Building2 className="size-5 text-esy-green-accent" strokeWidth={1.75} />
+            </span>
+            <span className="text-xs font-semibold text-white/80">{weekendTransport.from}</span>
+          </div>
+          <div className="relative mb-6 h-12 flex-1">
+            <span className="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-esy-green/60" />
+            <span className="bus-drive absolute top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-xl bg-esy-green text-white shadow-glow">
+              <Bus className="size-5" />
+            </span>
+          </div>
+          <div className="flex shrink-0 flex-col items-center gap-2 text-center">
+            <span className="flex size-12 items-center justify-center rounded-full bg-esy-green text-white shadow-glow">
+              <MapPin className="size-5" strokeWidth={1.75} />
+            </span>
+            <span className="text-xs font-semibold text-white">{weekendTransport.to}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ─────────────────────────── Explore nearby ─────────────────────────── */
+const placeIcons = { beach: Waves, island: TreePalm, waterfall: Droplets, sunset: Sunset }
+
+export function ExploreNearby() {
+  return (
+    <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+      {places.map((p, i) => {
+        const Icon = placeIcons[p.kind] || MapPin
+        const dark = i % 2 === 1
+        const lastOdd = i === places.length - 1 && places.length % 2 === 1
+        return (
+          <li
+            key={p.id}
+            className={`group relative flex min-h-[200px] flex-col justify-between overflow-hidden rounded-3xl p-5 transition duration-300 hover:-translate-y-1 ${
+              dark ? 'bg-esy-dark text-white' : 'border border-esy-green-light bg-esy-green-pale'
+            } ${lastOdd ? 'col-span-2 md:col-span-1' : ''}`}
+          >
+            <span
+              className={`pointer-events-none absolute -right-6 -top-6 size-28 rounded-full transition duration-500 group-hover:scale-110 ${
+                dark ? 'bg-esy-green/20' : 'bg-esy-green/10'
+              }`}
+              aria-hidden="true"
+            />
+            <span className={`relative flex size-12 items-center justify-center rounded-2xl ${dark ? 'bg-esy-green text-white' : 'bg-white text-esy-green shadow-card'}`}>
+              <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
+            </span>
+            <div className="relative">
+              <p className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${dark ? 'text-esy-green-accent' : 'text-esy-green'}`}>{p.category}</p>
+              <p className={`mt-1 text-lg font-bold leading-snug ${dark ? 'text-white' : 'text-esy-dark'}`}>{p.name}</p>
+            </div>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
