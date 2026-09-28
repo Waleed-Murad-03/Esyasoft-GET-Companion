@@ -37,5 +37,5 @@ export const welcomeKitItems = [
 
 export const companyLaptop = {
   title: 'Company laptop',
-  text: 'A company laptop is provided for training and work purposes.',
+  text: 'A company laptop is provided.',
 }

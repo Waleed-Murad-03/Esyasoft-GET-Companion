@@ -1,16 +1,11 @@
 import { SectionHeader } from '../components/ui/primitives'
-import { ChecklistGroup, TravelArrival, WelcomeKitAndLaptop, ZohoAside } from '../components/onboarding/OnboardingSections'
-import { onboardingSteps, onboardingTaskGroups } from '../data/onboardingData'
+import { TravelArrival, WelcomeKitAndLaptop, ZohoPlatform } from '../components/onboarding/OnboardingSections'
+import { onboardingSteps } from '../data/onboardingData'
 
 const sectionContent = {
   travel: <TravelArrival />,
   'welcome-kit': <WelcomeKitAndLaptop />,
-  zoho: (
-    <div className="space-y-5">
-      <ChecklistGroup group={onboardingTaskGroups[1]} aside={<ZohoAside />} />
-      <ChecklistGroup group={onboardingTaskGroups[0]} />
-    </div>
-  ),
+  zoho: <ZohoPlatform />,
 }
 
 export default function Onboarding() {

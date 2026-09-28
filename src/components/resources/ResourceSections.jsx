@@ -1,8 +1,7 @@
-import { HeartPulse, Users, PiggyBank, Wallet, Mail, Phone, ArrowUpRight, Plane, ShieldCheck, Info } from 'lucide-react'
+import { HeartPulse, Users, PiggyBank, Wallet, Mail, Phone, Plane, ShieldCheck, Info } from 'lucide-react'
 import { salary, protectionBenefits } from '../../data/benefitsData'
 import { contacts } from '../../data/contacts'
-import { tools } from '../../data/links'
-import { IconTile, NotConfigured } from '../ui/primitives'
+import { IconTile } from '../ui/primitives'
 
 /* ─────────────────────────── Benefits ─────────────────────────── */
 const benefitIcons = { salary: Wallet, health: HeartPulse, parents: Users, nps: PiggyBank }
@@ -87,33 +86,5 @@ export function WhoToContact() {
         )
       })}
     </div>
-  )
-}
-/* ─────────────────────────── Tools ─────────────────────────── */
-export function Tools() {
-  return (
-    <ul className="card divide-y divide-esy-border overflow-hidden">
-      {tools.map((t) => (
-        <li key={t.id}>
-          {t.href ? (
-            <a href={t.href} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-esy-background/60">
-              <span>
-                <span className="block text-[15px] font-semibold text-esy-dark">{t.label}</span>
-                <span className="block text-sm text-esy-muted">{t.description}</span>
-              </span>
-              <ArrowUpRight className="size-4 text-esy-muted" />
-            </a>
-          ) : (
-            <div className="flex items-center justify-between gap-4 px-5 py-4">
-              <span>
-                <span className="block text-[15px] font-semibold text-esy-dark">{t.label}</span>
-                <span className="block text-sm text-esy-muted">{t.description}</span>
-              </span>
-              <NotConfigured />
-            </div>
-          )}
-        </li>
-      ))}
-    </ul>
   )
 }

@@ -10,37 +10,22 @@ export const onboardingSteps = [
   { id: 'zoho', label: 'Zoho platform' },
 ]
 
-/** Checklist groups shown on the Onboarding page. */
-export const onboardingTaskGroups = [
-  {
-    id: 'documents',
-    title: 'Documents & profile',
-    description: 'Details you’ll provide through your Zoho onboarding link.',
-    tasks: [
-      { id: 'personal', label: 'Personal details' },
-      { id: 'bank', label: 'Bank details', detail: 'Account used for salary credit' },
-      { id: 'education', label: 'University / degree information' },
-      { id: 'certificates', label: 'Certificates' },
-      { id: 'emergency', label: 'Emergency contacts' },
-      { id: 'address', label: 'Current / permanent address' },
-      { id: 'hr-docs', label: 'Additional documents as requested by HR' },
-    ],
-  },
-  {
-    id: 'zoho',
-    title: 'Zoho setup',
-    description: 'Zoho is also where attendance, leave and holidays are handled.',
-    tasks: [
-      { id: 'zoho-profile', label: 'Initial employee-profile setup' },
-      { id: 'attendance', label: 'Attendance setup & information' },
-      { id: 'leave', label: 'Leave information' },
-      { id: 'holidays', label: 'Holiday-related process' },
-    ],
-  },
-]
+/** Details to complete in Zoho: one reminder with a single tick. Keep the id stable (progress is stored by id). */
+export const zohoDetails = {
+  id: 'zoho-details',
+  label: 'I have completed my details in Zoho',
+  items: [
+    'Personal details',
+    'Bank details (account used for salary credit)',
+    'University / degree information',
+    'Certificates',
+    'Emergency contacts',
+    'Current / permanent address',
+    'Additional documents as requested by HR',
+  ],
+}
 
-export const onboardingTasks = onboardingTaskGroups.flatMap((g) => g.tasks)
-
+export const onboardingTasks = [{ id: zohoDetails.id, label: zohoDetails.label }]
 /** Professional check-ins across the 90 days. */
 export const checkIns = [
   {

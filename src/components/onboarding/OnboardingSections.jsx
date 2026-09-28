@@ -6,8 +6,10 @@ import { travelAudiences, arrivalJourney, travelContactIds } from '../../data/tr
 import { contacts } from '../../data/contacts'
 import { externalLinks } from '../../data/links'
 import { welcomeKitImage, welcomeKitItems, companyLaptop, laptopImage } from '../../data/accommodationData'
+import { zohoDetails } from '../../data/onboardingData'
 import { useProgress } from '../../context/progress'
-import { CheckMark, IconTile, ProgressRing } from '../ui/primitives'
+import zohoLogo from '../../assets/images/zoho-logo.svg'
+import { CheckMark, IconTile } from '../ui/primitives'
 
 /* ─────────────────────────── Travel & arrival ─────────────────────────── */
 const journeyIcons = { home: HomeIcon, arranged: Route, arrival: MapPinned, gcc: Building2, stay: BedDouble, begin: Flag }
@@ -83,7 +85,7 @@ export function TravelArrival() {
 /* ─────────────────────────── Welcome kit & laptop ─────────────────────────── */
 export function WelcomeKitAndLaptop() {
   return (
-    <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
+    <div className="grid gap-5 lg:grid-cols-[2.3fr_1fr]">
       {/* Welcome kit */}
       <div className="card grid overflow-hidden md:grid-cols-[1.15fr_1fr]">
         <div className="bg-white p-4 sm:p-6">
@@ -116,77 +118,84 @@ export function WelcomeKitAndLaptop() {
 
       {/* Company laptop */}
       <div className="card flex flex-col overflow-hidden">
-        <div className="bg-white p-4 sm:p-6">
-          <img src={laptopImage} alt="Company laptop with the Esyasoft logo on screen" loading="lazy" className="mx-auto w-full max-w-[340px]" />
+        <div className="flex flex-1 items-center justify-center bg-white p-4 sm:p-6">
+          <img src={laptopImage} alt="Company laptop with the Esyasoft logo on screen" loading="lazy" className="mx-auto w-full max-w-[340px] mix-blend-multiply" />
         </div>
-        <div className="mt-auto border-t border-esy-border bg-esy-background/50 p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-esy-green">Provided</p>
-          <h3 className="mt-1 text-lg font-bold">{companyLaptop.title}</h3>
-          <p className="mt-1 text-sm leading-relaxed text-esy-text">{companyLaptop.text}</p>
-        </div>
-      </div>    </div>
-  )
-}
-
-/* ─────────────────────────── Checklists ─────────────────────────── */
-export function ChecklistGroup({ group, aside }) {
-  const { tasks, toggleTask } = useProgress()
-  const done = group.tasks.filter((t) => tasks[t.id]).length
-  const pct = Math.round((done / group.tasks.length) * 100)
-  return (
-    <div className={`grid gap-5 ${aside ? 'lg:grid-cols-[1.5fr_1fr]' : ''}`}>
-      <div className="card overflow-hidden">
-        <div className="flex items-center justify-between gap-4 border-b border-esy-border px-5 py-4">
-          <p className="text-sm text-esy-text">{group.description}</p>
-          <div className="flex shrink-0 items-center gap-2.5">
-            <ProgressRing value={pct} size={40} stroke={4}>
-              <span className="text-[10px] font-bold tabular-nums text-esy-dark">{done}/{group.tasks.length}</span>
-            </ProgressRing>
-          </div>
-        </div>
-        <ol>
-          {group.tasks.map((t, i) => {
-            const checked = !!tasks[t.id]
-            return (
-              <li key={t.id} className="border-b border-esy-border last:border-b-0">
-                <button
-                  type="button"
-                  role="checkbox"
-                  aria-checked={checked}
-                  onClick={() => toggleTask(t.id)}
-                  className="flex w-full items-center gap-4 px-5 py-3.5 text-left transition hover:bg-esy-background/70"
-                >
-                  <span className="w-5 text-right text-xs font-bold tabular-nums text-esy-muted">{i + 1}</span>
-                  <CheckMark checked={checked} />
-                  <span className="min-w-0">
-                    <span className={`block text-[15px] font-medium transition ${checked ? 'text-esy-muted line-through decoration-esy-muted/50' : 'text-esy-dark'}`}>
-                      {t.label}
-                    </span>
-                    {t.detail && <span className="block text-xs text-esy-muted">{t.detail}</span>}
-                  </span>
-                </button>
-              </li>
-            )
-          })}
-        </ol>
+        <p className="border-t border-esy-border bg-esy-background/50 px-6 py-4 text-sm font-medium text-esy-charcoal">{companyLaptop.text}</p>
       </div>
-      {aside}
     </div>
   )
 }
 
-export function ZohoAside() {
+/* ─────────────────────────── Zoho platform ─────────────────────────── */
+export function ZohoPlatform() {
+  const { tasks, toggleTask } = useProgress()
+  const done = !!tasks[zohoDetails.id]
+  return (
+    <div className={`grid gap-5 ${done ? '' : 'lg:grid-cols-[1.5fr_1fr]'}`}>
+      {done ? (
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-esy-green-light bg-esy-green-pale px-5 py-3 text-sm text-esy-green-dark">
+          <span className="flex items-center gap-2 font-semibold">
+            <Check className="size-4" strokeWidth={3} aria-hidden="true" /> Your Zoho details are complete.
+          </span>
+          <button type="button" onClick={() => toggleTask(zohoDetails.id)} className="text-xs font-semibold underline underline-offset-2 hover:text-esy-green">
+            Undo
+          </button>
+        </div>
+      ) : (
+        <div className="card p-6">
+          <h3 className="text-lg font-bold">Complete your details in Zoho</h3>
+          <p className="mt-1 text-sm text-esy-text">Provide these through your Zoho onboarding link:</p>
+          <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+            {zohoDetails.items.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 text-sm text-esy-charcoal">
+                <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-esy-green" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            role="checkbox"
+            aria-checked={false}
+            onClick={() => toggleTask(zohoDetails.id)}
+            className="mt-6 flex w-full items-center gap-3 rounded-xl border border-esy-border bg-esy-background/60 px-4 py-3 text-left text-[15px] font-semibold text-esy-dark transition hover:border-esy-green/40 hover:bg-esy-green-pale"
+          >
+            <CheckMark checked={false} />
+            {zohoDetails.label}
+          </button>
+        </div>
+      )}
+      <ZohoPanel className={done ? 'lg:max-w-xl' : ''} />
+    </div>
+  )
+}
+
+function ZohoPanel({ className = '' }) {
   const uses = [
     { icon: CalendarCheck2, label: 'Attendance' },
     { icon: CalendarX2, label: 'Leave' },
     { icon: PartyPopper, label: 'Holidays' },
   ]
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-esy-dark p-6 text-white">
+    <div className={`relative overflow-hidden rounded-2xl bg-esy-dark p-6 text-white ${className}`}>
       <div className="grid-motif pointer-events-none absolute inset-0" />
       <div className="relative flex h-full flex-col">
-        <h3 className="text-lg font-bold text-white">Zoho is also used for</h3>
-        <ul className="mt-5 grid grid-cols-3 gap-2.5">
+        <div className="flex items-center justify-between gap-4">
+          <h3 className="text-lg font-bold text-white">Zoho is also used for</h3>
+          <a
+            href={externalLinks.zoho}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-esy-dark transition hover:shadow-glow"
+            aria-label="Open Zoho People (opens in a new tab)"
+            title="Open Zoho People"
+          >
+            <img src={zohoLogo} alt="" className="h-6 w-auto" />
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        </div>
+        <ul className="mt-5 grid grid-cols-3 gap-2.5 lg:mt-auto">
           {uses.map((u) => (
             <li key={u.label} className="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-2 py-4 text-center">
               <u.icon className="size-5 text-esy-green-accent" strokeWidth={1.75} aria-hidden="true" />
@@ -194,21 +203,6 @@ export function ZohoAside() {
             </li>
           ))}
         </ul>
-        <p className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-white/55">
-          <Info className="mt-px size-3.5 shrink-0" aria-hidden="true" />
-          The GET Companion doesn’t connect to Zoho. Use the onboarding link shared with you.
-        </p>
-        <div className="mt-auto pt-5">
-          {externalLinks.zoho ? (
-            <a href={externalLinks.zoho} target="_blank" rel="noopener noreferrer" className="btn-primary">
-              Open Zoho <ArrowUpRight className="size-4" />
-            </a>
-          ) : (
-            <span className="inline-flex items-center rounded-full border border-dashed border-white/20 px-3 py-1 text-[11px] font-medium text-white/50">
-              Zoho link to be configured
-            </span>
-          )}
-        </div>
       </div>
     </div>
   )

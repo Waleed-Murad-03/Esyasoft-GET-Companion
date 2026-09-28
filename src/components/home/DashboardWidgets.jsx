@@ -56,7 +56,7 @@ export function ProgressOverview() {
   const { journey, tasksDone, tasksTotal } = useProgress()
   const rows = [
     { icon: CalendarCheck2, label: 'Programme days', done: journey.activitiesDone, total: journey.activitiesTotal, to: '/journey' },
-    { icon: ClipboardCheck, label: 'Onboarding tasks', done: tasksDone, total: tasksTotal, to: '/onboarding#zoho' },
+    { icon: ClipboardCheck, label: 'Zoho details', done: tasksDone, total: tasksTotal, to: '/onboarding#zoho' },
   ]
   return (
     <article className="card p-6">

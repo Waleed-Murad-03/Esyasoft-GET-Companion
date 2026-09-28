@@ -6,7 +6,7 @@ import { LayoutGrid, CalendarCheck2, Sparkles, ClipboardList, Contact, CalendarD
  * Paste the real URL to activate a link; `null` renders as "Link to be configured".
  */
 export const externalLinks = {
-  zoho: null,
+  zoho: 'https://people.zoho.com/esyasoftholding/zp',
   zohoAttendanceLeave: null,
   zohoHolidayCalendar: null,
 }

@@ -41,7 +41,6 @@ const SITE_MAP = [
     sections: [
       { id: 'benefits', label: 'Benefits' },
       { id: 'contacts', label: 'Who to contact' },
-      { id: 'tools', label: 'Tools' },
     ],
   },
 ]

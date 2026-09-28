@@ -1,5 +1,5 @@
 import { SectionHeader } from '../components/ui/primitives'
-import { Benefits, Tools, WhoToContact } from '../components/resources/ResourceSections'
+import { Benefits, WhoToContact } from '../components/resources/ResourceSections'
 
 export default function Resources() {
   return (
@@ -13,15 +13,6 @@ export default function Resources() {
         <section id="contacts" aria-labelledby="contacts-title">
           <SectionHeader title={<span id="contacts-title">Who to contact</span>} />
           <WhoToContact />
-        </section>
-
-        <section id="tools" aria-labelledby="tools-title">
-          <SectionHeader
-            eyebrow="Tools"
-            title={<span id="tools-title">Systems you’ll use</span>}
-            description="Links will be activated once the programme team shares them."
-          />
-          <Tools />
         </section>
       </div>
     </>

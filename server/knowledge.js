@@ -51,7 +51,7 @@ export async function loadKnowledge() {
       notes: supplementary.programmeNotes,
     },
     onboarding: {
-      documentsAndZohoChecklist: onboarding.onboardingTaskGroups,
+      zohoDetailsToComplete: onboarding.zohoDetails,
       checkIns: onboarding.checkIns,
     },
     travelAndArrival: { audiences: travel.travelAudiences, arrivalJourney: travel.arrivalJourney },
