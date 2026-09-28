@@ -1,52 +1,13 @@
 import { Link } from 'react-router-dom'
 import {
-  Plane, Home as HomeIcon, Route, MapPinned, Building2, BedDouble, Flag, Globe2, MapPin, ArrowRight, Gift, Presentation,
-  LayoutGrid, Clock, Shirt, Laptop, ShieldCheck, CalendarCheck2, CalendarX2, PartyPopper, Info, ArrowUpRight, Briefcase,
-  FileText, Contact, Check,
+  Home as HomeIcon, Route, MapPinned, Building2, BedDouble, Flag, Globe2, MapPin, ArrowRight, Gift, Laptop, CalendarCheck2, CalendarX2, PartyPopper, Info, ArrowUpRight, Check,
 } from 'lucide-react'
-import { beforeYouJoin, dayOne } from '../../data/onboardingData'
 import { travelAudiences, arrivalJourney, travelContactIds } from '../../data/travelData'
 import { contacts } from '../../data/contacts'
 import { externalLinks } from '../../data/links'
-import { dailySchedule, dressCode } from '../../data/guidelinesData'
 import { welcomeKitImage, welcomeKitItems, companyLaptop } from '../../data/accommodationData'
 import { useProgress } from '../../context/progress'
 import { CheckMark, IconTile, ProgressRing } from '../ui/primitives'
-
-/* ─────────────────────────── Before you join ─────────────────────────── */
-const beforeIcons = { travel: Plane, documents: FileText, contacts: Contact, company: Briefcase }
-
-export function BeforeYouJoin() {
-  return (
-    <div className="grid gap-3 sm:grid-cols-2">
-      {beforeYouJoin.map((b) => {
-        const Icon = beforeIcons[b.id]
-        const content = (
-          <>
-            <IconTile icon={Icon} tone="green" />
-            <div className="min-w-0 flex-1">
-              <p className="flex items-center justify-between gap-2 text-[15px] font-semibold text-esy-dark">
-                {b.title}
-                <ArrowRight className="size-4 shrink-0 text-esy-muted transition group-hover:translate-x-0.5 group-hover:text-esy-green" />
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-esy-text">{b.text}</p>
-            </div>
-          </>
-        )
-        const cls = 'group card card-hover flex gap-4 p-5'
-        return b.to.startsWith('#') ? (
-          <a key={b.id} href={b.to} className={cls}>
-            {content}
-          </a>
-        ) : (
-          <Link key={b.id} to={b.to} className={cls}>
-            {content}
-          </Link>
-        )
-      })}
-    </div>
-  )
-}
 
 /* ─────────────────────────── Travel & arrival ─────────────────────────── */
 const journeyIcons = { home: HomeIcon, arranged: Route, arrival: MapPinned, gcc: Building2, stay: BedDouble, begin: Flag }
@@ -119,39 +80,8 @@ export function TravelArrival() {
   )
 }
 
-/* ─────────────────────────── Day 1 ─────────────────────────── */
-const dayOneIcons = { orientation: Presentation, zoho: LayoutGrid, time: Clock }
-
-export function DayOne() {
-  return (
-    <div className="space-y-5">
-    <div className="card overflow-hidden">
-      <ol className="grid divide-y divide-esy-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        {dayOne.map((d, i) => {
-          const Icon = dayOneIcons[d.id]
-          return (
-            <li key={d.id} className="p-5">
-              <IconTile icon={Icon} tone={i === 0 ? 'solid' : 'green'} size="sm" />
-              <p className="mt-4 text-[15px] font-semibold text-esy-dark">{d.title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-esy-text">{d.text}</p>
-            </li>
-          )
-        })}
-      </ol>
-      <Link
-        to="/journey?day=1"
-        className="flex items-center justify-between gap-3 border-t border-esy-border bg-esy-background/60 px-5 py-3.5 text-sm font-semibold text-esy-green-dark transition hover:bg-esy-green-pale"
-      >
-        See Day 1 in your 90-day journey <ArrowRight className="size-4" />
-      </Link>
-    </div>
-    <DayOneEssentials />
-    </div>
-  )
-}
-
-/* ─────────────────────────── Day-one essentials ─────────────────────────── */
-function DayOneEssentials() {
+/* ─────────────────────────── Welcome kit & laptop ─────────────────────────── */
+export function WelcomeKitAndLaptop() {
   return (
     <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
       {/* Welcome kit */}
@@ -287,54 +217,6 @@ export function ZohoAside() {
             </span>
           )}
         </div>
-      </div>
-    </div>
-  )
-}
-
-/* ─────────────────────────── Workplace essentials ─────────────────────────── */
-export function WorkplaceEssentials() {
-  const items = [
-    { icon: Clock, title: 'Timings', text: `Sessions start at ${dailySchedule.start}, ${dailySchedule.workingDays}.`, to: '/life#daily-life' },
-    { icon: Shirt, title: 'Dress code', text: `${dressCode[0].what} on ${dressCode[0].when}, then ${dressCode[1].what.toLowerCase()}.`, to: '/life#daily-life' },
-    { icon: ShieldCheck, title: 'Campus guidelines', text: 'Sign-out, return timings, overnight stays and conduct.', to: '/life#guidelines' },
-  ]
-  return (
-    <div className="grid gap-3 sm:grid-cols-3">
-      {items.map((it) => (
-        <Link key={it.title} to={it.to} className="group card card-hover flex flex-col p-5">
-          <IconTile icon={it.icon} tone="green" size="sm" />
-          <p className="mt-4 text-[15px] font-semibold text-esy-dark">{it.title}</p>
-          <p className="mt-1 flex-1 text-sm leading-relaxed text-esy-text">{it.text}</p>
-          <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-esy-green-dark">
-            Details <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" />
-          </span>
-        </Link>
-      ))}
-    </div>
-  )
-}
-
-/* ─────────────────────────── Ready to begin ─────────────────────────── */
-export function ReadyToBegin() {
-  const { tasksDone, tasksTotal } = useProgress()
-  const complete = tasksDone === tasksTotal
-  return (
-    <div className="relative overflow-hidden rounded-3xl bg-esy-green p-7 text-white sm:p-10">
-      <div className="grid-motif pointer-events-none absolute inset-0 opacity-70" />
-      <div className="pointer-events-none absolute -bottom-20 -right-10 size-64 rounded-full border border-white/15" />
-      <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-        <div className="max-w-xl">
-          <h3 className="text-2xl font-extrabold text-white sm:text-3xl">{complete ? 'You’re ready to begin.' : 'Almost ready to begin.'}</h3>
-          <p className="mt-2 text-[15px] text-white/85">
-            {complete
-              ? 'Your onboarding checklist is complete. Your 90-day journey is mapped out day by day.'
-              : `${tasksDone} of ${tasksTotal} onboarding items complete. Your 90-day journey is mapped out day by day.`}
-          </p>
-        </div>
-        <Link to="/journey" className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-white px-5 py-3 text-sm font-semibold text-esy-green-dark transition hover:bg-esy-green-pale md:self-auto">
-          View your 90-day journey <ArrowRight className="size-4" />
-        </Link>
       </div>
     </div>
   )

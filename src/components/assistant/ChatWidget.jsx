@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { MessageCircle, X, SendHorizontal, RotateCcw, Sparkles, PlugZap, AlertCircle } from 'lucide-react'
+import { MessageCircle, X, SendHorizontal, RotateCcw, Sparkles, PlugZap, AlertCircle, Bot } from 'lucide-react'
 import { useProgress } from '../../context/progress'
 import { OPEN_ASSISTANT_EVENT } from '../../lib/assistantEvents'
 import { askAssistant, getAssistantStatus } from '../../services/assistantApi'
@@ -134,12 +134,12 @@ export default function ChatWidget() {
         }`}
         aria-expanded={open}
         aria-controls="assistant-panel"
-        aria-label={open ? 'Close assistant' : 'Open the GET Companion assistant'}
+        aria-label={open ? 'Close Volt' : 'Chat with Volt, the Esyasoft assistant'}
       >
         <span className="relative flex size-7 items-center justify-center rounded-full bg-white/15">
           {open ? <X className="size-4" /> : <MessageCircle className="size-4" />}
         </span>
-        <span className="hidden text-sm font-semibold sm:inline">{open ? 'Close' : 'Ask GET Companion'}</span>
+        <span className="hidden text-sm font-semibold sm:inline">{open ? 'Close' : 'Ask Volt'}</span>
       </button>
 
       {/* Panel */}
@@ -147,7 +147,7 @@ export default function ChatWidget() {
         <section
           id="assistant-panel"
           role="dialog"
-          aria-label="GET Companion assistant"
+          aria-label="Volt, the Esyasoft assistant"
           className="fixed inset-0 z-[45] flex animate-fade-up flex-col overflow-hidden bg-white sm:inset-auto sm:bottom-24 sm:right-6 sm:h-[min(600px,calc(100vh-8rem))] sm:w-[400px] sm:rounded-3xl sm:border sm:border-esy-border sm:shadow-2xl"
         >
           {/* Header */}
@@ -155,10 +155,10 @@ export default function ChatWidget() {
             <div className="grid-motif pointer-events-none absolute inset-0" />
             <div className="relative flex items-center gap-3">
               <span className="flex size-10 items-center justify-center rounded-xl bg-esy-green">
-                <Sparkles className="size-5" aria-hidden="true" />
+                <Bot className="size-5" aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
-                <h2 className="text-[15px] font-bold text-white">GET Companion</h2>
+                <h2 className="text-[15px] font-bold text-white">Volt</h2>
                 <p className="flex items-center gap-1.5 text-xs text-white/60">
                   <span className={`size-1.5 rounded-full ${available === false ? 'bg-white/30' : 'bg-esy-green-accent'}`} />
                   Answers about Esyasoft & your GET programme
@@ -179,7 +179,7 @@ export default function ChatWidget() {
                 type="button"
                 onClick={() => setOpen(false)}
                 className="flex size-9 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-white/20"
-                aria-label="Close assistant"
+                aria-label="Close Volt"
               >
                 <X className="size-4" />
               </button>
@@ -193,16 +193,16 @@ export default function ChatWidget() {
                 <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-white text-esy-muted shadow-card">
                   <PlugZap className="size-6" strokeWidth={1.75} aria-hidden="true" />
                 </span>
-                <p className="mt-4 text-[15px] font-semibold text-esy-dark">Assistant not available yet</p>
+                <p className="mt-4 text-[15px] font-semibold text-esy-dark">Volt isn’t available yet</p>
                 <p className="mt-1 text-sm text-esy-text">
-                  The assistant hasn’t been configured on this server. Everything else in the GET Companion works as usual.
+                  Volt hasn’t been set up on this server yet. Everything else in the GET Companion works as usual.
                 </p>
               </div>
             ) : (
               <>
                 {messages.length === 0 && (
                   <div className="rounded-2xl border border-esy-border bg-white p-4 text-sm leading-relaxed text-esy-charcoal shadow-card">
-                    <p className="font-semibold text-esy-dark">Hi! I’m your GET Companion.</p>
+                    <p className="font-semibold text-esy-dark">Hi! I’m Volt, the Esyasoft robot.</p>
                     <p className="mt-1">
                       Ask me about your 90-day journey, onboarding, travel, the GCC, benefits or Esyasoft itself. I only answer
                       questions about Esyasoft and the GET programme.
@@ -226,7 +226,7 @@ export default function ChatWidget() {
                   ),
                 )}
                 {busy && (
-                  <div className="flex gap-2.5" aria-label="Assistant is typing">
+                  <div className="flex gap-2.5" aria-label="Volt is typing">
                     <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-lg bg-esy-green text-white">
                       <Sparkles className="size-3.5" aria-hidden="true" />
                     </span>

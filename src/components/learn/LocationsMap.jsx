@@ -2,8 +2,17 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { geoEquirectangular, geoPath, geoGraticule10 } from 'd3-geo'
 import { feature } from 'topojson-client'
 import land110 from 'world-atlas/land-110m.json'
-import { MapPin, Building2, Globe2 } from 'lucide-react'
+import * as Flags from 'country-flag-icons/react/3x2'
 import { locations, locationRegions } from '../../data/locationsData'
+import { impact } from '../../data/companyData'
+
+// "Countries" is already covered by the live count from the locations list.
+const extraStats = impact.stats.filter((s) => s.label !== 'Countries')
+
+function Flag({ code, className = '' }) {
+  const Svg = Flags[code]
+  return Svg ? <Svg aria-hidden="true" className={`inline-block h-3 w-[18px] shrink-0 rounded-[2px] ${className}`} /> : null
+}
 
 /* Projection: simple equirectangular world in a 1000 × 500 coordinate space. */
 const W = 1000
@@ -79,7 +88,10 @@ export default function LocationsMap() {
   useEffect(() => {
     const el = wrapRef.current
     if (!el) return
-    const ro = new ResizeObserver(([entry]) => setAspect(entry.contentRect.width < 640 ? 1.35 : 2.2))
+    const ro = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect
+      if (width && height) setAspect(width / height)
+    })
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
@@ -98,15 +110,15 @@ export default function LocationsMap() {
     if (region !== 'all' && loc.region !== region) setRegion(loc.region)
   }
 
-  const grouped = locationRegions
-    .filter((r) => r.id !== 'all')
-    .map((r) => ({ ...r, items: projected.filter((p) => p.region === r.id) }))
+  // List order follows the region tabs.
+  const regionOrder = locationRegions.map((r) => r.id)
+  const listed = [...visible].sort((a, b) => regionOrder.indexOf(a.region) - regionOrder.indexOf(b.region))
 
   return (
     <div className="overflow-hidden rounded-3xl border border-esy-dark bg-esy-dark text-white shadow-lift">
       {/* Toolbar */}
-      <div className="flex flex-col gap-4 border-b border-white/10 px-5 py-4 sm:px-6 md:flex-row md:items-center md:justify-between">
-        <p className="flex items-center gap-4 text-sm text-white/70">
+      <div className="flex flex-col gap-3 border-b border-white/10 px-5 py-4 sm:px-6 xl:flex-row xl:items-center xl:justify-between xl:gap-4">
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-white/70">
           <span>
             <span className="text-xl font-extrabold tabular-nums text-esy-green-accent">{locations.length}</span> locations
           </span>
@@ -114,8 +126,16 @@ export default function LocationsMap() {
           <span>
             <span className="text-xl font-extrabold tabular-nums text-esy-green-accent">{countries}</span> countries
           </span>
+          {extraStats.map((s) => (
+            <span key={s.label} className="flex items-center gap-3">
+              <span className="h-5 w-px bg-white/15" aria-hidden="true" />
+              <span>
+                <span className="text-xl font-extrabold tabular-nums text-esy-green-accent">{s.value}</span> {s.label.toLowerCase()}
+              </span>
+            </span>
+          ))}
         </p>
-        <div role="tablist" aria-label="Filter by region" className="-mx-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none]">
+        <div role="tablist" aria-label="Filter by region" className="-mx-1 flex gap-0.5 overflow-x-auto px-1 [scrollbar-width:none]">
           {locationRegions.map((r) => (
             <button
               key={r.id}
@@ -126,7 +146,7 @@ export default function LocationsMap() {
                 setRegion(r.id)
                 setActiveId(null)
               }}
-              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 rounded-full px-2.5 py-1.5 text-xs font-semibold transition ${
                 region === r.id ? 'bg-esy-green text-white' : 'text-white/60 hover:bg-white/10 hover:text-white'
               }`}
             >
@@ -136,9 +156,9 @@ export default function LocationsMap() {
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="grid lg:grid-cols-[minmax(0,1fr)_420px]">
         {/* Map */}
-        <div ref={wrapRef} className="relative w-full" style={{ aspectRatio: String(aspect) }}>
+        <div ref={wrapRef} className="relative aspect-[1.35] w-full sm:aspect-[2.2] lg:aspect-auto lg:min-h-[300px]">
           <svg
             viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}
             className="absolute inset-0 h-full w-full"
@@ -198,7 +218,7 @@ export default function LocationsMap() {
             >
               <p className="text-[13px] font-bold leading-tight">{focus.label}</p>
               <p className="mt-0.5 flex items-center gap-1 text-xs text-esy-muted">
-                <MapPin className="size-3 text-esy-green" aria-hidden="true" />
+                <Flag code={focus.countryCode} />
                 {focus.city}, {focus.country}
               </p>
             </div>
@@ -206,48 +226,32 @@ export default function LocationsMap() {
         </div>
 
         {/* List */}
-        <div className="max-h-[460px] overflow-y-auto border-t border-white/10 p-4 lg:border-l lg:border-t-0">
-          <ul className="space-y-4">
-            {grouped
-              .filter((g) => region === 'all' || g.id === region)
-              .map((g) => (
-                <li key={g.id}>
-                  <p className="mb-1.5 flex items-center gap-2 px-2 text-[10px] font-bold uppercase tracking-[0.16em] text-white/40">
-                    <Globe2 className="size-3" aria-hidden="true" /> {g.label}
-                  </p>
-                  <ul>
-                    {g.items.map((p) => {
-                      const isFocus = focus?.id === p.id
-                      return (
-                        <li key={p.id}>
-                          <button
-                            type="button"
-                            onClick={() => selectLocation(p)}
-                            onMouseEnter={() => setHoverId(p.id)}
-                            onMouseLeave={() => setHoverId(null)}
-                            className={`flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition ${
-                              isFocus ? 'bg-white/10' : 'hover:bg-white/[0.06]'
-                            }`}
-                          >
-                            <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${isFocus ? 'bg-esy-green text-white' : 'bg-white/[0.06] text-esy-green-accent'}`}>
-                              <Building2 className="size-4" aria-hidden="true" />
-                            </span>
-                            <span className="min-w-0">
-                              <span className="block truncate text-[13px] font-semibold text-white">{p.label}</span>
-                              <span className="block text-xs text-white/50">
-                                {p.city}, {p.country}
-                              </span>
-                            </span>
-                          </button>
-                        </li>
-                      )
-                    })}
-                  </ul>
+        <div className="border-t border-white/10 p-3 lg:border-l lg:border-t-0">
+          <ul className="grid grid-flow-col grid-cols-2 gap-1" style={{ gridTemplateRows: `repeat(${Math.ceil(listed.length / 2)}, auto)` }}>
+            {listed.map((p) => {
+              const isFocus = focus?.id === p.id
+              return (
+                <li key={p.id} className="min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => selectLocation(p)}
+                    onMouseEnter={() => setHoverId(p.id)}
+                    onMouseLeave={() => setHoverId(null)}
+                    className={`w-full rounded-lg px-2.5 py-1.5 text-left transition ${isFocus ? 'bg-white/10' : 'hover:bg-white/[0.06]'}`}
+                  >
+                    <span className={`block truncate text-[13px] font-semibold ${isFocus ? 'text-esy-green-accent' : 'text-white'}`}>{p.label}</span>
+                    <span className="flex items-center gap-1.5 text-xs text-white/50">
+                      <Flag code={p.countryCode} />
+                      <span className="truncate">
+                        {p.city}, {p.country}
+                      </span>
+                    </span>
+                  </button>
                 </li>
-              ))}
+              )
+            })}
           </ul>
-        </div>
-      </div>
+        </div>      </div>
     </div>
   )
 }

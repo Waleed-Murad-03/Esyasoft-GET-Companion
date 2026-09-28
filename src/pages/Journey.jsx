@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { LocateFixed } from 'lucide-react'
-import PageHeader from '../components/ui/PageHeader'
+import { SectionHeader } from '../components/ui/primitives'
 import { StageCalendar, StageSelector } from '../components/journey/CalendarGrid'
 import DayDetailsDrawer from '../components/journey/DayDetailsDrawer'
 import WhatComesNext from '../components/journey/WhatComesNext'
@@ -49,22 +49,17 @@ export default function Journey() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="My 90 Days"
-        title="Your 90-day journey"
-        description="Three stages, ninety days — from orientation to specialization. Choose a stage, then select any day for details, speakers and preparation."
-        aside={
-          journey.todayEntry && (
-            <button type="button" onClick={jumpToToday} className="btn-secondary">
-              <LocateFixed className="size-4" /> Jump to today
-            </button>
-          )
-        }
-      />
-
-      <div className="container-page py-10">
-        <StageSelector
-          days={journey.days}
+      <div className="container-page py-12">
+        <SectionHeader
+          title="Your 90-day journey"
+          action={
+            journey.todayEntry && (
+              <button type="button" onClick={jumpToToday} className="btn-secondary">
+                <LocateFixed className="size-4" /> Jump to today
+              </button>
+            )
+          }
+        />        <StageSelector
           selected={stageId}
           onSelect={setStageId}
           currentDay={journey.currentDay}

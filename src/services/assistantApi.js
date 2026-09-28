@@ -28,11 +28,11 @@ export async function askAssistant(messages, todayISO) {
     })
     const data = await res.json().catch(() => ({}))
     if (data.status) return data
-    return { status: 'error', message: 'The assistant is temporarily unavailable. Please try again.' }
+    return { status: 'error', message: 'Volt is temporarily unavailable. Please try again.' }
   } catch (e) {
     return {
       status: 'error',
-      message: e.name === 'AbortError' ? 'That took too long. Please try again.' : 'Could not reach the assistant. Check your connection and try again.',
+      message: e.name === 'AbortError' ? 'That took too long. Please try again.' : 'Could not reach Volt. Check your connection and try again.',
     }
   } finally {
     clearTimeout(timer)

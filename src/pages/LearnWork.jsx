@@ -1,6 +1,6 @@
 import { SectionHeader } from '../components/ui/primitives'
 import {
-  CareerPaths, ImpactStrip, TechnologyLandscape, Verticals,
+  CareerPaths, TechnologyLandscape, Verticals,
 } from '../components/learn/LearnSections'
 import LocationsMap from '../components/learn/LocationsMap'
 
@@ -9,9 +9,11 @@ export default function LearnWork() {
     <>
       <div className="container-page space-y-20 py-12">
         <section id="verticals" aria-labelledby="verticals-title">
-          <SectionHeader title={<span id="verticals-title">Esyasoft 5 business verticals</span>} />
+          <SectionHeader
+            title={<span id="verticals-title">Esyasoft 5 business verticals</span>}
+            description={'The areas you’ll learn about and work on'}
+          />
           <Verticals />
-          <ImpactStrip />
         </section>
 
         <section id="global-presence" aria-labelledby="presence-title">
@@ -20,11 +22,7 @@ export default function LearnWork() {
         </section>
 
         <section id="technology" aria-labelledby="tech-title">
-          <SectionHeader
-            eyebrow="02 · Understand the technology"
-            title={<span id="tech-title">Technology landscape</span>}
-            description="The platforms, languages and data technologies behind Esyasoft’s solutions — organised from the applications users see to the systems that keep them running."
-          />
+          <SectionHeader title={<span id="tech-title">Technology stack</span>} />
           <TechnologyLandscape />
         </section>
 

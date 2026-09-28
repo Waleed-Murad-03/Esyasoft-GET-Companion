@@ -5,46 +5,9 @@
 
 /** Onboarding page sections, in order (used for the page stepper). */
 export const onboardingSteps = [
-  { id: 'before-you-join', label: 'Before you join' },
-  { id: 'travel', label: 'Travel & arrival' },
-  { id: 'day-one', label: 'Day 1' },
-  { id: 'documents', label: 'Documents & profile' },
-  { id: 'zoho', label: 'Zoho setup' },
-  { id: 'essentials', label: 'Workplace essentials' },
-  { id: 'ready', label: 'Ready to begin' },
-]
-
-export const beforeYouJoin = [
-  {
-    id: 'travel',
-    title: 'Your travel is organised',
-    text: 'Travel to the training campus is arranged as part of the programme. See Travel & arrival below.',
-    to: '#travel',
-  },
-  {
-    id: 'documents',
-    title: 'Keep your details handy',
-    text: 'You will complete your Zoho profile from Day 1 — bank details, degree information, certificates, emergency contacts and address.',
-    to: '#documents',
-  },
-  {
-    id: 'contacts',
-    title: 'Know who to ask',
-    text: 'Questions about reaching the Mangalore training centre go to the Travel & Logistics team.',
-    to: '/resources#contacts',
-  },
-  {
-    id: 'company',
-    title: 'Get to know Esyasoft',
-    text: 'Explore the business verticals, technology landscape and where Esyasoft operates.',
-    to: '/learn',
-  },
-]
-
-export const dayOne = [
-  { id: 'orientation', title: 'Leadership orientation', text: 'Your programme begins with a welcome and leadership orientation. Day 2 is HR & Culture orientation.' },
-  { id: 'zoho', title: 'Zoho onboarding link', text: 'You receive your Zoho onboarding link from Day 1 to set up your employee profile.' },
-  { id: 'time', title: 'Sessions start at 9:30 AM', text: 'Monday to Friday, until 5:30 PM.' },
+  { id: 'travel', label: 'Travel and arrival' },
+  { id: 'welcome-kit', label: 'Welcome kit and laptop' },
+  { id: 'zoho', label: 'Zoho platform' },
 ]
 
 /** Checklist groups shown on the Onboarding page. */

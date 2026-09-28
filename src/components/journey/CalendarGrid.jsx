@@ -23,14 +23,10 @@ export function Legend() {
 }
 
 /** Segmented control for the three 30-day stages. */
-export function StageSelector({ days, selected, onSelect, currentDay, phase }) {
+export function StageSelector({ selected, onSelect, currentDay, phase }) {
   return (
     <div role="tablist" aria-label="Journey stages" className="grid gap-3 md:grid-cols-3">
       {journeyStages.map((stage) => {
-        const stageDays = days.filter((d) => d.day >= stage.from && d.day <= stage.to)
-        const acts = stageDays.filter(isActivity)
-        const done = acts.filter((d) => d.isDone).length
-        const confirmed = acts.filter((d) => !d.contentPending).length
         const isSelected = selected === stage.id
         const isCurrent = phase === 'during' && currentDay >= stage.from && currentDay <= stage.to
         return (
@@ -64,14 +60,6 @@ export function StageSelector({ days, selected, onSelect, currentDay, phase }) {
               )}
             </div>
             <p className={`relative mt-2 text-[13px] leading-snug ${isSelected ? 'text-white/70' : 'text-esy-text'}`}>{stage.description}</p>
-            <div className="relative mt-4">
-              <p className={`flex justify-between text-[11px] font-medium tabular-nums ${isSelected ? 'text-white/55' : 'text-esy-muted'}`}>
-                <span>
-                  {done}/{acts.length} completed
-                </span>
-                <span>{confirmed ? `${confirmed} confirmed sessions` : 'Details coming soon'}</span>
-              </p>
-            </div>
           </button>
         )
       })}

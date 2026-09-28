@@ -2,22 +2,15 @@ import { useEffect, useState } from 'react'
 import { Check } from 'lucide-react'
 import PageHeader from '../components/ui/PageHeader'
 import { ProgressRing } from '../components/ui/primitives'
-import {
-  BeforeYouJoin, ChecklistGroup, DayOne, ReadyToBegin, TravelArrival, WorkplaceEssentials, ZohoAside,
-} from '../components/onboarding/OnboardingSections'
+import { ChecklistGroup, TravelArrival, WelcomeKitAndLaptop, ZohoAside } from '../components/onboarding/OnboardingSections'
 import { onboardingSteps, onboardingTaskGroups } from '../data/onboardingData'
 import { useProgress } from '../context/progress'
 
 const titles = {
-  'before-you-join': ['Before you join', 'A few things to know before your first day.'],
-  travel: ['Travel & arrival', 'Getting to the GCC is organised and supported — wherever you’re joining from.'],
-  'day-one': ['Day 1', 'What to expect on your first day, and what you receive.'],
-  documents: ['Documents & profile', 'Everything you’ll provide through your Zoho onboarding link. Tick items off as you go.'],
-  zoho: ['Zoho setup', 'Set up your employee profile and learn how attendance, leave and holidays work.'],
-  essentials: ['Workplace essentials', 'The day-to-day basics. Full details live in Life & Culture.'],
-  ready: ['Ready to begin', null],
+  travel: ['Travel and arrival', 'Getting to the GCC is organised and supported — wherever you’re joining from.'],
+  'welcome-kit': ['Welcome kit and laptop', 'What you receive on your first day.'],
+  zoho: ['Zoho platform', 'Set up your profile, provide your documents and see how attendance, leave and holidays work. Tick items off as you go.'],
 }
-
 /** Tracks which section is in view for the stepper. */
 function useActiveSection(ids) {
   const [active, setActive] = useState(ids[0])
@@ -41,24 +34,21 @@ function useActiveSection(ids) {
 const ids = onboardingSteps.map((s) => s.id)
 
 export default function Onboarding() {
-  const { tasksDone, tasksTotal, tasks } = useProgress()
+  const { tasksDone, tasksTotal } = useProgress()
   const active = useActiveSection(ids)
   const pct = Math.round((tasksDone / tasksTotal) * 100)
-  const groupDone = (id) => {
-    const g = onboardingTaskGroups.find((x) => x.id === id)
-    return g && g.tasks.every((t) => tasks[t.id])
-  }
+  const stepDone = (id) => id === 'zoho' && tasksDone === tasksTotal
 
   const sectionContent = {
-    'before-you-join': <BeforeYouJoin />,
     travel: <TravelArrival />,
-    'day-one': <DayOne />,
-    documents: <ChecklistGroup group={onboardingTaskGroups[0]} />,
-    zoho: <ChecklistGroup group={onboardingTaskGroups[1]} aside={<ZohoAside />} />,
-    essentials: <WorkplaceEssentials />,
-    ready: <ReadyToBegin />,
+    'welcome-kit': <WelcomeKitAndLaptop />,
+    zoho: (
+      <div className="space-y-5">
+        <ChecklistGroup group={onboardingTaskGroups[1]} aside={<ZohoAside />} />
+        <ChecklistGroup group={onboardingTaskGroups[0]} />
+      </div>
+    ),
   }
-
   return (
     <>
       <PageHeader
@@ -86,7 +76,7 @@ export default function Onboarding() {
           <ol className="sticky top-24 space-y-1 border-l border-esy-border">
             {onboardingSteps.map((s, i) => {
               const isActive = active === s.id
-              const done = groupDone(s.id)
+              const done = stepDone(s.id)
               return (
                 <li key={s.id}>
                   <a
@@ -115,25 +105,17 @@ export default function Onboarding() {
             const [title, desc] = titles[s.id]
             return (
               <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`}>
-                {s.id !== 'ready' && (
-                  <div className="mb-6 flex items-start gap-4">
-                    <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-esy-dark text-sm font-bold tabular-nums text-white">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <h2 id={`${s.id}-title`} className="text-2xl font-bold">
-                        {title}
-                      </h2>
-                      {desc && <p className="mt-1 text-[15px] text-esy-text">{desc}</p>}
-                    </div>
+                <div className="mb-6 flex items-start gap-4">
+                  <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-esy-dark text-sm font-bold tabular-nums text-white">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h2 id={`${s.id}-title`} className="text-2xl font-bold">
+                      {title}
+                    </h2>
+                    {desc && <p className="mt-1 text-[15px] text-esy-text">{desc}</p>}
                   </div>
-                )}
-                {s.id === 'ready' && (
-                  <h2 id={`${s.id}-title`} className="sr-only">
-                    {title}
-                  </h2>
-                )}
-                {sectionContent[s.id]}
+                </div>                {sectionContent[s.id]}
               </section>
             )
           })}

@@ -2,7 +2,7 @@ import { programmePhases } from '../../data/journeyData'
 
 export default function WhatComesNext() {
   return (
-    <section className="relative overflow-hidden rounded-3xl bg-esy-dark p-6 text-white sm:p-10" aria-labelledby="phases-title">
+    <section id="phases" className="relative scroll-mt-24 overflow-hidden rounded-3xl bg-esy-dark p-6 text-white sm:p-10" aria-labelledby="phases-title">
       <div className="grid-motif pointer-events-none absolute inset-0" />
       <div className="pointer-events-none absolute -right-20 -top-20 size-72 rounded-full bg-esy-green/25 blur-3xl" />
       <div className="relative">

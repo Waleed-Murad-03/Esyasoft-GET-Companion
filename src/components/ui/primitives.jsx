@@ -4,7 +4,7 @@ import { Check, Link2Off } from 'lucide-react'
 export function SectionHeader({ eyebrow, title, description, action, className = '', align = 'left' }) {
   return (
     <div
-      className={`mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between ${
+      className={`${eyebrow ? 'mb-8' : 'mb-4'} flex flex-col gap-4 md:flex-row md:items-end md:justify-between ${
         align === 'center' ? 'md:flex-col md:items-center text-center' : ''
       } ${className}`}
     >
@@ -12,7 +12,7 @@ export function SectionHeader({ eyebrow, title, description, action, className =
         {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
         <h2
           className={
-            eyebrow || description
+            eyebrow
               ? 'text-2xl font-bold sm:text-[28px] sm:leading-tight'
               : 'text-[26px] font-bold leading-tight text-esy-green sm:text-[30px]'
           }

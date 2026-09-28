@@ -18,7 +18,7 @@ export const PROGRAM_TOTAL_DAYS = 90
 
 /** The three 30-day stages. Edit names/descriptions freely. */
 export const journeyStages = [
-  { id: 'foundation', label: 'Foundation', from: 1, to: 30, description: 'Orientation, culture and the energy domains Esyasoft works in.' },
+  { id: 'foundation', label: 'Foundation', from: 1, to: 30, description: 'Orientation, culture and domains' },
   { id: 'development', label: 'Development', from: 31, to: 60, description: 'Business skills and technical foundations.' },
   { id: 'specialization', label: 'Specialization', from: 61, to: 90, description: 'Deeper, role-oriented learning.' },
 ]
@@ -39,7 +39,7 @@ export const programmeSessions = {
       'Your first day at Esyasoft. Get welcomed into the Graduate Engineer Trainee Programme and hear about the company’s direction and the role graduates play in it.',
     prep: [
       'Wear the official Esyasoft T-shirt from your welcome kit',
-      { label: 'Review your Day 1 onboarding guide', to: '/onboarding#day-one' },
+      { label: 'See your welcome kit and laptop', to: '/onboarding#welcome-kit' },
     ],
   },
   '2026-09-08': {
@@ -52,7 +52,7 @@ export const programmeSessions = {
       'An introduction to Esyasoft’s people practices, culture and workplace guidelines, including Zoho onboarding and the attendance and leave process.',
     prep: [
       'Wear the official Esyasoft T-shirt from your welcome kit',
-      { label: 'Open your documents & Zoho checklist', to: '/onboarding#documents' },
+      { label: 'Open your documents & Zoho checklist', to: '/onboarding#zoho' },
     ],
   },
   '2026-09-09': {

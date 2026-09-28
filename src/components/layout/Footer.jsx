@@ -1,13 +1,56 @@
 import { Link } from 'react-router-dom'
 import logo from '../../assets/images/esyasoft-logo.jpeg'
-import { NAV_ITEMS } from './Navbar'
 import { company } from '../../data/companyData'
+
+/** Footer site map: each page and the sections on it (anchors match the section ids). */
+const SITE_MAP = [
+  { to: '/', label: 'Home', sections: [] },
+  { to: '/journey', label: 'My 90 Days', sections: [{ id: 'phases', label: 'Programme phases' }] },
+  {
+    to: '/onboarding',
+    label: 'Onboarding',
+    sections: [
+      { id: 'travel', label: 'Travel and arrival' },
+      { id: 'welcome-kit', label: 'Welcome kit and laptop' },
+      { id: 'zoho', label: 'Zoho platform' },
+    ],
+  },
+  {
+    to: '/learn',
+    label: 'Learn & Work',
+    sections: [
+      { id: 'verticals', label: 'Business verticals' },
+      { id: 'global-presence', label: 'Global presence' },
+      { id: 'technology', label: 'Technology stack' },
+      { id: 'journey-lead', label: 'Where your journey could lead' },
+    ],
+  },
+  {
+    to: '/life',
+    label: 'Life & Culture',
+    sections: [
+      { id: 'gcc', label: 'Campus and accommodation' },
+      { id: 'daily-life', label: 'A typical weekday' },
+      { id: 'guidelines', label: 'Rules of conduct' },
+      { id: 'explore-nearby', label: 'Explore nearby' },
+    ],
+  },
+  {
+    to: '/resources',
+    label: 'Resources',
+    sections: [
+      { id: 'benefits', label: 'Benefits' },
+      { id: 'contacts', label: 'Who to contact' },
+      { id: 'tools', label: 'Tools' },
+    ],
+  },
+]
 
 export default function Footer() {
   return (
     <footer className="relative mt-24 overflow-hidden bg-esy-dark text-white/70">
       <div className="grid-motif pointer-events-none absolute inset-0 opacity-60" />
-      <div className="container-page relative grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="container-page relative grid gap-10 py-14 lg:grid-cols-[1fr_2.6fr]">
         <div>
           <div className="inline-flex rounded-xl bg-white px-4 py-3">
             <img src={logo} alt="Esyasoft" className="h-9 w-auto" />
@@ -17,28 +60,26 @@ export default function Footer() {
             next, where Esyasoft operates, life at the GCC and where to get trusted help.
           </p>
         </div>
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/40">Navigate</p>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {NAV_ITEMS.map((i) => (
-              <li key={i.to}>
-                <Link to={i.to} className="transition hover:text-esy-green-accent">
-                  {i.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/40">Need help?</p>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            <li><Link to="/onboarding" className="transition hover:text-esy-green-accent">Onboarding guide</Link></li>
-            <li><Link to="/resources#contacts" className="transition hover:text-esy-green-accent">Who to Contact</Link></li>
-            <li><Link to="/resources#benefits" className="transition hover:text-esy-green-accent">Benefits</Link></li>
-            <li><Link to="/life#guidelines" className="transition hover:text-esy-green-accent">Campus Guidelines</Link></li>
-          </ul>
-        </div>
-      </div>
+        <nav aria-label="Site map" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
+          {SITE_MAP.map((page) => (
+            <div key={page.to}>
+              <Link to={page.to} className="text-sm font-semibold text-white transition hover:text-esy-green-accent">
+                {page.label}
+              </Link>
+              {page.sections.length > 0 && (
+                <ul className="mt-3 space-y-2 text-sm">
+                  {page.sections.map((s) => (
+                    <li key={s.id}>
+                      <Link to={`${page.to}#${s.id}`} className="transition hover:text-esy-green-accent">
+                        {s.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </nav>      </div>
       <div className="relative border-t border-white/10">
         <div className="container-page flex flex-col gap-2 py-5 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
           <p>{company.name} · {company.tagline}</p>

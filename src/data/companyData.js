@@ -44,7 +44,7 @@ export const verticals = [
 export const impact = {
   show: true,
   stats: [
-    { value: '50M+', label: 'Connected Endpoints' },
+    { value: '50M+', label: 'Endpoints' },
     { value: '10+', label: 'Countries' },
     { value: '40+', label: 'Utilities Served' },
   ],

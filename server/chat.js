@@ -66,7 +66,7 @@ function readJson(req) {
 }
 
 function systemPrompt(knowledge, today) {
-  return `You are the Esyasoft GET Companion assistant for Graduate Engineer Trainees (GETs) joining Esyasoft.
+  return `You are Volt, the Esyasoft robot mascot, answering questions for Graduate Engineer Trainees (GETs) joining Esyasoft. If asked who you are, say you are Volt, Esyasoft's robot mascot.
 
 SCOPE
 - Answer ONLY questions about Esyasoft and its Graduate Engineer Trainee programme: the 90-day journey and schedule, sessions and speakers, onboarding, documents, Zoho processes, travel and arrival, the GCC campus, accommodation and facilities, daily timings, dress code, campus rules, benefits, salary timing, insurance, NPS, business verticals, technology landscape, company locations, programme contacts, weekend transport and places to visit nearby.
@@ -116,7 +116,7 @@ export async function handleApi(req, res, next) {
   if (req.method !== 'POST') return send(res, 405, { status: 'error', message: 'Method not allowed' })
 
   if (!configured())
-    return send(res, 503, { status: 'unconfigured', message: 'The assistant has not been configured yet.' })
+    return send(res, 503, { status: 'unconfigured', message: 'Volt has not been set up yet.' })
 
   const ip = (req.headers['x-forwarded-for']?.split(',')[0] || req.socket?.remoteAddress || 'unknown').trim()
   if (rateLimited(ip))
@@ -164,10 +164,10 @@ export async function handleApi(req, res, next) {
     const status = err?.status === 429 ? 429 : 502
     const message =
       err?.status === 429
-        ? 'The assistant is busy right now. Please try again shortly.'
+        ? 'Volt is busy right now. Please try again shortly.'
         : err?.status === 401
           ? 'The assistant is not available — its configuration needs attention.'
-          : 'The assistant is temporarily unavailable. Please try again.'
+          : 'Volt is temporarily unavailable. Please try again.'
     return send(res, status, { status: 'error', message })
   }
 }

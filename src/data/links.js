@@ -27,7 +27,7 @@ export const tools = [
 export const quickActions = [
   { id: 'zoho', label: 'Zoho', description: 'Profile & onboarding', icon: LayoutGrid, href: externalLinks.zoho },
   { id: 'attendance', label: 'Attendance & Leave', description: 'Managed through Zoho', icon: CalendarCheck2, href: externalLinks.zohoAttendanceLeave },
-  { id: 'assistant', label: 'Ask the Companion', description: 'Instant answers about the GET programme', icon: Sparkles, action: 'open-chat' },
+  { id: 'assistant', label: 'Ask Volt', description: 'Instant answers about the GET programme', icon: Sparkles, action: 'open-chat' },
   { id: 'onboarding', label: 'Onboarding', description: 'Documents, Zoho & arrival', icon: ClipboardList, to: '/onboarding' },
   { id: 'contacts', label: 'Who to Contact', description: 'Travel, logistics & HR', icon: Contact, to: '/resources#contacts' },
   { id: 'calendar', label: 'View Calendar', description: 'Your first 90 days', icon: CalendarDays, to: '/journey' },

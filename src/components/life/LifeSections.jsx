@@ -94,12 +94,11 @@ export function Guidelines() {
   return (
     <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
       {conductRules.map((r) => (
-        <li key={r.id} className="card flex flex-col p-5">
-          <span className="flex size-10 items-center justify-center rounded-xl bg-esy-background text-esy-charcoal">
+        <li key={r.id} className="card flex items-center gap-3.5 p-4">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-esy-background text-esy-charcoal">
             <r.icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
           </span>
-          <p className="mt-4 text-[15px] font-semibold text-esy-dark">{r.title}</p>
-          <p className="mt-1 text-sm leading-relaxed text-esy-text">{r.text}</p>
+          <p className="text-sm font-semibold leading-snug text-esy-dark">{r.title}</p>
         </li>
       ))}
     </ul>
