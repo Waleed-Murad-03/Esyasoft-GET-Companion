@@ -15,9 +15,20 @@ export const places = [
   { id: 'sunset-point', name: 'Evening Sunset Point', category: 'Sunset view', kind: 'sunset' },
 ]
 
-export const weekendTransport = {
-  title: 'Weekend city transport',
-  text: 'Transportation is arranged on weekends for Graduate Engineer Trainees to visit Mangaluru city, according to programme arrangements.',
-  from: 'GCC Campus',
-  to: 'Mangaluru',
+/** Getting around: the programme's Saturday bus and autos (three-wheeled auto rickshaws). */
+export const cityTransport = {
+  bus: {
+    title: 'Saturday city bus',
+    text: 'Arranged by the programme to take you into the city.',
+    from: 'GCC Campus',
+    to: 'Mangaluru',
+  },
+  auto: {
+    title: 'Auto',
+    text: 'The local three-wheeled auto rickshaw, for getting around on your own.',
+    options: [
+      { id: 'uber', title: 'Book on Uber', text: 'Request an Uber Auto from the app.' },
+      { id: 'stand', title: 'Auto stand', text: 'About 100 m from the building — turn left as you exit.' },
+    ],
+  },
 }

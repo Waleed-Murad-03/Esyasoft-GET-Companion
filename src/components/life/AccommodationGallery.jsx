@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react'
-import { gallery, galleryGroups } from '../../data/accommodationData'
+import { gallery } from '../../data/accommodationData'
 
 function Lightbox({ items, index, onClose, onIndex }) {
   const item = items[index]
@@ -117,33 +117,15 @@ function Tile({ item, onOpen, className = '', featured = false }) {
 }
 
 export default function AccommodationGallery() {
-  const [group, setGroup] = useState('all')
   const [open, setOpen] = useState(null)
 
-  const items = useMemo(() => (group === 'all' ? gallery : gallery.filter((g) => g.group === group)), [group])
+  const items = gallery
   const featured = items.find((i) => i.featured) || items[0]
   const rest = items.filter((i) => i !== featured)
 
   return (
     <div>
-      <div className="mb-5 inline-flex rounded-xl border border-esy-border bg-white p-1" role="tablist" aria-label="Filter photos">
-        {galleryGroups.map((g) => (
-          <button
-            key={g.id}
-            type="button"
-            role="tab"
-            aria-selected={group === g.id}
-            onClick={() => setGroup(g.id)}
-            className={`rounded-lg px-4 py-1.5 text-sm font-medium transition ${
-              group === g.id ? 'bg-esy-dark text-white' : 'text-esy-muted hover:text-esy-charcoal'
-            }`}
-          >
-            {g.label}
-          </button>
-        ))}
-      </div>
-
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-[repeat(2,200px)] lg:grid-rows-[repeat(2,230px)]" key={group}>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-[repeat(2,200px)] lg:grid-rows-[repeat(2,230px)]">
         <Tile
           item={featured}
           featured

@@ -33,7 +33,6 @@ export function StageSelector({ days, selected, onSelect, currentDay, phase }) {
         const confirmed = acts.filter((d) => !d.contentPending).length
         const isSelected = selected === stage.id
         const isCurrent = phase === 'during' && currentDay >= stage.from && currentDay <= stage.to
-        const pct = acts.length ? Math.round((done / acts.length) * 100) : 0
         return (
           <button
             key={stage.id}
@@ -66,10 +65,7 @@ export function StageSelector({ days, selected, onSelect, currentDay, phase }) {
             </div>
             <p className={`relative mt-2 text-[13px] leading-snug ${isSelected ? 'text-white/70' : 'text-esy-text'}`}>{stage.description}</p>
             <div className="relative mt-4">
-              <div className={`h-1 overflow-hidden rounded-full ${isSelected ? 'bg-white/15' : 'bg-esy-green-light/70'}`}>
-                <div className="h-full rounded-full bg-esy-green transition-[width] duration-700" style={{ width: `${pct}%` }} />
-              </div>
-              <p className={`mt-2 flex justify-between text-[11px] font-medium tabular-nums ${isSelected ? 'text-white/55' : 'text-esy-muted'}`}>
+              <p className={`flex justify-between text-[11px] font-medium tabular-nums ${isSelected ? 'text-white/55' : 'text-esy-muted'}`}>
                 <span>
                   {done}/{acts.length} completed
                 </span>

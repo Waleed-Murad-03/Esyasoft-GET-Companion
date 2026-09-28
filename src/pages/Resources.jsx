@@ -1,12 +1,9 @@
-import PageHeader from '../components/ui/PageHeader'
 import { SectionHeader } from '../components/ui/primitives'
 import { Benefits, Tools, WhoToContact } from '../components/resources/ResourceSections'
 
 export default function Resources() {
   return (
     <>
-      <PageHeader eyebrow="Resources" title="Services, benefits and people" />
-
       <div className="container-page space-y-20 py-12">
         <section id="benefits" aria-labelledby="benefits-title">
           <SectionHeader title={<span id="benefits-title">Benefits</span>} />

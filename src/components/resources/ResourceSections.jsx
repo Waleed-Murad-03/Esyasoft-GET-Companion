@@ -35,25 +35,27 @@ function ContactAction({ kind, value }) {
   const Icon = kind === 'email' ? Mail : Phone
   const label = kind === 'email' ? 'Email' : 'Call'
   const primary = kind === 'email'
+  const base = 'flex size-10 items-center justify-center rounded-xl transition'
   if (value)
     return (
       <a
         href={kind === 'email' ? `mailto:${value}` : `tel:${value.replace(/\s/g, '')}`}
-        className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
-          primary ? 'bg-esy-dark text-white hover:bg-esy-charcoal' : 'bg-esy-background text-esy-charcoal hover:bg-esy-green-pale'
-        }`}
-        title={value}
+        className={`${base} ${primary ? 'bg-esy-dark text-esy-green-accent hover:bg-esy-charcoal' : 'bg-esy-background text-esy-charcoal hover:bg-esy-green-pale'}`}
+        title={`${label}: ${value}`}
+        aria-label={`${label} ${value}`}
       >
-        <Icon className={`size-4 ${primary ? 'text-esy-green-accent' : ''}`} /> {label}
+        <Icon className="size-4" aria-hidden="true" />
       </a>
     )
   return (
     <span
-      className="inline-flex flex-1 cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-dashed border-esy-border px-3 py-2.5 text-sm font-semibold text-esy-muted"
+      className={`${base} cursor-not-allowed border border-dashed border-esy-border text-esy-muted`}
       title={`${label} details to be added`}
+      aria-label={`${label} (details to be added)`}
       aria-disabled="true"
+      role="img"
     >
-      <Icon className="size-4" /> {label}
+      <Icon className="size-4" aria-hidden="true" />
     </span>
   )
 }
@@ -64,16 +66,20 @@ export function WhoToContact() {
       {contacts.map((c) => {
         const Icon = areaIcon(c.area)
         return (
-          <article key={c.id} className="card card-hover flex flex-col p-6">
-            <span className="inline-flex items-center gap-1.5 self-start rounded-lg bg-esy-background px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-esy-charcoal">
+          <article key={c.id} className="card card-hover p-6">
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-esy-background px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-esy-charcoal">
               <Icon className="size-3.5 text-esy-green" aria-hidden="true" />
               {c.area}
             </span>
-            <h3 className="mt-4 text-xl font-extrabold">{c.name}</h3>
-            <p className="mt-0.5 flex-1 text-sm font-medium text-esy-green-dark">{c.role}</p>
-            <div className="mt-5 flex gap-2 border-t border-esy-border pt-5">
-              <ContactAction kind="email" value={c.email} />
-              <ContactAction kind="phone" value={c.phone} />
+            <div className="mt-4 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <h3 className="text-xl font-extrabold">{c.name}</h3>
+                <p className="mt-0.5 text-sm font-medium text-esy-green-dark">{c.role}</p>
+              </div>
+              <div className="flex shrink-0 gap-2">
+                <ContactAction kind="email" value={c.email} />
+                <ContactAction kind="phone" value={c.phone} />
+              </div>
             </div>
           </article>
         )

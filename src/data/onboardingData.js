@@ -44,7 +44,7 @@ export const beforeYouJoin = [
 export const dayOne = [
   { id: 'orientation', title: 'Leadership orientation', text: 'Your programme begins with a welcome and leadership orientation. Day 2 is HR & Culture orientation.' },
   { id: 'zoho', title: 'Zoho onboarding link', text: 'You receive your Zoho onboarding link from Day 1 to set up your employee profile.' },
-  { id: 'time', title: 'Sessions start at 9:30 AM', text: 'Monday to Friday. The finishing time depends on the day’s content.' },
+  { id: 'time', title: 'Sessions start at 9:30 AM', text: 'Monday to Friday, until 5:30 PM.' },
 ]
 
 /** Checklist groups shown on the Onboarding page. */

@@ -10,7 +10,15 @@ export function SectionHeader({ eyebrow, title, description, action, className =
     >
       <div className={align === 'center' ? 'mx-auto max-w-2xl' : 'max-w-2xl'}>
         {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
-        <h2 className="text-2xl font-bold sm:text-[28px] sm:leading-tight">{title}</h2>
+        <h2
+          className={
+            eyebrow || description
+              ? 'text-2xl font-bold sm:text-[28px] sm:leading-tight'
+              : 'text-[26px] font-bold leading-tight text-esy-green sm:text-[30px]'
+          }
+        >
+          {title}
+        </h2>
         {description && <p className="mt-2 text-[15px] leading-relaxed text-esy-text">{description}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}

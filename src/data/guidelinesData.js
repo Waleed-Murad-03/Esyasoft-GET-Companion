@@ -1,25 +1,22 @@
-import { LogOut, MoonStar, BedDouble, Wine, CalendarCheck2 } from 'lucide-react'
+import { LogOut, MoonStar, BedDouble, Wine, Shirt } from 'lucide-react'
 
-/** Daily schedule. Exact break times are not fixed — only durations are shown. */
+/** Daily schedule. Tea-break times are approximate. */
 export const dailySchedule = {
   start: '9:30 AM',
-  end: 'Depends on the day’s session / content',
+  end: '5:30 PM',
   workingDays: 'Monday – Friday',
   weekends: 'Saturday & Sunday are normally off, unless a specific programme activity is communicated.',
-  // Shape of a typical day, left to right. `weight` sets relative width only.
+  // A typical day, left to right, drawn to scale (24-hour times).
   flow: [
-    { kind: 'start', label: 'Start', detail: '9:30 AM' },
-    { kind: 'session', label: 'Session', weight: 3 },
-    { kind: 'break', label: 'Tea break', detail: '~20 min', weight: 1 },
-    { kind: 'session', label: 'Session', weight: 3 },
-    { kind: 'lunch', label: 'Lunch', detail: '~1 hour', weight: 2 },
-    { kind: 'session', label: 'Session', weight: 3 },
-    { kind: 'break', label: 'Tea break', detail: '~20 min', weight: 1 },
-    { kind: 'session', label: 'Session', weight: 3 },
-    { kind: 'end', label: 'End', detail: 'Varies' },
+    { kind: 'session', label: 'Session', from: '9:30', to: '11:30' },
+    { kind: 'break', label: 'Tea break', from: '11:30', to: '11:50' },
+    { kind: 'session', label: 'Session', from: '11:50', to: '13:30' },
+    { kind: 'lunch', label: 'Lunch', from: '13:30', to: '14:30' },
+    { kind: 'session', label: 'Session', from: '14:30', to: '15:40' },
+    { kind: 'break', label: 'Tea break', from: '15:40', to: '16:00' },
+    { kind: 'session', label: 'Session', from: '16:00', to: '17:30' },
   ],
 }
-
 export const dressCode = [
   { when: 'Days 1–2', what: 'Official Esyasoft T-shirt', detail: 'Supplied in your welcome kit.' },
   { when: 'After orientation', what: 'Business casual', detail: 'Neat, professional everyday wear.' },
@@ -30,5 +27,5 @@ export const conductRules = [
   { id: 'return', icon: MoonStar, title: 'Return before 10:00 PM', text: 'Return according to programme / campus instructions.' },
   { id: 'overnight', icon: BedDouble, title: 'Staying out overnight?', text: 'Inform your designated manager as early as possible.' },
   { id: 'alcohol', icon: Wine, title: 'No alcohol on campus', text: 'Alcohol is not permitted within the campus.' },
-  { id: 'zoho', icon: CalendarCheck2, title: 'Attendance via Zoho', text: 'Attendance, leave and holiday processes are handled through Zoho.' },
+  { id: 'dress', icon: Shirt, title: 'Business casual', text: 'Neat, professional everyday wear.' },
 ]

@@ -2,14 +2,13 @@ import PageHeader from '../components/ui/PageHeader'
 import { SectionHeader } from '../components/ui/primitives'
 import AccommodationGallery from '../components/life/AccommodationGallery'
 import {
-  DailyLife, ExploreNearby, GccHighlights, Guidelines, WeekendTransport,
+  CityTransport, DailyLife, ExploreNearby, Guidelines,
 } from '../components/life/LifeSections'
-import { placesIntro } from '../data/placesData'
 
 const sections = [
   { id: 'gcc', label: 'Life at the GCC' },
   { id: 'daily-life', label: 'Daily Life' },
-  { id: 'guidelines', label: 'Guidelines' },
+  { id: 'guidelines', label: 'Rules of conduct' },
   { id: 'explore-nearby', label: 'Weekends & Nearby' },
 ]
 
@@ -19,7 +18,7 @@ export default function LifeCulture() {
       <PageHeader
         eyebrow="Life & Culture"
         title="Life at Esyasoft"
-        description="ll’ll live and learn, what you receive on day one, how a typical day runs, and how to make the most of your weekends."
+        description="Where you’ll live and learn, how a typical day runs, and how to make the most of your weekends."
       >
         <nav aria-label="Page sections" className="mt-6 flex flex-wrap gap-2">
           {sections.map((s) => (
@@ -36,12 +35,7 @@ export default function LifeCulture() {
 
       <div className="container-page space-y-20 py-12">
         <section id="gcc" aria-labelledby="gcc-title">
-          <SectionHeader
-            eyebrow="Life at the GCC"
-            title={<span id="gcc-title">Your campus and accommodation</span>}
-            description="Real photographs of the Global Capability Centre — the workspace, facilities and rooms that will be home during your programme."
-          />
-          <GccHighlights />
+          <SectionHeader title={<span id="gcc-title">Campus and accommodation</span>} />
           <AccommodationGallery />
         </section>
 
@@ -55,21 +49,13 @@ export default function LifeCulture() {
         </section>
 
         <section id="guidelines" aria-labelledby="guidelines-title">
-          <SectionHeader
-            eyebrow="Campus & conduct"
-            title={<span id="guidelines-title">Good to know</span>}
-            description="A few simple guidelines that keep campus life safe and comfortable for everyone."
-          />
+          <SectionHeader title={<span id="guidelines-title">Rules of conduct</span>} />
           <Guidelines />
         </section>
 
         <section id="explore-nearby" aria-labelledby="nearby-title" className="space-y-8">
-          <SectionHeader
-            eyebrow={placesIntro.title}
-            title={<span id="nearby-title">Make the most of your weekends.</span>}
-            description={`${placesIntro.subtitle}.`}
-          />
-          <WeekendTransport />
+          <SectionHeader title={<span id="nearby-title">Explore nearby</span>} />
+          <CityTransport />
           <ExploreNearby />
         </section>
       </div>

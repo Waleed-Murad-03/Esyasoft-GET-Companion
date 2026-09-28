@@ -75,7 +75,7 @@ export async function loadKnowledge() {
       locations: locations.locations.map(({ label, city, country }) => ({ company: label, city, country })),
     },
     technologyLandscape: technology.technologyCategories.map(({ title, items }) => ({ area: title, technologies: items })),
-    weekendsAndNearby: { weekendTransport: places.weekendTransport, placesToVisit: places.places, region: places.placesIntro.subtitle },
+    weekendsAndNearby: { cityTransport: places.cityTransport, placesToVisit: places.places, region: places.placesIntro.subtitle },
     notYetProvided: supplementary.notYetProvided,
   })
   return cached
