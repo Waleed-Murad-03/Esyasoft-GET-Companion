@@ -80,8 +80,7 @@ export default function Navbar() {
           <Link to="/" className="flex items-center gap-3 rounded-lg" aria-label="Esyasoft GET Companion — Home">
             <img src={logo} alt="Esyasoft" className="h-9 w-auto mix-blend-multiply sm:h-10" />
           </Link>
-          <div className="hidden items-center gap-2 border-l border-esy-border pl-3 sm:flex">
-            <span className="hidden text-[11px] font-semibold uppercase tracking-[0.14em] text-esy-muted xl:inline">Guide</span>
+          <div className="hidden items-center border-l border-esy-border pl-3 sm:flex">
             <GuideToggle />
           </div>
         </div>
