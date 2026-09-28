@@ -12,36 +12,31 @@ export const verticals = [
     id: 'smart-utility',
     title: 'Smart Utility Solutions',
     icon: Gauge,
-    description: 'Smart metering, AMI, IoT connectivity, utility data platforms and digital utility operations.',
-    tags: ['Smart Metering', 'AMI', 'IoT', 'MDMS'],
+    description: 'Smart metering and AMI, IoT connectivity, meter data management (MDMS), utility data platforms and digital utility operations.',
   },
   {
     id: 'software-ai',
     title: 'Software, Analytics & AI',
     icon: BrainCircuit,
     description: 'Software platforms, analytics, AI, digital twins, forecasting and operational intelligence.',
-    tags: ['Analytics', 'AI', 'Digital Twins', 'Forecasting'],
   },
   {
     id: 'eaas',
     title: 'Energy as a Service',
     icon: Leaf,
     description: 'Energy optimization, renewable-energy access, demand flexibility and managed energy solutions.',
-    tags: ['Optimization', 'Renewables', 'Flexibility'],
   },
   {
     id: 'bess',
     title: 'Battery Energy Storage Systems (BESS)',
     icon: BatteryCharging,
     description: 'Storage supporting renewable integration, grid stability, peak management and energy resilience.',
-    tags: ['Grid Stability', 'Peak Management', 'Resilience'],
   },
   {
     id: 'e-mobility',
     title: 'E-Mobility',
     icon: PlugZap,
-    description: 'EV charging infrastructure, charge-point management, fleet electrification and connected mobility.',
-    tags: ['EV Charging', 'CPMS', 'Fleet'],
+    description: 'EV charging infrastructure, charge-point management systems (CPMS), fleet electrification and connected mobility.',
   },
 ]
 

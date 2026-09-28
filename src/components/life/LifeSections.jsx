@@ -85,10 +85,7 @@ function DayFlow() {
 export function DailyLife() {
   return (
     <div className="card p-6 sm:p-7">
-      <h3 className="text-lg font-bold">A typical day</h3>
-      <div className="mt-6">
-        <DayFlow />
-      </div>
+      <DayFlow />
     </div>
   )
 }
@@ -127,20 +124,22 @@ export function CityTransport() {
             <h3 className="text-xl font-bold text-white">{bus.title}</h3>
           </div>
           <p className="mt-3 text-[15px] leading-relaxed text-white/70">{bus.text}</p>
-          <div className="mt-auto flex items-center gap-3 pt-8" role="img" aria-label={`Route from ${bus.from} to ${bus.to}`}>
+          <div className="mt-auto flex items-center gap-3 pt-8" role="img" aria-label={`Leaves ${bus.from} at ${bus.leavesFrom}, leaves ${bus.to} at ${bus.leavesTo}`}>
             <div className="flex shrink-0 flex-col items-center gap-2 text-center">
+              <span className="text-xs font-semibold tabular-nums text-esy-green-accent">Leaves at {bus.leavesFrom}</span>
               <span className="flex size-12 items-center justify-center rounded-full border border-white/15 bg-white/10">
                 <Building2 className="size-5 text-esy-green-accent" strokeWidth={1.75} />
               </span>
               <span className="text-xs font-semibold text-white/80">{bus.from}</span>
             </div>
-            <div className="relative mb-6 h-12 flex-1">
+            <div className="relative my-6 h-12 flex-1">
               <span className="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-esy-green/60" />
               <span className="bus-drive absolute top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-xl bg-esy-green text-white shadow-glow">
                 <Bus className="size-5" />
               </span>
             </div>
             <div className="flex shrink-0 flex-col items-center gap-2 text-center">
+              <span className="text-xs font-semibold tabular-nums text-esy-green-accent">Leaves at {bus.leavesTo}</span>
               <span className="flex size-12 items-center justify-center rounded-full bg-esy-green text-white shadow-glow">
                 <MapPin className="size-5" strokeWidth={1.75} />
               </span>

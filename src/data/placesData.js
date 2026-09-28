@@ -22,6 +22,8 @@ export const cityTransport = {
     text: 'Arranged by the programme to take you into the city.',
     from: 'GCC Campus',
     to: 'Mangaluru',
+    leavesFrom: '9:30',
+    leavesTo: '17:30',
   },
   auto: {
     title: 'Auto',

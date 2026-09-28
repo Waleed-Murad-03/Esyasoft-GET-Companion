@@ -14,9 +14,11 @@ export function Benefits() {
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {benefits.map((b) => (
           <li key={b.id} className="card card-hover flex flex-col p-6">
-            <IconTile icon={benefitIcons[b.id]} tone="solid" size="lg" />
-            <h3 className="mt-5 text-lg font-bold text-esy-dark">{b.title}</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-esy-text">{b.description}</p>
+            <div className="flex min-h-14 items-center gap-3.5">
+              <IconTile icon={benefitIcons[b.id]} tone="solid" size="lg" />
+              <h3 className="text-lg font-bold leading-snug text-esy-dark">{b.title}</h3>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-esy-text">{b.description}</p>
           </li>
         ))}
       </ul>

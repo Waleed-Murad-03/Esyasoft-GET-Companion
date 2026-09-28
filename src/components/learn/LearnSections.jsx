@@ -4,38 +4,46 @@ import {
 import { verticals, impact, learningJourney, specializationTracks, company } from '../../data/companyData'
 import { technologyCategories, technologyLayers } from '../../data/technologyData'
 import { IconTile } from '../ui/primitives'
-
+import imgSmartUtility from '../../assets/images/vertical-smart-utility.jpg'
+import imgSoftwareAi from '../../assets/images/vertical-software-ai.jpg'
+import imgEaas from '../../assets/images/vertical-eaas.jpg'
+import imgBess from '../../assets/images/vertical-bess.jpg'
+import imgEMobility from '../../assets/images/vertical-e-mobility.jpg'
 /* ─────────────────────────── Business verticals ─────────────────────────── */
+const verticalImages = {
+  'smart-utility': imgSmartUtility,
+  'software-ai': imgSoftwareAi,
+  eaas: imgEaas,
+  bess: imgBess,
+  'e-mobility': imgEMobility,
+}
+
 export function VerticalCard({ vertical, index, large = false }) {
   const Icon = vertical.icon
   return (
-    <article
-      className={`group card card-hover relative flex h-full flex-col overflow-hidden p-6 ${large ? 'sm:p-7' : ''}`}
-    >
-      <div className="dot-motif pointer-events-none absolute -right-6 -top-6 size-32 opacity-0 transition duration-300 group-hover:opacity-100 [mask-image:radial-gradient(circle,black,transparent_70%)]" />
-      <div className="relative flex items-start justify-between">
-        <span className="flex size-12 items-center justify-center rounded-xl border border-esy-green-light bg-esy-green-pale text-esy-green transition duration-300 group-hover:border-esy-green group-hover:bg-esy-green group-hover:text-white">
-          <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
-        </span>
-        <span className="text-sm font-semibold tabular-nums text-esy-border transition group-hover:text-esy-green-light">
+    <article className="group card card-hover flex h-full flex-col overflow-hidden">
+      <div className={`relative overflow-hidden bg-esy-border ${large ? 'aspect-[16/7]' : 'aspect-[16/9]'}`}>
+        <img
+          src={verticalImages[vertical.id]}
+          alt=""
+          loading="lazy"
+          className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-esy-dark/40 via-transparent to-transparent" />
+        <span className="absolute right-4 top-4 rounded-full bg-esy-dark/60 px-2.5 py-1 text-xs font-semibold tabular-nums text-white backdrop-blur">
           {String(index + 1).padStart(2, '0')}
         </span>
       </div>
-      <h3 className={`relative mt-6 font-bold uppercase tracking-wide text-esy-dark ${large ? 'text-lg' : 'text-[15px]'}`}>
-        {vertical.title}
-      </h3>
-      <p className="relative mt-2 flex-1 text-sm leading-relaxed text-esy-text">{vertical.description}</p>
-      <ul className="relative mt-5 flex flex-wrap gap-1.5">
-        {vertical.tags.map((t) => (
-          <li key={t} className="rounded-md bg-esy-background px-2 py-1 text-[11px] font-medium text-esy-charcoal">
-            {t}
-          </li>
-        ))}
-      </ul>
+      <div className={`flex flex-1 flex-col px-6 pb-6 ${large ? 'sm:px-7 sm:pb-7' : ''}`}>
+        <span className="relative -mt-6 flex size-12 items-center justify-center rounded-xl bg-esy-green text-white shadow-card ring-4 ring-white">
+          <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
+        </span>
+        <h3 className="mt-4 text-base font-bold uppercase tracking-wide text-esy-dark">{vertical.title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-esy-text">{vertical.description}</p>
+      </div>
     </article>
   )
 }
-
 export function Verticals() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
