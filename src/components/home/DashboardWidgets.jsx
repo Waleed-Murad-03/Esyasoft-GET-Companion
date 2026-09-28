@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, CalendarCheck2, ClipboardCheck, MessageSquareText, ChevronRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, CalendarCheck2, ClipboardCheck, ChevronRight } from 'lucide-react'
 import { useProgress } from '../../context/progress'
 import { quickActions } from '../../data/links'
 import { IconTile, NotConfigured, ProgressBar } from '../ui/primitives'
@@ -53,11 +53,10 @@ export function UpcomingCard() {
 
 /* ─────────────────────────── Progress ─────────────────────────── */
 export function ProgressOverview() {
-  const { journey, tasksDone, tasksTotal, checkInsDone, checkInsTotal } = useProgress()
+  const { journey, tasksDone, tasksTotal } = useProgress()
   const rows = [
     { icon: CalendarCheck2, label: 'Programme days', done: journey.activitiesDone, total: journey.activitiesTotal, to: '/journey' },
     { icon: ClipboardCheck, label: 'Onboarding tasks', done: tasksDone, total: tasksTotal, to: '/onboarding#documents' },
-    { icon: MessageSquareText, label: 'Check-ins', done: checkInsDone, total: checkInsTotal, to: '/journey#check-ins' },
   ]
   return (
     <article className="card p-6">
