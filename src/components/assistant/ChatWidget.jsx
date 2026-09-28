@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { MessageCircle, X, SendHorizontal, RotateCcw, Sparkles, PlugZap, AlertCircle, Bot } from 'lucide-react'
+import { X, SendHorizontal, RotateCcw, Sparkles, PlugZap, AlertCircle } from 'lucide-react'
+import voltImage from '../../assets/images/volt.png'
 import { useProgress } from '../../context/progress'
 import { OPEN_ASSISTANT_EVENT } from '../../lib/assistantEvents'
 import { askAssistant, getAssistantStatus } from '../../services/assistantApi'
@@ -136,8 +137,8 @@ export default function ChatWidget() {
         aria-controls="assistant-panel"
         aria-label={open ? 'Close Volt' : 'Chat with Volt, the Esyasoft assistant'}
       >
-        <span className="relative flex size-7 items-center justify-center rounded-full bg-white/15">
-          {open ? <X className="size-4" /> : <MessageCircle className="size-4" />}
+        <span className={`relative flex size-9 items-center justify-center rounded-full ${open ? 'bg-white/15' : 'bg-white'}`}>
+          {open ? <X className="size-4" /> : <img src={voltImage} alt="" className="size-8 object-contain" />}
         </span>
         <span className="hidden text-sm font-semibold sm:inline">{open ? 'Close' : 'Ask Volt'}</span>
       </button>
@@ -154,8 +155,8 @@ export default function ChatWidget() {
           <header className="relative overflow-hidden bg-esy-dark px-5 pb-4 pt-[calc(1rem+env(safe-area-inset-top,0px))] text-white sm:pt-4">
             <div className="grid-motif pointer-events-none absolute inset-0" />
             <div className="relative flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-esy-green">
-                <Bot className="size-5" aria-hidden="true" />
+              <span className="flex size-10 items-center justify-center rounded-xl bg-white">
+                <img src={voltImage} alt="" className="size-9 object-contain" />
               </span>
               <div className="min-w-0 flex-1">
                 <h2 className="text-[15px] font-bold text-white">Volt</h2>

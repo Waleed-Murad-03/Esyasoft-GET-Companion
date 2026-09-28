@@ -1,62 +1,73 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, ClipboardList, Clock, Coffee, Shirt, UtensilsCrossed } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BookOpen, ClipboardList } from 'lucide-react'
 import HeroDashboard from '../components/home/HeroDashboard'
-import { ProgressOverview, QuickActions, UpcomingCard } from '../components/home/DashboardWidgets'
-import { useProgress } from '../context/progress'
 import { useGuide } from '../context/guide'
-import { dailySchedule, dressCode } from '../data/guidelinesData'
+import { externalLinks } from '../data/links'
 import { gallery, gccImage, welcomeKitImage } from '../data/accommodationData'
+import zohoLogo from '../assets/images/zoho-logo.png'
+import verticalsImage from '../assets/images/vertical-smart-utility.jpg'
+import technologyImage from '../assets/images/vertical-software-ai.jpg'
 
-function DayAtAGlance() {
-  const { journey } = useProgress()
-  const earlyDays = journey.phase === 'before' || (journey.phase === 'during' && journey.currentDay <= 2)
-  const dress = earlyDays ? dressCode[0] : dressCode[1]
-  const rows = [
-    { icon: Clock, label: 'Sessions start', value: dailySchedule.start },
-    { icon: Coffee, label: 'Tea breaks', value: '2 × ~20 min' },
-    { icon: UtensilsCrossed, label: 'Lunch', value: '~1 hour' },
-    { icon: Shirt, label: 'Dress code', value: dress.what },
-  ]
+const img = (id) => gallery.find((g) => g.id === id).src
+
+/** Picture area for the shortcuts without a photo. */
+function ZohoVisual() {
   return (
-    <article className="card flex flex-col p-6">
-      <h2 className="mb-5 text-lg font-bold">Your day at a glance</h2>
-      <ul className="flex-1 divide-y divide-esy-border">
-        {rows.map((r) => (
-          <li key={r.label} className="flex items-center justify-between gap-3 py-3 first:pt-0">
-            <span className="flex items-center gap-2.5 text-sm text-esy-text">
-              <r.icon className="size-4 text-esy-green" aria-hidden="true" />
-              {r.label}
-            </span>
-            <span className="text-right text-sm font-semibold text-esy-dark">{r.value}</span>
-          </li>
-        ))}
-      </ul>
-      <Link to="/life#daily-life" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-esy-green-dark hover:text-esy-green">
-        Daily life & guidelines <ArrowRight className="size-4" />
-      </Link>
-    </article>
+    <div className="flex h-full w-full items-center justify-center bg-white">
+      <img src={zohoLogo} alt="" className="h-full w-auto transition duration-500 group-hover:scale-[1.06]" />
+    </div>
   )
 }
 
-function ExploreCard({ to, image, eyebrow, title, text }) {
+function CalendarVisual() {
   return (
-    <Link to={to} className="group card card-hover overflow-hidden">
-      <div className="aspect-[16/9] overflow-hidden bg-esy-background">
-        <img src={image} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
+    <div className="flex h-full w-full items-center justify-center bg-white">
+      <div className="w-24 overflow-hidden rounded-xl border-2 border-esy-dark bg-white text-center transition duration-500 group-hover:scale-[1.06]">
+        <p className="bg-esy-green py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white">Journey</p>
+        <p className="pt-1.5 text-3xl font-extrabold leading-none tabular-nums text-esy-dark">90</p>
+        <p className="pb-2 pt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-esy-muted">days</p>
       </div>
-      <div className="p-5">
-        <p className="eyebrow">{eyebrow}</p>
-        <p className="mt-1.5 flex items-center justify-between gap-2 text-base font-semibold text-esy-dark">
+    </div>
+  )
+}
+
+function Shortcut({ item }) {
+  const { to, href, image, visual: Visual, title, text } = item
+  const inner = (
+    <>
+      <div className="aspect-[4/3] overflow-hidden border-b border-esy-border bg-esy-background">
+        {Visual ? (
+          <Visual />
+        ) : (
+          <img src={image} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
+        )}
+      </div>
+      <div className="p-4">
+        <p className="flex items-center justify-between gap-2 text-[15px] font-semibold text-esy-dark">
           {title}
-          <ArrowRight className="size-4 text-esy-muted transition group-hover:translate-x-0.5 group-hover:text-esy-green" />
+          {href ? (
+            <ArrowUpRight className="size-4 shrink-0 text-esy-muted transition group-hover:text-esy-green" />
+          ) : (
+            <ArrowRight className="size-4 shrink-0 text-esy-muted transition group-hover:translate-x-0.5 group-hover:text-esy-green" />
+          )}
         </p>
-        <p className="mt-1 text-sm text-esy-text">{text}</p>
+        <p className="mt-1 text-xs text-esy-text">{text}</p>
       </div>
+    </>
+  )
+  const cls = 'group card card-hover overflow-hidden'
+  if (href)
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+        {inner}
+      </a>
+    )
+  return (
+    <Link to={to} className={cls}>
+      {inner}
     </Link>
   )
 }
-
-const img = (id) => gallery.find((g) => g.id === id).src
 
 /** Employee Guide hero: a plain welcome with the two main starting points. */
 function EmployeeHero() {
@@ -83,42 +94,34 @@ function EmployeeHero() {
   )
 }
 
-const exploreCards = [
-  { to: '/learn', image: () => img('workspace'), eyebrow: 'Learn & Work', title: 'Business & technology', text: 'Verticals, technology and where Esyasoft operates.' },
-  { to: '/life#gcc', image: () => img('bedroom'), eyebrow: 'Life at the GCC', title: 'Where you’ll stay', text: 'Real photos of your accommodation and campus.' },
-  { to: '/onboarding#welcome-kit', image: () => welcomeKitImage, eyebrow: 'Day-one essentials', title: 'Welcome kit & laptop', text: 'Your official T-shirt, company laptop and more.' },
-  { to: '/life#explore-nearby', image: () => img('recreation'), eyebrow: 'Weekends', title: 'Beyond the campus', text: 'City transport and places to explore nearby.' },
+const shortcuts = [
+  { id: 'zoho', href: externalLinks.zoho, visual: ZohoVisual, title: 'Zoho', text: 'Profile, attendance and leave.' },
+  { id: 'calendar', to: '/journey', visual: CalendarVisual, title: 'Calendar', text: 'Your first 90 days, day by day.' },
+  { id: 'gcc', to: '/life#gcc', image: img('bedroom'), title: 'Campus & accommodation', text: 'Real photos of where you’ll stay.' },
+  { id: 'nearby', to: '/life#explore-nearby', image: img('recreation'), title: 'Explore nearby', text: 'City transport and places to visit.' },
+  { id: 'welcome-kit', to: '/onboarding#welcome-kit', image: welcomeKitImage, title: 'Welcome kit', text: 'Your T-shirt, laptop and more.' },
+  { id: 'verticals', to: '/learn#verticals', image: verticalsImage, title: 'Business verticals', text: 'What Esyasoft builds and for whom.' },
+  { id: 'technology', to: '/learn#technology', image: technologyImage, title: 'Technology stack', text: 'The tools and platforms you’ll work with.' },
 ]
+
+/** One row on large screens, whatever the number of shortcuts shown. */
+const LG_COLS = { 4: 'lg:grid-cols-4', 5: 'lg:grid-cols-5', 6: 'lg:grid-cols-6', 7: 'lg:grid-cols-7' }
+
 export default function Home() {
   const { guide, hasPage } = useGuide()
   const isGet = guide.id === 'get'
-  const cards = exploreCards.filter((c) => hasPage(c.to))
+  const items = shortcuts.filter((s) => !s.to || hasPage(s.to))
   return (
     <div className="animate-fade-up">
       {isGet ? <HeroDashboard /> : <EmployeeHero />}
 
-      {isGet && (
-        <div className="container-page mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <UpcomingCard />
-          <DayAtAGlance />
-          <div className="md:col-span-2 lg:col-span-1">
-            <ProgressOverview />
-          </div>
-        </div>
-      )}
-
-      <div className="container-page mt-12">
-        <QuickActions />
-      </div>
-
-      <section className="container-page mt-16" aria-labelledby="explore-title">
-        <p className="eyebrow mb-2">Explore</p>
-        <h2 id="explore-title" className="mb-6 text-2xl font-bold">
-          Get to know Esyasoft
+      <section className="container-page mt-12" aria-labelledby="qa-title">
+        <h2 id="qa-title" className="mb-4 text-lg font-bold">
+          Quick actions
         </h2>
-        <div className={`grid gap-5 sm:grid-cols-2 ${cards.length > 2 ? 'lg:grid-cols-4' : ''}`}>
-          {cards.map((c) => (
-            <ExploreCard key={c.to} to={c.to} image={c.image()} eyebrow={c.eyebrow} title={c.title} text={c.text} />
+        <div className={`grid grid-cols-2 gap-4 sm:grid-cols-3 ${LG_COLS[items.length] || 'lg:grid-cols-4'}`}>
+          {items.map((s) => (
+            <Shortcut key={s.id} item={s} />
           ))}
         </div>
       </section>

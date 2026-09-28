@@ -53,7 +53,7 @@ export function ProgressProvider({ children }) {
       percent: Math.round((currentDay / PROGRAM_TOTAL_DAYS) * 100),
       todayEntry,
       nextEntry: future[0] || null,
-      upcoming: (confirmedFuture.length ? confirmedFuture : future).slice(0, 3),
+      upcoming: (confirmedFuture.length ? confirmedFuture : future).slice(0, 2),
       activitiesTotal: activities.length,
       activitiesDone: days.filter((d) => d.isDone).length,
     }

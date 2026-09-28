@@ -8,7 +8,7 @@ import { externalLinks } from '../../data/links'
 import { welcomeKitImage, welcomeKitItems, companyLaptop, laptopImage } from '../../data/accommodationData'
 import { zohoDetails } from '../../data/onboardingData'
 import { useProgress } from '../../context/progress'
-import zohoLogo from '../../assets/images/zoho-logo.svg'
+import zohoLogo from '../../assets/images/zoho-logo.png'
 import { CheckMark, IconTile } from '../ui/primitives'
 
 /* ─────────────────────────── Travel & arrival ─────────────────────────── */
@@ -118,18 +118,21 @@ export function ZohoPlatform() {
   const { tasks, toggleTask } = useProgress()
   const done = !!tasks[zohoDetails.id]
   return (
-    <div className={`grid gap-5 ${done ? '' : 'lg:grid-cols-[1.5fr_1fr]'}`}>
-      {done ? (
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-esy-green-light bg-esy-green-pale px-5 py-3 text-sm text-esy-green-dark">
-          <span className="flex items-center gap-2 font-semibold">
-            <Check className="size-4" strokeWidth={3} aria-hidden="true" /> Your Zoho details are complete.
-          </span>
-          <button type="button" onClick={() => toggleTask(zohoDetails.id)} className="text-xs font-semibold underline underline-offset-2 hover:text-esy-green">
-            Undo
-          </button>
-        </div>
-      ) : (
-        <div className="card p-6">
+    <div className="grid gap-5 lg:grid-cols-[1fr_1.5fr]">
+      <ZohoPanel />
+      {/* Once ticked, the details card stays in the layout (invisible) so the dark panel keeps its shape. */}
+      <div className="relative">
+        {done && (
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-esy-green-light bg-esy-green-pale px-5 py-3 text-sm text-esy-green-dark lg:absolute lg:inset-x-0 lg:top-0">
+            <span className="flex items-center gap-2 font-semibold">
+              <Check className="size-4" strokeWidth={3} aria-hidden="true" /> Your Zoho details are complete.
+            </span>
+            <button type="button" onClick={() => toggleTask(zohoDetails.id)} className="text-xs font-semibold underline underline-offset-2 hover:text-esy-green">
+              Undo
+            </button>
+          </div>
+        )}
+        <div className={`card p-6 ${done ? 'max-lg:hidden lg:invisible' : ''}`} aria-hidden={done || undefined}>
           <h3 className="text-lg font-bold">Complete your details in Zoho</h3>
           <p className="mt-1 text-sm text-esy-text">Provide these through your Zoho onboarding link:</p>
           <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
@@ -151,20 +154,19 @@ export function ZohoPlatform() {
             {zohoDetails.label}
           </button>
         </div>
-      )}
-      <ZohoPanel className={done ? 'lg:max-w-xl' : ''} />
+      </div>
     </div>
   )
 }
 
-function ZohoPanel({ className = '' }) {
+function ZohoPanel() {
   const uses = [
     { icon: CalendarCheck2, label: 'Attendance' },
     { icon: CalendarX2, label: 'Leave' },
     { icon: PartyPopper, label: 'Holidays' },
   ]
   return (
-    <div className={`relative overflow-hidden rounded-2xl bg-esy-dark p-6 text-white ${className}`}>
+    <div className="relative overflow-hidden rounded-2xl bg-esy-dark p-6 text-white">
       <div className="grid-motif pointer-events-none absolute inset-0" />
       <div className="relative flex h-full flex-col">
         <div className="flex items-center justify-between gap-4">
@@ -177,7 +179,7 @@ function ZohoPanel({ className = '' }) {
             aria-label="Open Zoho People (opens in a new tab)"
             title="Open Zoho People"
           >
-            <img src={zohoLogo} alt="" className="h-6 w-auto" />
+            <img src={zohoLogo} alt="" className="size-8" />
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
         </div>

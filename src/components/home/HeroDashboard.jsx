@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
 import {
-  ArrowRight, CalendarRange, Coffee, PartyPopper, Sparkles, Flag, Clock, Tag, CircleDot, Clock3, ClipboardList, ChevronRight,
+  Coffee, PartyPopper, Sparkles, Flag, Clock, Tag, CircleDot, Clock3, ChevronRight,
 } from 'lucide-react'
 import { useProgress } from '../../context/progress'
 import { ProgressBar, ProgressRing } from '../ui/primitives'
-import { formatLong, formatMedium } from '../../lib/dates'
+import { dayOfMonth, formatLong, monthShort, weekdayShort } from '../../lib/dates'
 import { gccImage } from '../../data/accommodationData'
 import { dailySchedule } from '../../data/guidelinesData'
 import { PROGRAM_TOTAL_DAYS, stageForDay } from '../../data/journeyData'
@@ -30,32 +30,46 @@ function Meta({ icon: Icon, label, children }) {
   )
 }
 
+/** The next two programme days, listed under today's content. */
 function NextUp() {
   const { journey } = useProgress()
-  const n = journey.nextEntry
-  if (!n)
+  if (journey.upcoming.length === 0)
     return (
       <div className="flex items-center gap-3 border-t border-esy-border bg-esy-background/60 px-6 py-4 text-sm text-esy-text">
         <Flag className="size-4 text-esy-green" aria-hidden="true" /> Your Graduate Programme continues beyond the first 90 days.
       </div>
     )
   return (
-    <Link
-      to={`/journey?day=${n.day}`}
-      className="group flex items-center gap-4 border-t border-esy-border bg-esy-background/60 px-6 py-4 transition hover:bg-esy-green-pale"
-    >
-      <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-esy-green">Next up</span>
-      <span className="min-w-0 flex-1">
-        <span className={`block truncate text-[15px] font-semibold ${n.contentPending ? 'text-esy-muted italic' : 'text-esy-dark'}`}>
-          {n.contentPending ? 'Details coming soon' : n.fullTitle}
-        </span>
-        <span className="block text-xs text-esy-muted">
-          Day {n.day} · {formatMedium(n.date)}
-          {n.speakers.length ? ` · ${n.speakers.join(', ')}` : ''}
-        </span>
-      </span>
-      <ChevronRight className="size-4 shrink-0 text-esy-muted transition group-hover:translate-x-0.5 group-hover:text-esy-green" />
-    </Link>
+    <div className="border-t border-esy-border bg-esy-background/60 px-6 py-4">
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-esy-green">Next up</p>
+        <Link to="/journey" className="inline-flex items-center gap-0.5 text-xs font-semibold text-esy-green-dark hover:text-esy-green">
+          All 90 days <ChevronRight className="size-3.5" />
+        </Link>
+      </div>
+      <ol className="space-y-1">
+        {journey.upcoming.map((d) => (
+          <li key={d.day}>
+            <Link to={`/journey?day=${d.day}`} className="group -mx-2 flex items-center gap-3 rounded-xl p-2 transition hover:bg-esy-green-pale">
+              <span className="flex size-11 shrink-0 flex-col items-center justify-center rounded-lg border border-esy-border bg-white">
+                <span className="text-[9px] font-semibold uppercase leading-none text-esy-muted">{weekdayShort(d.date)}</span>
+                <span className="mt-0.5 text-base font-bold leading-none tabular-nums text-esy-dark">{dayOfMonth(d.date)}</span>
+                <span className="mt-0.5 text-[9px] font-medium leading-none text-esy-muted">{monthShort(d.date)}</span>
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className={`block truncate text-sm font-semibold ${d.contentPending ? 'italic text-esy-muted' : 'text-esy-dark'}`}>
+                  {d.contentPending ? 'Details coming soon' : d.fullTitle}
+                </span>
+                <span className="block truncate text-xs text-esy-muted">
+                  {d.speakers.length ? d.speakers.join(', ') : d.category}
+                </span>
+              </span>
+              <ChevronRight className="size-4 shrink-0 text-esy-muted transition group-hover:translate-x-0.5 group-hover:text-esy-green" />
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </div>
   )
 }
 
@@ -71,7 +85,7 @@ function TodayPanel() {
     body = (
       <div className="px-6 py-6">
         <h2 className="text-2xl font-bold">Your journey begins soon</h2>
-        <p className="mt-2 text-sm text-esy-text">Day 1 is {formatLong(journey.days[0].date)}. Start with your onboarding guide.</p>
+        <p className="mt-2 text-sm text-esy-text">Your programme starts on {formatLong(journey.days[0].date)}. Start with your onboarding guide.</p>
       </div>
     )
   } else if (journey.phase === 'after') {
@@ -149,12 +163,7 @@ function TodayPanel() {
           Today at Esyasoft
         </p>
         {t && (
-          <p className="relative text-right text-xs font-medium text-white/90">
-            <span className="font-bold text-white">
-              Day {t.day} of {PROGRAM_TOTAL_DAYS}
-            </span>{' '}
-            · {formatLong(t.date).replace(/ \d{4}$/, '')}
-          </p>
+          <p className="relative text-right text-xs font-bold text-white">{formatLong(t.date).replace(/ \d{4}$/, '')}</p>
         )}
       </div>
       <div className="flex-1">{body}</div>
@@ -164,7 +173,7 @@ function TodayPanel() {
 }
 
 export default function HeroDashboard() {
-  const { journey, tasksDone, tasksTotal } = useProgress()
+  const { journey } = useProgress()
   const stage = stageForDay(Math.max(journey.currentDay, 1))
   const dayText =
     journey.phase === 'before' ? 'Starting soon' : journey.phase === 'after' ? `Day ${PROGRAM_TOTAL_DAYS} of ${PROGRAM_TOTAL_DAYS}` : `Day ${journey.currentDay} of ${PROGRAM_TOTAL_DAYS}`
@@ -200,19 +209,6 @@ export default function HeroDashboard() {
               </p>
               <ProgressBar value={journey.percent} dark className="mt-3" />
             </div>
-          </div>
-
-          <div className="mt-auto flex flex-wrap items-center gap-3 pt-7">
-            <Link to="/journey" className="btn-primary">
-              <CalendarRange className="size-4" /> View 90-Day Journey
-            </Link>
-            <Link to="/onboarding" className="btn-ghost-light">
-              <ClipboardList className="size-4" /> Continue Onboarding
-              <span className="rounded-full bg-white/10 px-1.5 text-[11px] tabular-nums">
-                {tasksDone}/{tasksTotal}
-              </span>
-              <ArrowRight className="size-4" />
-            </Link>
           </div>
         </div>
 
