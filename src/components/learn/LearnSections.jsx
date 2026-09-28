@@ -56,13 +56,13 @@ export function TechnologyCard({ category, emphasis = false }) {
   const Icon = category.icon
   return (
     <article
-      className={`group flex h-full flex-col rounded-2xl border px-5 py-4 transition duration-200 ${
+      className={`group flex h-full flex-col rounded-2xl border px-4 py-3 transition duration-200 ${
         emphasis
           ? 'border-esy-green/30 bg-esy-green-pale hover:border-esy-green/60'
           : 'border-esy-border bg-white hover:border-esy-green/30 hover:shadow-lift'
       }`}
     >
-      <div className="mb-3 flex items-center gap-3">
+      <div className="mb-2.5 flex items-center gap-3">
         <IconTile icon={Icon} tone={emphasis ? 'solid' : 'green'} size="sm" />
         <h4 className="text-[13px] font-bold uppercase tracking-[0.08em] text-esy-dark">{category.title}</h4>
       </div>
@@ -91,7 +91,7 @@ export function TechnologyLandscape() {
         {technologyLayers.map((layer) => {
           const cats = technologyCategories.filter((c) => c.layer === layer.id)
           return (
-            <div key={layer.id} className="grid gap-3 px-5 py-3 sm:px-6 sm:py-4 lg:grid-cols-[140px_1fr] lg:gap-6">
+            <div key={layer.id} className="grid gap-3 px-5 py-2.5 sm:px-6 sm:py-3 lg:grid-cols-[140px_1fr] lg:gap-6">
               <div className="flex items-center gap-3 lg:flex-col lg:items-start lg:justify-center lg:border-r lg:border-esy-border lg:pr-6">
                 <span className="h-5 w-1 rounded-full bg-esy-green lg:h-1 lg:w-8" aria-hidden="true" />
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-esy-charcoal">{layer.label}</p>

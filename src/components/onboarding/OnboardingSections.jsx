@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
 import {
-  Home as HomeIcon, Route, MapPinned, Building2, BedDouble, Flag, Globe2, MapPin, ArrowRight, Gift, Laptop, CalendarCheck2, CalendarX2, PartyPopper, Info, ArrowUpRight, Check,
+  Home as HomeIcon, Route, MapPinned, Building2, BedDouble, Flag, Globe2, MapPin, ArrowRight, Gift, CalendarCheck2, CalendarX2, PartyPopper, Info, ArrowUpRight, Check,
 } from 'lucide-react'
 import { travelAudiences, arrivalJourney, travelContactIds } from '../../data/travelData'
 import { contacts } from '../../data/contacts'
 import { externalLinks } from '../../data/links'
-import { welcomeKitImage, welcomeKitItems, companyLaptop } from '../../data/accommodationData'
+import { welcomeKitImage, welcomeKitItems, companyLaptop, laptopImage } from '../../data/accommodationData'
 import { useProgress } from '../../context/progress'
 import { CheckMark, IconTile, ProgressRing } from '../ui/primitives'
 
@@ -115,24 +115,16 @@ export function WelcomeKitAndLaptop() {
       </div>
 
       {/* Company laptop */}
-      <div className="relative flex flex-col overflow-hidden rounded-2xl bg-esy-dark p-7 text-white">
-        <div className="grid-motif pointer-events-none absolute inset-0" />
-        <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-esy-green/25 blur-3xl" />
-        <div className="relative mx-auto mt-2 w-full max-w-[260px]" aria-hidden="true">
-          <div className="rounded-t-xl border border-white/15 bg-white/[0.06] p-2.5">
-            <div className="grid aspect-[16/10] place-items-center rounded-md bg-gradient-to-br from-esy-green/40 to-esy-green/5">
-              <Laptop className="size-12 text-white/85" strokeWidth={1.25} />
-            </div>
-          </div>
-          <div className="mx-[-8%] h-3 rounded-b-xl border border-t-0 border-white/15 bg-white/10" />
+      <div className="card flex flex-col overflow-hidden">
+        <div className="bg-white p-4 sm:p-6">
+          <img src={laptopImage} alt="Company laptop with the Esyasoft logo on screen" loading="lazy" className="mx-auto w-full max-w-[340px]" />
         </div>
-        <div className="relative mt-auto pt-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-esy-green-accent">Provided</p>
-          <h3 className="mt-1 text-xl font-bold text-white">{companyLaptop.title}</h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-white/70">{companyLaptop.text}</p>
+        <div className="mt-auto border-t border-esy-border bg-esy-background/50 p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-esy-green">Provided</p>
+          <h3 className="mt-1 text-lg font-bold">{companyLaptop.title}</h3>
+          <p className="mt-1 text-sm leading-relaxed text-esy-text">{companyLaptop.text}</p>
         </div>
-      </div>
-    </div>
+      </div>    </div>
   )
 }
 

@@ -8,6 +8,7 @@ import livingRoom from '../assets/images/living-room.jpeg'
 import kitchen from '../assets/images/kitchen.jpeg'
 import bathroom from '../assets/images/bathroom.jpeg'
 import welcomeKit from '../assets/images/welcome-kit.jpeg'
+import companyLaptopPhoto from '../assets/images/company-laptop.jpg'
 import { galleryItems } from './campusData'
 
 export { galleryGroups, welcomeKitItems, companyLaptop, gccFacts } from './campusData'
@@ -27,4 +28,5 @@ const images = {
 
 export const gallery = galleryItems.map((item) => ({ ...item, src: images[item.id] }))
 export const welcomeKitImage = welcomeKit
+export const laptopImage = companyLaptopPhoto
 export const gccImage = gccExterior
