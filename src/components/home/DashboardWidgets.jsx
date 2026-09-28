@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, CalendarCheck2, ClipboardCheck, ChevronRight } from 'lucide-react'
 import { useProgress } from '../../context/progress'
+import { useGuide } from '../../context/guide'
 import { quickActions } from '../../data/links'
 import { IconTile, NotConfigured, ProgressBar } from '../ui/primitives'
 import { dayOfMonth, monthShort, weekdayShort } from '../../lib/dates'
@@ -128,13 +129,15 @@ function QuickActionTile({ action }) {
 }
 
 export function QuickActions() {
+  const { hasPage } = useGuide()
+  const actions = quickActions.filter((a) => !a.to || hasPage(a.to))
   return (
     <section aria-labelledby="qa-title">
       <h2 id="qa-title" className="mb-4 text-lg font-bold">
         Quick actions
       </h2>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {quickActions.map((a) => (
+      <div className={`grid grid-cols-2 gap-3 sm:grid-cols-3 ${actions.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-6'}`}>
+        {actions.map((a) => (
           <QuickActionTile key={a.id} action={a} />
         ))}
       </div>

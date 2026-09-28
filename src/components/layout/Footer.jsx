@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import logo from '../../assets/images/esyasoft-logo.jpeg'
 import { company } from '../../data/companyData'
+import { useGuide } from '../../context/guide'
 
 /** Footer site map: each page and the sections on it (anchors match the section ids). */
 const SITE_MAP = [
@@ -46,6 +47,7 @@ const SITE_MAP = [
 ]
 
 export default function Footer() {
+  const { hasPage } = useGuide()
   return (
     <footer className="relative mt-24 overflow-hidden bg-esy-dark text-white/70">
       <div className="grid-motif pointer-events-none absolute inset-0 opacity-60" />
@@ -60,7 +62,7 @@ export default function Footer() {
           </p>
         </div>
         <nav aria-label="Site map" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
-          {SITE_MAP.map((page) => (
+          {SITE_MAP.filter((page) => hasPage(page.to)).map((page) => (
             <div key={page.to}>
               <Link to={page.to} className="text-sm font-semibold text-white transition hover:text-esy-green-accent">
                 {page.label}

@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Clock, Coffee, Shirt, UtensilsCrossed } from 'lucide-react'
+import { ArrowRight, BookOpen, ClipboardList, Clock, Coffee, Shirt, UtensilsCrossed } from 'lucide-react'
 import HeroDashboard from '../components/home/HeroDashboard'
 import { ProgressOverview, QuickActions, UpcomingCard } from '../components/home/DashboardWidgets'
 import { useProgress } from '../context/progress'
+import { useGuide } from '../context/guide'
 import { dailySchedule, dressCode } from '../data/guidelinesData'
-import { gallery, welcomeKitImage } from '../data/accommodationData'
+import { gallery, gccImage, welcomeKitImage } from '../data/accommodationData'
 
 function DayAtAGlance() {
   const { journey } = useProgress()
@@ -57,18 +58,54 @@ function ExploreCard({ to, image, eyebrow, title, text }) {
 
 const img = (id) => gallery.find((g) => g.id === id).src
 
-export default function Home() {
+/** Employee Guide hero: a plain welcome with the two main starting points. */
+function EmployeeHero() {
   return (
-    <div className="animate-fade-up">
-      <HeroDashboard />
-
-      <div className="container-page mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        <UpcomingCard />
-        <DayAtAGlance />
-        <div className="md:col-span-2 lg:col-span-1">
-          <ProgressOverview />
+    <section className="container-page pt-6 sm:pt-8" aria-labelledby="hero-title">
+      <div className="relative isolate overflow-hidden rounded-3xl bg-esy-dark p-6 text-white sm:p-10">
+        <img src={gccImage} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover object-[65%_center] opacity-40" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-esy-dark via-esy-dark/90 to-esy-dark/40" />
+        <div className="grid-motif absolute inset-0 -z-10 opacity-60" />
+        <h1 id="hero-title" className="text-[32px] font-extrabold leading-[1.1] text-white sm:text-[44px]">
+          Welcome to <span className="text-esy-green-accent">Esyasoft</span>
+        </h1>
+        <p className="mt-3 max-w-lg text-base leading-relaxed text-white/75">Everything you need to get started: onboarding, the business and who to contact.</p>
+        <div className="mt-7 flex flex-wrap items-center gap-3">
+          <Link to="/onboarding" className="btn-primary">
+            <ClipboardList className="size-4" /> Start onboarding
+          </Link>
+          <Link to="/learn" className="btn-ghost-light">
+            <BookOpen className="size-4" /> Explore the business
+          </Link>
         </div>
       </div>
+    </section>
+  )
+}
+
+const exploreCards = [
+  { to: '/learn', image: () => img('workspace'), eyebrow: 'Learn & Work', title: 'Business & technology', text: 'Verticals, technology and where Esyasoft operates.' },
+  { to: '/life#gcc', image: () => img('bedroom'), eyebrow: 'Life at the GCC', title: 'Where you’ll stay', text: 'Real photos of your accommodation and campus.' },
+  { to: '/onboarding#welcome-kit', image: () => welcomeKitImage, eyebrow: 'Day-one essentials', title: 'Welcome kit & laptop', text: 'Your official T-shirt, company laptop and more.' },
+  { to: '/life#explore-nearby', image: () => img('recreation'), eyebrow: 'Weekends', title: 'Beyond the campus', text: 'City transport and places to explore nearby.' },
+]
+export default function Home() {
+  const { guide, hasPage } = useGuide()
+  const isGet = guide.id === 'get'
+  const cards = exploreCards.filter((c) => hasPage(c.to))
+  return (
+    <div className="animate-fade-up">
+      {isGet ? <HeroDashboard /> : <EmployeeHero />}
+
+      {isGet && (
+        <div className="container-page mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <UpcomingCard />
+          <DayAtAGlance />
+          <div className="md:col-span-2 lg:col-span-1">
+            <ProgressOverview />
+          </div>
+        </div>
+      )}
 
       <div className="container-page mt-12">
         <QuickActions />
@@ -79,11 +116,10 @@ export default function Home() {
         <h2 id="explore-title" className="mb-6 text-2xl font-bold">
           Get to know Esyasoft
         </h2>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <ExploreCard to="/learn" image={img('workspace')} eyebrow="Learn & Work" title="Business & technology" text="Verticals, technology and where Esyasoft operates." />
-          <ExploreCard to="/life#gcc" image={img('bedroom')} eyebrow="Life at the GCC" title="Where you’ll stay" text="Real photos of your accommodation and campus." />
-          <ExploreCard to="/onboarding#welcome-kit" image={welcomeKitImage} eyebrow="Day-one essentials" title="Welcome kit & laptop" text="Your official T-shirt, company laptop and more." />
-          <ExploreCard to="/life#explore-nearby" image={img('recreation')} eyebrow="Weekends" title="Beyond the campus" text="City transport and places to explore nearby." />
+        <div className={`grid gap-5 sm:grid-cols-2 ${cards.length > 2 ? 'lg:grid-cols-4' : ''}`}>
+          {cards.map((c) => (
+            <ExploreCard key={c.to} to={c.to} image={c.image()} eyebrow={c.eyebrow} title={c.title} text={c.text} />
+          ))}
         </div>
       </section>
     </div>

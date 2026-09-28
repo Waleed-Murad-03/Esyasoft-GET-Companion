@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import {
-  Home as HomeIcon, Route, MapPinned, Building2, BedDouble, Flag, Globe2, MapPin, ArrowRight, Gift, CalendarCheck2, CalendarX2, PartyPopper, Info, ArrowUpRight, Check,
+  Home as HomeIcon, Route, MapPinned, Building2, BedDouble, Flag, ArrowRight, Gift, CalendarCheck2, CalendarX2, PartyPopper, Info, ArrowUpRight, Check,
 } from 'lucide-react'
-import { travelAudiences, arrivalJourney, travelContactIds } from '../../data/travelData'
+import { arrivalJourney, travelContactIds } from '../../data/travelData'
 import { contacts } from '../../data/contacts'
 import { externalLinks } from '../../data/links'
 import { welcomeKitImage, welcomeKitItems, companyLaptop, laptopImage } from '../../data/accommodationData'
@@ -50,20 +50,6 @@ export function TravelArrival() {
             )
           })}
         </ol>
-      </div>
-
-      {/* Audiences */}
-      <div className="grid gap-4 md:grid-cols-2">
-        {travelAudiences.map((a) => (
-          <article key={a.id} className="card relative overflow-hidden p-6">
-            <div className="dot-motif pointer-events-none absolute -right-8 -top-8 size-36 [mask-image:radial-gradient(circle,black,transparent_70%)]" />
-            <div className="relative flex items-center gap-3">
-              <IconTile icon={a.id === 'india' ? MapPin : Globe2} tone="solid" />
-              <h3 className="text-lg font-bold">{a.title}</h3>
-            </div>
-            <p className="relative mt-4 text-[15px] leading-relaxed text-esy-text">{a.summary}</p>
-          </article>
-        ))}
       </div>
 
       <div className="flex flex-col gap-3 rounded-2xl border border-esy-green-light bg-esy-green-pale p-4 sm:flex-row sm:items-center sm:justify-between">
