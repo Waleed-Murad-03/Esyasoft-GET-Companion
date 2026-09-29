@@ -17,7 +17,15 @@ const RATE_PER_DAY = 200
 const ISO_RE = /^\d{4}-\d{2}-\d{2}$/
 
 let client = null
-const getClient = () => (client ??= new OpenAI({ apiKey: process.env.OPENAI_API_KEY }))
+let clientKey = null
+/** Recreates the client when the key changes (e.g. after editing .env while `vite dev` is running). */
+const getClient = () => {
+  if (!client || clientKey !== process.env.OPENAI_API_KEY) {
+    clientKey = process.env.OPENAI_API_KEY
+    client = new OpenAI({ apiKey: clientKey })
+  }
+  return client
+}
 const model = () => process.env.OPENAI_MODEL || 'gpt-4.1-mini'
 const configured = () => Boolean(process.env.OPENAI_API_KEY)
 

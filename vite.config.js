@@ -12,8 +12,13 @@ import { pathToFileURL } from 'node:url'
  */
 function apiPlugin(mode) {
   const env = loadEnv(mode, process.cwd(), '')
+  // Vite restarts in-process when .env changes, so remember the real shell values once:
+  // shell variables still win, but edits to .env now replace values copied from an earlier .env.
+  const shellEnv = (globalThis.__esyShellEnv ??= { OPENAI_API_KEY: process.env.OPENAI_API_KEY, OPENAI_MODEL: process.env.OPENAI_MODEL })
   for (const key of ['OPENAI_API_KEY', 'OPENAI_MODEL']) {
-    if (env[key] && !process.env[key]) process.env[key] = env[key]
+    const value = shellEnv[key] || env[key]
+    if (value) process.env[key] = value
+    else delete process.env[key]
   }
   const mount = (server) => {
     server.middlewares.use('/api', async (req, res, next) => {

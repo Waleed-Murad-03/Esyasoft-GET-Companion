@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import {
-  Home as HomeIcon, Route, Plane, Building2, BedDouble, Flag, ArrowRight, Gift, CalendarCheck2, CalendarX2, PartyPopper, Info, ArrowUpRight, Check,
+  Home as HomeIcon, Route, Plane, Building2, BedDouble, Flag, ArrowRight, Gift, CalendarCheck2, CalendarX2, PartyPopper, Target, TrendingUp, Info, ArrowUpRight, Check,
 } from 'lucide-react'
 import { arrivalJourney, travelContactIds } from '../../data/travelData'
 import { contacts } from '../../data/contacts'
@@ -138,26 +138,24 @@ export function ZohoPlatform() {
   const { tasks, toggleTask } = useProgress()
   const done = !!tasks[zohoDetails.id]
   return (
-    <div className="grid gap-5 lg:grid-cols-[1fr_1.5fr]">
-      <ZohoPanel />
-      {/* Once ticked, the details card stays in the layout (invisible) so the dark panel keeps its shape. */}
-      <div className="relative">
-        {done && (
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-esy-green-light bg-esy-green-pale px-5 py-3 text-sm text-esy-green-dark lg:absolute lg:inset-x-0 lg:top-0">
-            <span className="flex items-center gap-2 font-semibold">
-              <Check className="size-4" strokeWidth={3} aria-hidden="true" /> Your Zoho details are complete.
-            </span>
-            <button type="button" onClick={() => toggleTask(zohoDetails.id)} className="text-xs font-semibold underline underline-offset-2 hover:text-esy-green">
-              Undo
-            </button>
-          </div>
-        )}
-        <div className={`card p-6 ${done ? 'max-lg:hidden lg:invisible' : ''}`} aria-hidden={done || undefined}>
+    <div className="grid gap-5">
+      {/* Checklist on top; once ticked it collapses to a slim confirmation so no empty space is left. */}
+      {done ? (
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-esy-green-light bg-esy-green-pale px-5 py-3 text-sm text-esy-green-dark">
+          <span className="flex items-center gap-2 font-semibold">
+            <Check className="size-4" strokeWidth={3} aria-hidden="true" /> Your Zoho details are complete.
+          </span>
+          <button type="button" onClick={() => toggleTask(zohoDetails.id)} className="text-xs font-semibold underline underline-offset-2 hover:text-esy-green">
+            Undo
+          </button>
+        </div>
+      ) : (
+        <div className="card p-6">
           <h3 className="text-lg font-bold">
             Complete your details in Zoho <span aria-hidden="true">⚠️</span>
           </h3>
           <p className="mt-1 text-sm text-esy-text">Provide these through your Zoho onboarding link:</p>
-          <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+          <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
             {zohoDetails.items.map((item) => (
               <li key={item} className="flex items-start gap-2.5 text-sm text-esy-charcoal">
                 <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-esy-green" aria-hidden="true" />
@@ -176,7 +174,8 @@ export function ZohoPlatform() {
             {zohoDetails.label}
           </button>
         </div>
-      </div>
+      )}
+      <ZohoPanel />
     </div>
   )
 }
@@ -186,6 +185,8 @@ function ZohoPanel() {
     { icon: CalendarCheck2, label: 'Attendance' },
     { icon: CalendarX2, label: 'Leave' },
     { icon: PartyPopper, label: 'Holidays' },
+    { icon: Target, label: 'Goals' },
+    { icon: TrendingUp, label: 'Performance' },
   ]
   return (
     <div className="relative overflow-hidden rounded-2xl bg-esy-dark p-6 text-white">
@@ -210,9 +211,12 @@ function ZohoPanel() {
             documents.
           </p>
         </div>
-        <ul className="mt-5 grid grid-cols-3 gap-2.5 lg:mt-auto">
+        <ul className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-5">
           {uses.map((u) => (
-            <li key={u.label} className="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-2 py-4 text-center">
+            <li
+              key={u.label}
+              className="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-2 py-4 text-center lg:flex-row lg:justify-center lg:py-3"
+            >
               <u.icon className="size-5 text-esy-green-accent" strokeWidth={1.75} aria-hidden="true" />
               <span className="text-xs font-semibold text-white">{u.label}</span>
             </li>

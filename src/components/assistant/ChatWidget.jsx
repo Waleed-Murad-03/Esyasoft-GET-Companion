@@ -1,9 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { X, SendHorizontal, RotateCcw, Sparkles, PlugZap, AlertCircle } from 'lucide-react'
+import { X, SendHorizontal, RotateCcw, PlugZap, AlertCircle } from 'lucide-react'
 import voltImage from '../../assets/images/volt.png'
 import { useProgress } from '../../context/progress'
 import { OPEN_ASSISTANT_EVENT } from '../../lib/assistantEvents'
 import { askAssistant, getAssistantStatus } from '../../services/assistantApi'
+
+/** Volt's picture next to each of its replies. */
+function VoltAvatar() {
+  return (
+    <span className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-lg border border-esy-border bg-white">
+      <img src={voltImage} alt="" className="size-7 object-contain" />
+    </span>
+  )
+}
 
 const SUGGESTIONS = [
   'What’s happening today?',
@@ -159,11 +168,7 @@ export default function ChatWidget() {
                 <img src={voltImage} alt="" className="size-9 object-contain" />
               </span>
               <div className="min-w-0 flex-1">
-                <h2 className="text-[15px] font-bold text-white">Volt</h2>
-                <p className="flex items-center gap-1.5 text-xs text-white/60">
-                  <span className={`size-1.5 rounded-full ${available === false ? 'bg-white/30' : 'bg-esy-green-accent'}`} />
-                  Answers about Esyasoft & your GET programme
-                </p>
+                <h2 className="text-[15px] font-bold text-white">I’m Volt, ask me anything</h2>
               </div>
               {messages.length > 0 && (
                 <button
@@ -217,9 +222,8 @@ export default function ChatWidget() {
                     </div>
                   ) : (
                     <div key={i} className="flex gap-2.5">
-                      <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-lg bg-esy-green text-white">
-                        <Sparkles className="size-3.5" aria-hidden="true" />
-                      </span>
+                      <VoltAvatar />
+
                       <div className="max-w-[85%] rounded-2xl rounded-tl-md border border-esy-border bg-white px-4 py-3 text-sm leading-relaxed text-esy-charcoal shadow-card">
                         <AnswerText text={m.content} />
                       </div>
@@ -228,9 +232,8 @@ export default function ChatWidget() {
                 )}
                 {busy && (
                   <div className="flex gap-2.5" aria-label="Volt is typing">
-                    <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-lg bg-esy-green text-white">
-                      <Sparkles className="size-3.5" aria-hidden="true" />
-                    </span>
+                    <VoltAvatar />
+
                     <div className="flex items-center gap-1 rounded-2xl rounded-tl-md border border-esy-border bg-white px-4 py-3.5">
                       {[0, 1, 2].map((d) => (
                         <span key={d} className="size-1.5 animate-bounce rounded-full bg-esy-green" style={{ animationDelay: `${d * 120}ms` }} />
@@ -282,7 +285,7 @@ export default function ChatWidget() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   maxLength={600}
-                  placeholder="Ask about your programme…"
+                  placeholder="Ask about the onboarding"
                   autoComplete="off"
                   className="h-11 flex-1 rounded-xl border border-esy-border bg-esy-background/60 px-4 text-sm text-esy-dark placeholder:text-esy-muted focus:border-esy-green focus:bg-white focus:outline-none focus:ring-4 focus:ring-esy-green/10"
                 />
