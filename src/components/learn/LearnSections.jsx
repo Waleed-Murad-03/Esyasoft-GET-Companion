@@ -52,29 +52,19 @@ export function Verticals() {
 }
 
 /* ─────────────────────────── Technology landscape ─────────────────────────── */
-export function TechnologyCard({ category, emphasis = false }) {
+export function TechnologyCard({ category }) {
   const Icon = category.icon
   return (
-    <article
-      className={`group flex h-full flex-col rounded-2xl border px-4 py-3 transition duration-200 ${
-        emphasis
-          ? 'border-esy-green/30 bg-esy-green-pale hover:border-esy-green/60'
-          : 'border-esy-border bg-white hover:border-esy-green/30 hover:shadow-lift'
-      }`}
-    >
+    <article className="group flex h-full flex-col rounded-2xl border border-esy-border bg-white px-4 py-3 transition duration-200 hover:border-esy-green/30 hover:shadow-lift">
       <div className="mb-2.5 flex items-center gap-3">
-        <IconTile icon={Icon} tone={emphasis ? 'solid' : 'green'} size="sm" />
+        <IconTile icon={Icon} tone="green" size="sm" />
         <h4 className="text-[13px] font-bold uppercase tracking-[0.08em] text-esy-dark">{category.title}</h4>
       </div>
       <ul className="flex flex-wrap gap-1.5">
         {category.items.map((item) => (
           <li
             key={item}
-            className={`rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition ${
-              emphasis
-                ? 'border-esy-green-light bg-white text-esy-green-dark'
-                : 'border-esy-border bg-esy-background/60 text-esy-charcoal group-hover:border-esy-green-light'
-            }`}
+            className="rounded-lg border border-esy-border bg-esy-background/60 px-2.5 py-1.5 text-[13px] font-medium text-esy-charcoal transition group-hover:border-esy-green-light"
           >
             {item}
           </li>
@@ -102,7 +92,7 @@ export function TechnologyLandscape() {
                 }`}
               >
                 {cats.map((c) => (
-                  <TechnologyCard key={c.id} category={c} emphasis={c.id === 'energy-apps'} />
+                  <TechnologyCard key={c.id} category={c} />
                 ))}
               </div>
             </div>

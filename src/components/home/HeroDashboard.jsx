@@ -58,7 +58,7 @@ function NextUp() {
               </span>
               <span className="min-w-0 flex-1">
                 <span className={`block truncate text-sm font-semibold ${d.contentPending ? 'italic text-esy-muted' : 'text-esy-dark'}`}>
-                  {d.contentPending ? 'Details coming soon' : d.fullTitle}
+                  {d.contentPending ? 'Details coming soon' : d.title}
                 </span>
                 <span className="block truncate text-xs text-esy-muted">
                   {d.speakers.length ? d.speakers.join(', ') : d.category}
@@ -102,7 +102,7 @@ function TodayPanel() {
           <OffIcon className="size-6" strokeWidth={1.75} aria-hidden="true" />
         </span>
         <div>
-          <h2 className="text-2xl font-bold">{t.fullTitle}</h2>
+          <h2 className="text-2xl font-bold">{t.title}</h2>
           <p className="mt-1.5 text-[15px] text-esy-text">
             {t.type === 'holiday' ? t.description : 'No sessions are scheduled today — rest and recharge.'}
           </p>
@@ -126,7 +126,7 @@ function TodayPanel() {
   } else {
     body = (
       <div className="space-y-5 px-6 py-6">
-        <h2 className="text-2xl font-bold leading-tight sm:text-[28px]">{t.fullTitle}</h2>
+        <h2 className="text-2xl font-bold leading-tight sm:text-[28px]">{t.title}</h2>
         <dl className="grid grid-cols-[1.7fr_1fr_1fr] gap-4 rounded-2xl border border-esy-border bg-esy-background/60 p-4">
           <Meta icon={Tag} label="Category">{t.category}</Meta>
           <Meta icon={CircleDot} label="Status">{t.isDone ? 'Completed' : 'Today'}</Meta>

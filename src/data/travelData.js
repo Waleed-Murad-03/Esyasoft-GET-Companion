@@ -16,12 +16,12 @@ export const travelAudiences = [
   },
 ]
 
-/** The arrival journey, left to right. */
+/** The arrival journey, left to right. `mapUrl` adds a "View on map" link under the step. */
 export const arrivalJourney = [
   { id: 'home', label: 'Home', detail: 'Wherever you’re joining from' },
   { id: 'arranged', label: 'Travel arranged', detail: 'Coordinated by the programme team' },
-  { id: 'arrival', label: 'Arrival', detail: 'You reach the training centre' },
-  { id: 'gcc', label: 'The GCC', detail: 'Esyasoft Global Capability Centre' },
+  { id: 'arrival', label: 'Arrival', detail: 'You land at the airport', mapUrl: 'https://maps.app.goo.gl/yJNFNHMBpz2RpB8P6' },
+  { id: 'gcc', label: 'The GCC', detail: 'Esyasoft Global Capability Centre', mapUrl: 'https://maps.app.goo.gl/R8szbn2edZHMDSzD8' },
   { id: 'stay', label: 'Accommodation', detail: 'On the same campus' },
   { id: 'begin', label: 'Programme begins', detail: 'Day 1 — Leadership Orientation' },
 ]

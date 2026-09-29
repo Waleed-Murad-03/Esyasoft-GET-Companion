@@ -7,6 +7,7 @@ export const externalLinks = {
   zoho: 'https://people.zoho.com/esyasoftholding/zp',
   zohoAttendanceLeave: null,
   zohoHolidayCalendar: null,
+  laptopPolicy: 'https://people.zoho.com/esyasoftholding/zp#files/orgfile-catId:848683000000272223',
 }
 
 /** Tools listed on the Resources page. */

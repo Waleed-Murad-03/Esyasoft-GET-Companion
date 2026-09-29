@@ -79,15 +79,14 @@ export function ProgressBar({ value, dark = false, className = '' }) {
 
 /** Custom checkbox visual (used inside a <button> or <label>). */
 export function CheckMark({ checked, size = 'md' }) {
-  const dims = size === 'sm' ? 'size-4 rounded-[5px]' : 'size-5 rounded-md'
+  const dims = { sm: 'size-4 rounded-[5px] border', md: 'size-5 rounded-md border', lg: 'size-6 rounded-md border-2' }[size]
+  const unchecked = size === 'lg' ? 'border-esy-green bg-white text-transparent' : 'border-esy-border bg-white text-transparent'
   return (
     <span
-      className={`${dims} flex shrink-0 items-center justify-center border transition ${
-        checked ? 'border-esy-green bg-esy-green text-white' : 'border-esy-border bg-white text-transparent'
-      }`}
+      className={`${dims} flex shrink-0 items-center justify-center transition ${checked ? 'border-esy-green bg-esy-green text-white' : unchecked}`}
       aria-hidden="true"
     >
-      <Check className={size === 'sm' ? 'size-3' : 'size-3.5'} strokeWidth={3} />
+      <Check className={{ sm: 'size-3', md: 'size-3.5', lg: 'size-4' }[size]} strokeWidth={3} />
     </span>
   )
 }

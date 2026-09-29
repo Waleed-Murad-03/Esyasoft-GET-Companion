@@ -10,6 +10,7 @@ export function GuideProvider({ children }) {
   const [guideId, setGuideId] = useLocalStorage('guide', DEFAULT_GUIDE)
   const guide = GUIDES.find((g) => g.id === guideId) || GUIDES.find((g) => g.id === DEFAULT_GUIDE)
   const hasPage = useCallback((path) => guide.pages.includes(pageOf(path)), [guide])
-  const value = useMemo(() => ({ guide, setGuide: setGuideId, hasPage }), [guide, setGuideId, hasPage])
+  const hasSection = useCallback((id) => !guide.hiddenSections?.includes(id), [guide])
+  const value = useMemo(() => ({ guide, setGuide: setGuideId, hasPage, hasSection }), [guide, setGuideId, hasPage, hasSection])
   return <GuideContext.Provider value={value}>{children}</GuideContext.Provider>
 }

@@ -7,12 +7,13 @@ export const placesIntro = {
   subtitle: 'Places to explore around Mangaluru and Udupi',
 }
 
+/** Photos are matched by id in LifeSections.jsx (this file is also read by the chat server, so no image imports here). */
 export const places = [
-  { id: 'maravanthe', name: 'Maravanthe', category: 'Beach', kind: 'beach' },
-  { id: 'panambur', name: 'Panambur', category: 'Beach', kind: 'beach' },
-  { id: 'st-marys', name: 'St. Mary’s Island', category: 'Island', kind: 'island' },
-  { id: 'arbi', name: 'Arbi Waterfall', category: 'Waterfall', kind: 'waterfall' },
-  { id: 'sunset-point', name: 'Evening Sunset Point', category: 'Sunset view', kind: 'sunset' },
+  { id: 'tannirbhavi', name: 'Tannirbhavi Beach', category: 'Beach' },
+  { id: 'kaup', name: 'Kaup Lighthouse', category: 'Lighthouse' },
+  { id: 'st-marys', name: 'St. Mary’s Island', category: 'Island' },
+  { id: 'pilikula', name: 'Pilikula Nisargadhama', category: 'Nature park' },
+  { id: 'kateel', name: 'Kateel Durga Parameshwari Temple', category: 'Temple' },
 ]
 
 /** Getting around: the programme's Saturday bus and autos (three-wheeled auto rickshaws). */

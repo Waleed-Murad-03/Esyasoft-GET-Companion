@@ -35,7 +35,7 @@ Add `?date=YYYY-MM-DD` to any URL to preview a specific day. For example, `/?dat
 | `journeyData.js` | `PROGRAM_START_DATE`, 3 stages, confirmed sessions (keyed by date), holidays. Unlisted weekdays show "Details coming soon". |
 | `onboardingData.js` | Onboarding steps, Day 1, documents & Zoho checklist, check-ins |
 | `travelData.js` | Travel & arrival (India / international) |
-| `contacts.js` | Who to contact. **Add emails and phone numbers here** to activate the buttons. |
+| `contacts.js` | Contacts. **Add emails and phone numbers here** to activate the buttons. |
 | `benefitsData.js` | Salary, Health Insurance, Parents Insurance, NPS |
 | `campusData.js` | GCC facts, gallery captions, welcome kit, company laptop |
 | `placesData.js` | Places to explore nearby, weekend city transport |

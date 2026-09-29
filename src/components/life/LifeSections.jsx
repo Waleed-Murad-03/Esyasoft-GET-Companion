@@ -1,9 +1,14 @@
 import {
-  Building2, Bus, MapPin, Waves, TreePalm, Droplets, Sunset, Coffee, CarTaxiFront, Smartphone, Footprints,
+  Building2, Bus, MapPin, Coffee, CarTaxiFront, Smartphone, Footprints,
 } from 'lucide-react'
 import { dailySchedule, conductRules } from '../../data/guidelinesData'
 import { places, cityTransport } from '../../data/placesData'
 import { IconTile } from '../ui/primitives'
+import tannirbhaviImage from '../../assets/images/places/tannirbhavi-beach.jpg'
+import kaupImage from '../../assets/images/places/kaup-lighthouse.jpg'
+import stMarysImage from '../../assets/images/places/st-marys-island.webp'
+import pilikulaImage from '../../assets/images/places/pilikula.jpg'
+import kateelImage from '../../assets/images/places/kateel-temple.jpg'
 
 /* ─────────────────────────── Daily life ─────────────────────────── */
 const toMinutes = (t) => {
@@ -176,34 +181,31 @@ export function CityTransport() {
   )
 }
 /* ─────────────────────────── Explore nearby ─────────────────────────── */
-const placeIcons = { beach: Waves, island: TreePalm, waterfall: Droplets, sunset: Sunset }
+const placeImages = { tannirbhavi: tannirbhaviImage, kaup: kaupImage, 'st-marys': stMarysImage, pilikula: pilikulaImage, kateel: kateelImage }
 
 export function ExploreNearby() {
   return (
     <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
       {places.map((p, i) => {
-        const Icon = placeIcons[p.kind] || MapPin
-        const dark = i % 2 === 1
         const lastOdd = i === places.length - 1 && places.length % 2 === 1
         return (
           <li
             key={p.id}
-            className={`group relative flex min-h-[200px] flex-col justify-between overflow-hidden rounded-3xl p-5 transition duration-300 hover:-translate-y-1 ${
-              dark ? 'bg-esy-dark text-white' : 'border border-esy-green-light bg-esy-green-pale'
-            } ${lastOdd ? 'col-span-2 md:col-span-1' : ''}`}
+            className={`group relative isolate flex min-h-[240px] flex-col justify-end overflow-hidden rounded-3xl bg-esy-dark p-5 text-white transition duration-300 hover:-translate-y-1 ${
+              lastOdd ? 'col-span-2 md:col-span-1' : ''
+            }`}
           >
-            <span
-              className={`pointer-events-none absolute -right-6 -top-6 size-28 rounded-full transition duration-500 group-hover:scale-110 ${
-                dark ? 'bg-esy-green/20' : 'bg-esy-green/10'
+            <img
+              src={placeImages[p.id]}
+              alt=""
+              loading="lazy"
+              className={`absolute inset-0 -z-10 h-full w-full object-cover transition duration-500 group-hover:scale-[1.05] ${
+                p.id === 'kaup' ? 'object-bottom' : '' /* crops the tourism logo at the top of this photo */
               }`}
-              aria-hidden="true"
             />
-            <span className={`relative flex size-12 items-center justify-center rounded-2xl ${dark ? 'bg-esy-green text-white' : 'bg-white text-esy-green shadow-card'}`}>
-              <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
-            </span>
-            <div className="relative">
-              <p className={`mt-1 text-lg font-bold leading-snug ${dark ? 'text-white' : 'text-esy-dark'}`}>{p.name}</p>
-            </div>
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-esy-dark/90 via-esy-dark/30 to-transparent" />
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-esy-green-accent">{p.category}</p>
+            <p className="mt-1 text-lg font-bold leading-snug text-white">{p.name}</p>
           </li>
         )
       })}

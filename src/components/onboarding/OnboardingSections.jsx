@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import {
-  Home as HomeIcon, Route, MapPinned, Building2, BedDouble, Flag, ArrowRight, Gift, CalendarCheck2, CalendarX2, PartyPopper, Info, ArrowUpRight, Check,
+  Home as HomeIcon, Route, Plane, Building2, BedDouble, Flag, ArrowRight, Gift, CalendarCheck2, CalendarX2, PartyPopper, Info, ArrowUpRight, Check,
 } from 'lucide-react'
 import { arrivalJourney, travelContactIds } from '../../data/travelData'
 import { contacts } from '../../data/contacts'
@@ -12,7 +12,7 @@ import zohoLogo from '../../assets/images/zoho-logo.png'
 import { CheckMark, IconTile } from '../ui/primitives'
 
 /* ─────────────────────────── Travel & arrival ─────────────────────────── */
-const journeyIcons = { home: HomeIcon, arranged: Route, arrival: MapPinned, gcc: Building2, stay: BedDouble, begin: Flag }
+const journeyIcons = { home: HomeIcon, arranged: Route, arrival: Plane, gcc: Building2, stay: BedDouble, begin: Flag }
 
 export function TravelArrival() {
   const travelContacts = contacts.filter((c) => travelContactIds.includes(c.id))
@@ -45,6 +45,16 @@ export function TravelArrival() {
                 <span className="lg:mt-3">
                   <span className="block text-sm font-semibold text-white">{step.label}</span>
                   <span className="mt-0.5 block text-xs text-white/55">{step.detail}</span>
+                  {step.mapUrl && (
+                    <a
+                      href={step.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-esy-green-accent hover:text-white hover:underline"
+                    >
+                      View on map <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </a>
+                  )}
                 </span>
               </li>
             )
@@ -61,7 +71,7 @@ export function TravelArrival() {
           </span>
         </p>
         <Link to="/resources#contacts" className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-esy-green-dark hover:text-esy-green">
-          Who to contact <ArrowRight className="size-4" />
+          Contacts <ArrowRight className="size-4" />
         </Link>
       </div>
     </div>
@@ -107,7 +117,17 @@ export function WelcomeKitAndLaptop() {
         <div className="flex flex-1 items-center justify-center bg-white p-4 sm:p-6">
           <img src={laptopImage} alt="Company laptop with the Esyasoft logo on screen" loading="lazy" className="mx-auto w-full max-w-[340px] mix-blend-multiply" />
         </div>
-        <p className="border-t border-esy-border bg-esy-background/50 px-6 py-4 text-sm font-medium text-esy-charcoal">{companyLaptop.text}</p>
+        <div className="border-t border-esy-border bg-esy-background/50 px-6 py-4 text-sm">
+          <p className="font-medium text-esy-charcoal">{companyLaptop.text}</p>
+          <a
+            href={externalLinks.laptopPolicy}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1.5 inline-flex items-center gap-1 font-semibold text-esy-green-dark underline-offset-2 hover:text-esy-green hover:underline"
+          >
+            Read the rules for using your laptop <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </div>
   )
@@ -133,7 +153,9 @@ export function ZohoPlatform() {
           </div>
         )}
         <div className={`card p-6 ${done ? 'max-lg:hidden lg:invisible' : ''}`} aria-hidden={done || undefined}>
-          <h3 className="text-lg font-bold">Complete your details in Zoho</h3>
+          <h3 className="text-lg font-bold">
+            Complete your details in Zoho <span aria-hidden="true">⚠️</span>
+          </h3>
           <p className="mt-1 text-sm text-esy-text">Provide these through your Zoho onboarding link:</p>
           <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
             {zohoDetails.items.map((item) => (
@@ -148,9 +170,9 @@ export function ZohoPlatform() {
             role="checkbox"
             aria-checked={false}
             onClick={() => toggleTask(zohoDetails.id)}
-            className="mt-6 flex w-full items-center gap-3 rounded-xl border border-esy-border bg-esy-background/60 px-4 py-3 text-left text-[15px] font-semibold text-esy-dark transition hover:border-esy-green/40 hover:bg-esy-green-pale"
+            className="mt-6 flex w-full items-center gap-3 rounded-xl border-2 border-esy-green/40 bg-esy-green-pale/60 px-4 py-3.5 text-left text-[15px] font-semibold text-esy-dark transition hover:border-esy-green hover:bg-esy-green-pale"
           >
-            <CheckMark checked={false} />
+            <CheckMark checked={false} size="lg" />
             {zohoDetails.label}
           </button>
         </div>
@@ -169,19 +191,24 @@ function ZohoPanel() {
     <div className="relative overflow-hidden rounded-2xl bg-esy-dark p-6 text-white">
       <div className="grid-motif pointer-events-none absolute inset-0" />
       <div className="relative flex h-full flex-col">
-        <div className="flex items-center justify-between gap-4">
-          <h3 className="text-lg font-bold text-white">Zoho is also used for</h3>
+        {/* The Zoho button floats top right; the text wraps beside it and continues below. */}
+        <div className="flow-root">
           <a
             href={externalLinks.zoho}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-esy-dark transition hover:shadow-glow"
+            className="float-right mb-2 ml-4 flex items-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-esy-dark transition hover:shadow-glow"
             aria-label="Open Zoho People (opens in a new tab)"
             title="Open Zoho People"
           >
-            <img src={zohoLogo} alt="" className="size-8" />
-            <ArrowUpRight className="size-4" aria-hidden="true" />
+            <img src={zohoLogo} alt="" className="size-12" />
+            <ArrowUpRight className="size-5" aria-hidden="true" />
           </a>
+          <p className="text-[15px] leading-relaxed text-white/85">
+            Zoho People is Esyasoft’s employee platform. Beyond onboarding, you use it every day to mark attendance, apply for leave and check the
+            holiday calendar. It is also where you set your goals and skills, follow your performance reviews, raise travel requests and keep your
+            documents.
+          </p>
         </div>
         <ul className="mt-5 grid grid-cols-3 gap-2.5 lg:mt-auto">
           {uses.map((u) => (

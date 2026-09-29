@@ -2,89 +2,64 @@ import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { LocateFixed } from 'lucide-react'
 import { SectionHeader } from '../components/ui/primitives'
-import { StageCalendar, StageSelector } from '../components/journey/CalendarGrid'
-import DayDetailsDrawer from '../components/journey/DayDetailsDrawer'
+import { JourneyCalendar } from '../components/journey/CalendarGrid'
 import WhatComesNext from '../components/journey/WhatComesNext'
 import { useProgress } from '../context/progress'
-import { journeyStages, stageForDay } from '../data/journeyData'
+
+const scrollToDay = (day) =>
+  requestAnimationFrame(() => document.querySelector(`[data-day="${day}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
 
 export default function Journey() {
   const { journey } = useProgress()
   const [params, setParams] = useSearchParams()
-  const openDay = Number(params.get('day')) || null
-  const selected = openDay ? journey.days.find((d) => d.day === openDay) : null
-
-  const defaultStage = stageForDay(openDay || Math.max(journey.currentDay, 1)).id
-  const [stageId, setStageId] = useState(defaultStage)
+  // The flipped card lives in the URL (?day=N), so links from Home open that day already turned over.
+  const flippedDay = Number(params.get('day')) || null
   const [highlightDay, setHighlightDay] = useState(null)
-  const stage = journeyStages.find((s) => s.id === stageId)
 
-  // Keep the visible stage in sync when a day is opened from elsewhere (e.g. Home).
   useEffect(() => {
-    if (openDay) setStageId(stageForDay(openDay).id)
-  }, [openDay])
+    if (flippedDay) scrollToDay(flippedDay)
+    // Only when arriving on the page; clicks inside the calendar should not scroll.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
-  const select = useCallback(
+  const toggle = useCallback(
     (entry) => {
       const next = new URLSearchParams(params)
-      if (entry) next.set('day', String(entry.day))
-      else next.delete('day')
+      if (entry.day === flippedDay) next.delete('day')
+      else next.set('day', String(entry.day))
       setParams(next, { replace: true, preventScrollReset: true })
     },
-    [params, setParams],
+    [params, setParams, flippedDay],
   )
 
   const jumpToToday = () => {
     const day = journey.todayEntry?.day
     if (!day) return
-    setStageId(stageForDay(day).id)
     setHighlightDay(day)
-    requestAnimationFrame(() =>
-      document.querySelector(`[data-day="${day}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
-    )
+    scrollToDay(day)
     setTimeout(() => setHighlightDay(null), 2200)
   }
 
-  const idx = selected ? selected.day - 1 : -1
-
   return (
-    <>
-      <div className="container-page py-12">
-        <SectionHeader
-          title="Your 90-day journey"
-          action={
-            journey.todayEntry && (
-              <button type="button" onClick={jumpToToday} className="btn-secondary">
-                <LocateFixed className="size-4" /> Jump to today
-              </button>
-            )
-          }
-        />        <StageSelector
-          selected={stageId}
-          onSelect={setStageId}
-          currentDay={journey.currentDay}
-          phase={journey.phase}
-        />
+    <div className="container-page py-12">
+      <SectionHeader
+        title="Your 90-day journey"
+        action={
+          journey.todayEntry && (
+            <button type="button" onClick={jumpToToday} className="btn-secondary">
+              <LocateFixed className="size-4" /> Jump to today
+            </button>
+          )
+        }
+      />
 
-        <div key={stageId} className="mt-8 animate-fade-in">
-          <StageCalendar days={journey.days} stage={stage} onSelect={select} highlightDay={highlightDay} />
-        </div>
-
-        <div className="mt-16">
-          <WhatComesNext />
-        </div>
+      <div className="mt-8">
+        <JourneyCalendar days={journey.days} flippedDay={flippedDay} onToggle={toggle} highlightDay={highlightDay} />
       </div>
 
-      {selected && (
-        <DayDetailsDrawer
-          entry={selected}
-          onClose={() => select(null)}
-          hasPrev={idx > 0}
-          hasNext={idx < journey.days.length - 1}
-          onPrev={() => select(journey.days[idx - 1])}
-          onNext={() => select(journey.days[idx + 1])}
-        />
-      )}
-    </>
+      <div className="mt-16">
+        <WhatComesNext />
+      </div>
+    </div>
   )
 }

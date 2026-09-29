@@ -29,7 +29,7 @@ export function Benefits() {
   )
 }
 
-/* ─────────────────────────── Who to contact ─────────────────────────── */
+/* ─────────────────────────── Contacts ─────────────────────────── */
 const areaIcon = (area) => (area.startsWith('Travel') ? Plane : ShieldCheck)
 
 function ContactAction({ kind, value }) {

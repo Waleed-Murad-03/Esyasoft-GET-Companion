@@ -25,14 +25,13 @@ export const journeyStages = [
 
 /**
  * Confirmed programme content, keyed by ISO date.
- * Fields: shortTitle (2–3 words for the tile), fullTitle, category, speakers[], description, prep[], type ('session' | 'event')
+ * Fields: title, category, speakers[], description, prep[], type ('session' | 'event')
  * prep items can be strings or in-app links: { label, to }
  */
 export const programmeSessions = {
   '2026-09-07': {
     type: 'event',
-    shortTitle: 'Leadership Orientation',
-    fullTitle: 'Welcome & Leadership Orientation',
+    title: 'Welcome & Leadership Orientation',
     category: 'Leadership Orientation',
     speakers: [],
     description:
@@ -44,8 +43,7 @@ export const programmeSessions = {
   },
   '2026-09-08': {
     type: 'event',
-    shortTitle: 'HR & Culture',
-    fullTitle: 'HR & Culture Orientation',
+    title: 'HR & Culture Orientation',
     category: 'HR & Culture Orientation',
     speakers: [],
     description:
@@ -57,8 +55,7 @@ export const programmeSessions = {
   },
   '2026-09-09': {
     type: 'session',
-    shortTitle: 'Project Delivery',
-    fullTitle: 'Project Delivery Excellence',
+    title: 'Project Delivery Excellence',
     category: 'Business Capability Development',
     speakers: ['Deependra', 'Sachin'],
     description:
@@ -67,8 +64,7 @@ export const programmeSessions = {
   },
   '2026-09-10': {
     type: 'session',
-    shortTitle: 'Smart Metering',
-    fullTitle: 'Smart Meter & Data Acquisition',
+    title: 'Smart Meter & Data Acquisition',
     category: 'Domain Foundation',
     speakers: ['Rohit Patki'],
     description: 'An introduction to smart meters and how data is acquired from field devices and brought into utility systems.',
@@ -76,8 +72,7 @@ export const programmeSessions = {
   },
   '2026-09-11': {
     type: 'session',
-    shortTitle: 'MDMS & Data',
-    fullTitle: 'MDMS & Data Intelligence',
+    title: 'MDMS & Data Intelligence',
     category: 'Domain Foundation',
     speakers: ['Amit Kulkarni', 'Pranav Kashyap'],
     description: 'Meter Data Management Systems (MDMS) and how utility data is processed, managed and turned into intelligence.',
@@ -85,8 +80,7 @@ export const programmeSessions = {
   },
   '2026-09-15': {
     type: 'session',
-    shortTitle: 'Meters Portfolio',
-    fullTitle: 'Smart Meters Portfolio',
+    title: 'Smart Meters Portfolio',
     category: 'Domain Foundation',
     speakers: ['Anupam Das'],
     description: 'An overview of the smart meter portfolio and how it fits into utility solutions.',
@@ -94,8 +88,7 @@ export const programmeSessions = {
   },
   '2026-09-16': {
     type: 'session',
-    shortTitle: 'POSH & Soft Skills',
-    fullTitle: 'POSH & Soft Skills — Part 1',
+    title: 'POSH & Soft Skills — Part 1',
     category: 'Business Capability Development',
     speakers: ['Vinol and Team'],
     description:
@@ -104,8 +97,7 @@ export const programmeSessions = {
   },
   '2026-09-18': {
     type: 'session',
-    shortTitle: 'PM & Agile',
-    fullTitle: 'Project Management & Agile Practices',
+    title: 'Project Management & Agile Practices',
     category: 'Business Capability Development',
     speakers: ['Gopinath Arunachalam', 'Ankit Shrivastava'],
     description: 'Project management fundamentals and Agile ways of working — planning, collaboration and iterative delivery.',
@@ -113,8 +105,7 @@ export const programmeSessions = {
   },
   '2026-09-21': {
     type: 'session',
-    shortTitle: 'BESS & Comms',
-    fullTitle: 'BESS & Communication Tech',
+    title: 'BESS & Communication Tech',
     category: 'Domain Foundation',
     speakers: ['Alfred Manohar', 'Kassem Abdallah', 'Saurabh Kumar', 'Dushyant Singh'],
     description: 'Battery Energy Storage Systems (BESS) and the communication technologies that connect energy assets.',
@@ -122,8 +113,7 @@ export const programmeSessions = {
   },
   '2026-09-22': {
     type: 'session',
-    shortTitle: 'EV Charging',
-    fullTitle: 'EV Charging & CPMS',
+    title: 'EV Charging & CPMS',
     category: 'Domain Foundation',
     speakers: ['Ashwin Gautham', 'Kartik Kumar'],
     description: 'EV charging infrastructure and Charge Point Management Systems (CPMS).',
@@ -131,8 +121,7 @@ export const programmeSessions = {
   },
   '2026-09-23': {
     type: 'session',
-    shortTitle: 'Gas Distribution',
-    fullTitle: 'Gas Distribution Network',
+    title: 'Gas Distribution Network',
     category: 'Domain Foundation',
     speakers: ['Amit Golhani'],
     description: 'An introduction to gas distribution networks and how digital solutions support them.',
@@ -187,14 +176,13 @@ export const journeyDays = Array.from({ length: PROGRAM_TOTAL_DAYS }, (_, i) => 
 
   const holiday = holidays[date]
   if (holiday)
-    return { ...base, type: 'holiday', shortTitle: holiday.name, fullTitle: holiday.name, category: 'Holiday', description: holiday.description }
+    return { ...base, type: 'holiday', title: holiday.name, category: 'Holiday', description: holiday.description }
 
   if (wd === 0 || wd === 6)
     return {
       ...base,
       type: 'weekend',
-      shortTitle: 'Weekend',
-      fullTitle: 'Weekend',
+      title: 'Weekend',
       category: 'Weekend / Off',
       description:
         'Saturdays and Sundays are normally off. If a specific programme activity is scheduled, it will be communicated in advance.',
@@ -204,8 +192,7 @@ export const journeyDays = Array.from({ length: PROGRAM_TOTAL_DAYS }, (_, i) => 
     ...base,
     type: 'session',
     contentPending: true,
-    shortTitle: 'Details soon',
-    fullTitle: 'Programme details to be confirmed',
+    title: 'Details coming soon',
     category: 'To be confirmed',
     description: 'Programme details for this day will be updated soon by the Training Team.',
   }

@@ -1,5 +1,5 @@
 /**
- * Who to contact — from the official contact reference.
+ * Contacts — from the official contact reference.
  * The reference shows Email / Call actions but not the addresses or numbers themselves.
  * Paste the real values into `email` / `phone` to activate the buttons.
  */

@@ -3,6 +3,7 @@ import { Briefcase, GraduationCap } from 'lucide-react'
 /**
  * The guides offered by the navbar switcher.
  * `pages` lists the top-level routes each guide shows; any other page redirects to Home.
+ * `hiddenSections` lists section ids (e.g. "travel") hidden inside those pages.
  */
 export const GUIDES = [
   {
@@ -20,6 +21,7 @@ export const GUIDES = [
     icon: Briefcase,
     description: 'Onboarding, the business and resources',
     pages: ['/', '/onboarding', '/learn', '/resources'],
+    hiddenSections: ['travel', 'journey-lead'],
   },
 ]
 

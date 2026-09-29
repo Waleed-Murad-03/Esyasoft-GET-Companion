@@ -23,9 +23,9 @@ export const dressCode = [
 ]
 
 export const conductRules = [
-  { id: 'sign-out', icon: LogOut, title: 'Sign out whenever you leave the building', text: 'Follow the required sign-out process whenever you leave the building.' },
+  { id: 'sign-out', icon: LogOut, title: 'Sign out when you leave the building', text: 'Follow the required sign-out process whenever you leave the building.' },
   { id: 'return', icon: MoonStar, title: 'Be back on campus by 10:00 PM', text: 'Return according to programme / campus instructions.' },
-  { id: 'overnight', icon: BedDouble, title: 'Staying out overnight? Tell your manager early', text: 'Inform your designated manager as early as possible.' },
+  { id: 'overnight', icon: BedDouble, title: 'Stay out overnight? Notify in advance', text: 'Inform your designated manager as early as possible.' },
   { id: 'alcohol', icon: Wine, title: 'No alcohol on campus', text: 'Alcohol is not permitted within the campus.' },
   { id: 'dress', icon: Shirt, title: 'Business casual dress code', text: 'Neat, professional everyday wear.' },
 ]

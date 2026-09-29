@@ -3,8 +3,10 @@ import {
   CareerPaths, TechnologyLandscape, Verticals,
 } from '../components/learn/LearnSections'
 import LocationsMap from '../components/learn/LocationsMap'
+import { useGuide } from '../context/guide'
 
 export default function LearnWork() {
+  const { hasSection } = useGuide()
   return (
     <>
       <div className="container-page space-y-20 py-12">
@@ -26,10 +28,12 @@ export default function LearnWork() {
           <TechnologyLandscape />
         </section>
 
-        <section id="journey-lead" aria-labelledby="lead-title">
-          <SectionHeader title={<span id="lead-title">Where could your journey lead?</span>} />
-          <CareerPaths />
-        </section>
+        {hasSection('journey-lead') && (
+          <section id="journey-lead" aria-labelledby="lead-title">
+            <SectionHeader title={<span id="lead-title">Where could your journey lead?</span>} />
+            <CareerPaths />
+          </section>
+        )}
       </div>
     </>
   )

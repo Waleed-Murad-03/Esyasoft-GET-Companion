@@ -11,7 +11,7 @@ export default function Resources() {
         </section>
 
         <section id="contacts" aria-labelledby="contacts-title">
-          <SectionHeader title={<span id="contacts-title">Who to contact</span>} />
+          <SectionHeader title={<span id="contacts-title">Contacts</span>} />
           <WhoToContact />
         </section>
       </div>

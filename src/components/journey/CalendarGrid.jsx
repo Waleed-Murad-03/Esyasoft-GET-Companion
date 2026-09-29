@@ -1,6 +1,4 @@
-import { MapPin } from 'lucide-react'
 import DayCard from './DayCard'
-import { journeyStages } from '../../data/journeyData'
 import { formatShort, parseISO } from '../../lib/dates'
 import { LEGEND } from './status'
 
@@ -22,60 +20,14 @@ export function Legend() {
   )
 }
 
-/** Segmented control for the three 30-day stages. */
-export function StageSelector({ selected, onSelect, currentDay, phase }) {
-  return (
-    <div role="tablist" aria-label="Journey stages" className="grid gap-3 md:grid-cols-3">
-      {journeyStages.map((stage) => {
-        const isSelected = selected === stage.id
-        const isCurrent = phase === 'during' && currentDay >= stage.from && currentDay <= stage.to
-        return (
-          <button
-            key={stage.id}
-            type="button"
-            role="tab"
-            aria-selected={isSelected}
-            aria-controls="stage-panel"
-            onClick={() => onSelect(stage.id)}
-            className={`group relative overflow-hidden rounded-2xl border p-5 text-left transition duration-200 ${
-              isSelected
-                ? 'border-esy-dark bg-esy-dark text-white shadow-lift'
-                : 'border-esy-border bg-white hover:-translate-y-0.5 hover:border-esy-green/40 hover:shadow-lift'
-            }`}
-          >
-            {isSelected && <span className="grid-motif pointer-events-none absolute inset-0" aria-hidden="true" />}
-            <div className="relative flex items-start justify-between gap-3">
-              <div>
-                <p className={`text-xs font-semibold tabular-nums ${isSelected ? 'text-white/60' : 'text-esy-muted'}`}>
-                  Days {stage.from}–{stage.to}
-                </p>
-                <p className={`mt-1 text-lg font-extrabold uppercase tracking-wide ${isSelected ? 'text-white' : 'text-esy-dark'}`}>
-                  {stage.label}
-                </p>
-              </div>
-              {isCurrent && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-esy-green px-2 py-0.5 text-[11px] font-semibold text-white">
-                  <MapPin className="size-3" aria-hidden="true" /> You are here
-                </span>
-              )}
-            </div>
-            <p className={`relative mt-2 text-[13px] leading-snug ${isSelected ? 'text-white/70' : 'text-esy-text'}`}>{stage.description}</p>
-          </button>
-        )
-      })}
-    </div>
-  )
-}
-
 /**
- * Calendar for one stage: rows are real Mon–Sun weeks, so weekdays line up.
- * Blank cells pad weeks that start/end outside the stage (desktop only).
+ * Calendar for the whole programme: rows are real Mon–Sun weeks, so weekdays line up.
+ * Blank cells pad weeks that start/end outside the programme (desktop only).
  */
-export function StageCalendar({ days, stage, onSelect, highlightDay }) {
-  const stageDays = days.filter((d) => d.day >= stage.from && d.day <= stage.to)
+export function JourneyCalendar({ days, flippedDay, onToggle, highlightDay }) {
   const weeks = []
   let current = []
-  stageDays.forEach((d, i) => {
+  days.forEach((d, i) => {
     if (i === 0) for (let k = 0; k < mondayIndex(d.date); k++) current.push(null)
     current.push(d)
     if (mondayIndex(d.date) === 6) {
@@ -86,7 +38,7 @@ export function StageCalendar({ days, stage, onSelect, highlightDay }) {
   if (current.length) weeks.push(current)
 
   return (
-    <div id="stage-panel" role="tabpanel" className="space-y-7">
+    <div className="space-y-7">
       <div className="hidden grid-cols-[104px_repeat(7,minmax(0,1fr))] gap-2.5 lg:grid" aria-hidden="true">
         <span />
         {WEEKDAYS.map((w) => (
@@ -124,7 +76,7 @@ export function StageCalendar({ days, stage, onSelect, highlightDay }) {
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
               {week.map((d, i) =>
                 d ? (
-                  <DayCard key={d.day} entry={d} onSelect={onSelect} highlight={highlightDay === d.day} />
+                  <DayCard key={d.day} entry={d} flipped={flippedDay === d.day} onToggle={onToggle} highlight={highlightDay === d.day} />
                 ) : (
                   <span key={`pad-${i}`} className="hidden rounded-2xl border border-dashed border-esy-border/60 lg:block" aria-hidden="true" />
                 ),

@@ -35,7 +35,7 @@ export async function loadKnowledge() {
   const days = journey.journeyDays
   const confirmedDays = days
     .filter((d) => !d.contentPending && d.type !== 'weekend')
-    .map((d) => ({ day: d.day, date: d.date, title: d.fullTitle, type: d.type, category: d.category, speakers: d.speakers, description: d.description }))
+    .map((d) => ({ day: d.day, date: d.date, title: d.title, type: d.type, category: d.category, speakers: d.speakers, description: d.description }))
 
   cached = clean({
     programme: {
@@ -89,7 +89,7 @@ export async function todayContext(todayISO) {
     date: todayISO,
     programmeDay: entry.day,
     stage: entry.stage,
-    title: entry.contentPending ? 'Programme details to be confirmed' : entry.fullTitle,
+    title: entry.contentPending ? 'Programme details to be confirmed' : entry.title,
     type: entry.type,
     speakers: entry.speakers,
   }

@@ -40,36 +40,39 @@ const SITE_MAP = [
     label: 'Resources',
     sections: [
       { id: 'benefits', label: 'Benefits' },
-      { id: 'contacts', label: 'Who to contact' },
+      { id: 'contacts', label: 'Contacts' },
     ],
   },
 ]
 
 export default function Footer() {
-  const { hasPage } = useGuide()
+  const { hasPage, hasSection } = useGuide()
   return (
     <footer className="relative mt-24 overflow-hidden bg-esy-dark text-white/70">
       <div className="grid-motif pointer-events-none absolute inset-0 opacity-60" />
       <div className="container-page relative pt-14 pb-6">
         <nav aria-label="Site map" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
-          {SITE_MAP.filter((page) => hasPage(page.to)).map((page) => (
-            <div key={page.to}>
-              <Link to={page.to} className="text-sm font-semibold text-white transition hover:text-esy-green-accent">
-                {page.label}
-              </Link>
-              {page.sections.length > 0 && (
-                <ul className="mt-3 space-y-2 text-sm">
-                  {page.sections.map((s) => (
-                    <li key={s.id}>
-                      <Link to={`${page.to}#${s.id}`} className="transition hover:text-esy-green-accent">
-                        {s.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
+          {SITE_MAP.filter((page) => hasPage(page.to)).map((page) => {
+            const sections = page.sections.filter((s) => hasSection(s.id))
+            return (
+              <div key={page.to}>
+                <Link to={page.to} className="text-sm font-semibold text-white transition hover:text-esy-green-accent">
+                  {page.label}
+                </Link>
+                {sections.length > 0 && (
+                  <ul className="mt-3 space-y-2 text-sm">
+                    {sections.map((s) => (
+                      <li key={s.id}>
+                        <Link to={`${page.to}#${s.id}`} className="transition hover:text-esy-green-accent">
+                          {s.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )
+          })}
         </nav>
       </div>
       <div className="relative border-t border-white/10">

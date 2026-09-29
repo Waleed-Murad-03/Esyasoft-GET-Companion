@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, BookOpen, ClipboardList } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import HeroDashboard from '../components/home/HeroDashboard'
 import { useGuide } from '../context/guide'
 import { externalLinks } from '../data/links'
@@ -7,6 +7,7 @@ import { gallery, gccImage, welcomeKitImage } from '../data/accommodationData'
 import zohoLogo from '../assets/images/zoho-logo.png'
 import verticalsImage from '../assets/images/vertical-smart-utility.jpg'
 import technologyImage from '../assets/images/vertical-software-ai.jpg'
+import tannirbhaviImage from '../assets/images/places/tannirbhavi-beach.jpg'
 
 const img = (id) => gallery.find((g) => g.id === id).src
 
@@ -45,11 +46,7 @@ function Shortcut({ item }) {
       <div className="p-4">
         <p className="flex items-center justify-between gap-2 text-[15px] font-semibold text-esy-dark">
           {title}
-          {href ? (
-            <ArrowUpRight className="size-4 shrink-0 text-esy-muted transition group-hover:text-esy-green" />
-          ) : (
-            <ArrowRight className="size-4 shrink-0 text-esy-muted transition group-hover:translate-x-0.5 group-hover:text-esy-green" />
-          )}
+          <ArrowRight className="size-4 shrink-0 text-esy-muted transition group-hover:translate-x-0.5 group-hover:text-esy-green" />
         </p>
         <p className="mt-1 text-xs text-esy-text">{text}</p>
       </div>
@@ -81,14 +78,6 @@ function EmployeeHero() {
           Welcome to <span className="text-esy-green-accent">Esyasoft</span>
         </h1>
         <p className="mt-3 max-w-lg text-base leading-relaxed text-white/75">Everything you need to get started: onboarding, the business and who to contact.</p>
-        <div className="mt-7 flex flex-wrap items-center gap-3">
-          <Link to="/onboarding" className="btn-primary">
-            <ClipboardList className="size-4" /> Start onboarding
-          </Link>
-          <Link to="/learn" className="btn-ghost-light">
-            <BookOpen className="size-4" /> Explore the business
-          </Link>
-        </div>
       </div>
     </section>
   )
@@ -98,7 +87,7 @@ const shortcuts = [
   { id: 'zoho', href: externalLinks.zoho, visual: ZohoVisual, title: 'Zoho', text: 'Profile, attendance and leave.' },
   { id: 'calendar', to: '/journey', visual: CalendarVisual, title: 'Calendar', text: 'Your first 90 days, day by day.' },
   { id: 'gcc', to: '/life#gcc', image: img('bedroom'), title: 'Campus & accommodation', text: 'Real photos of where you’ll stay.' },
-  { id: 'nearby', to: '/life#explore-nearby', image: img('recreation'), title: 'Explore nearby', text: 'City transport and places to visit.' },
+  { id: 'nearby', to: '/life#explore-nearby', image: tannirbhaviImage, title: 'Explore nearby', text: 'City transport and places to visit.' },
   { id: 'welcome-kit', to: '/onboarding#welcome-kit', image: welcomeKitImage, title: 'Welcome kit', text: 'Your T-shirt, laptop and more.' },
   { id: 'verticals', to: '/learn#verticals', image: verticalsImage, title: 'Business verticals', text: 'What Esyasoft builds and for whom.' },
   { id: 'technology', to: '/learn#technology', image: technologyImage, title: 'Technology stack', text: 'The tools and platforms you’ll work with.' },
