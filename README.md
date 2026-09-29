@@ -44,4 +44,4 @@ Add `?date=YYYY-MM-DD` to any URL to preview a specific day. For example, `/?dat
 | `companyData.js` / `technologyData.js` | Verticals, impact, learning journey, technology landscape |
 | `links.js` | Zoho links (`null` shows "Link to be configured") and quick actions |
 
-To add Days 31–90 content, add entries to `programmeSessions` in `journeyData.js` using the date as the key. The UI and the assistant pick them up automatically..
+To add Days 31–90 content, add entries to `programmeSessions` in `journeyData.js` using the date as the key. The UI and the assistant pick them up automatically.
