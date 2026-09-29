@@ -8,12 +8,14 @@ export const placesIntro = {
 }
 
 /** Photos are matched by id in LifeSections.jsx (this file is also read by the chat server, so no image imports here). */
+const mapsSearch = (query) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+
 export const places = [
-  { id: 'tannirbhavi', name: 'Tannirbhavi Beach', category: 'Beach' },
-  { id: 'kaup', name: 'Kaup Lighthouse', category: 'Lighthouse' },
-  { id: 'st-marys', name: 'St. Mary’s Island', category: 'Island' },
-  { id: 'pilikula', name: 'Pilikula Nisargadhama', category: 'Nature park' },
-  { id: 'kateel', name: 'Kateel Durga Parameshwari Temple', category: 'Temple' },
+  { id: 'tannirbhavi', name: 'Tannirbhavi Beach', category: 'Beach', maps: mapsSearch('Tannirbhavi Beach, Mangaluru') },
+  { id: 'kaup', name: 'Kaup Lighthouse', category: 'Lighthouse', maps: mapsSearch('Kaup Lighthouse, Kaup, Udupi') },
+  { id: 'st-marys', name: 'St. Mary’s Island', category: 'Island', maps: mapsSearch("St. Mary's Island, Malpe, Udupi") },
+  { id: 'pilikula', name: 'Pilikula Nisargadhama', category: 'Nature park', maps: mapsSearch('Pilikula Nisargadhama, Mangaluru') },
+  { id: 'kateel', name: 'Kateel Durga Parameshwari Temple', category: 'Temple', maps: mapsSearch('Sri Durga Parameshwari Temple, Kateel') },
 ]
 
 /** Getting around: the programme's Saturday bus and autos (three-wheeled auto rickshaws). */

@@ -1,5 +1,5 @@
 import {
-  Building2, Bus, MapPin, Coffee, CarTaxiFront, Smartphone, Footprints,
+  Building2, Bus, MapPin, Coffee, CarTaxiFront, Smartphone, Footprints, ArrowUpRight,
 } from 'lucide-react'
 import { dailySchedule, conductRules } from '../../data/guidelinesData'
 import { places, cityTransport } from '../../data/placesData'
@@ -189,23 +189,31 @@ export function ExploreNearby() {
       {places.map((p, i) => {
         const lastOdd = i === places.length - 1 && places.length % 2 === 1
         return (
-          <li
-            key={p.id}
-            className={`group relative isolate flex min-h-[240px] flex-col justify-end overflow-hidden rounded-3xl bg-esy-dark p-5 text-white transition duration-300 hover:-translate-y-1 ${
-              lastOdd ? 'col-span-2 md:col-span-1' : ''
-            }`}
-          >
-            <img
-              src={placeImages[p.id]}
-              alt=""
-              loading="lazy"
-              className={`absolute inset-0 -z-10 h-full w-full object-cover transition duration-500 group-hover:scale-[1.05] ${
-                p.id === 'kaup' ? 'object-bottom' : '' /* crops the tourism logo at the top of this photo */
-              }`}
-            />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-esy-dark/90 via-esy-dark/30 to-transparent" />
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-esy-green-accent">{p.category}</p>
-            <p className="mt-1 text-lg font-bold leading-snug text-white">{p.name}</p>
+          <li key={p.id} className={lastOdd ? 'col-span-2 md:col-span-1' : ''}>
+            <a
+              href={p.maps}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${p.name} on Google Maps (opens in a new tab)`}
+              className="group relative isolate flex h-full min-h-[240px] flex-col justify-end overflow-hidden rounded-3xl bg-esy-dark p-5 text-white transition duration-300 hover:-translate-y-1 focus-visible:outline-offset-2"
+            >
+              <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm transition group-hover:bg-esy-green">
+                <MapPin className="size-3.5" aria-hidden="true" />
+                Maps
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </span>
+              <img
+                src={placeImages[p.id]}
+                alt=""
+                loading="lazy"
+                className={`absolute inset-0 -z-10 h-full w-full object-cover transition duration-500 group-hover:scale-[1.05] ${
+                  p.id === 'kaup' ? 'object-bottom' : '' /* crops the tourism logo at the top of this photo */
+                }`}
+              />
+              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-esy-dark/90 via-esy-dark/30 to-transparent" />
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-esy-green-accent">{p.category}</p>
+              <p className="mt-1 text-lg font-bold leading-snug text-white">{p.name}</p>
+            </a>
           </li>
         )
       })}

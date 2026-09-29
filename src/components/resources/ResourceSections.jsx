@@ -1,21 +1,20 @@
 import {
-  HeartPulse, Users, PiggyBank, Wallet, Mail, Phone, Plane, ShieldCheck, Info,
+  HeartPulse, Users, PiggyBank, Mail, Phone, Plane, ShieldCheck, Info,
   BookOpen, LifeBuoy, GraduationCap, Laptop, ArrowUpRight,
 } from 'lucide-react'
-import { salary, protectionBenefits } from '../../data/benefitsData'
+import { protectionBenefits } from '../../data/benefitsData'
 import { contacts } from '../../data/contacts'
 import { policyDocs } from '../../data/links'
 import { IconTile } from '../ui/primitives'
 
 /* ─────────────────────────── Benefits ─────────────────────────── */
-const benefitIcons = { salary: Wallet, health: HeartPulse, parents: Users, nps: PiggyBank }
-const benefits = [{ id: 'salary', ...salary }, ...protectionBenefits]
+const benefitIcons = { health: HeartPulse, parents: Users, nps: PiggyBank }
 
 export function Benefits() {
   return (
     <div>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {benefits.map((b) => (
+      <ul className="grid gap-4 md:grid-cols-3">
+        {protectionBenefits.map((b) => (
           <li key={b.id} className="card card-hover flex flex-col p-6">
             <div className="flex min-h-14 items-center gap-3.5">
               <IconTile icon={benefitIcons[b.id]} tone="solid" size="lg" />
