@@ -1,6 +1,10 @@
-import { HeartPulse, Users, PiggyBank, Wallet, Mail, Phone, Plane, ShieldCheck, Info } from 'lucide-react'
+import {
+  HeartPulse, Users, PiggyBank, Wallet, Mail, Phone, Plane, ShieldCheck, Info,
+  BookOpen, LifeBuoy, GraduationCap, Laptop, ArrowUpRight,
+} from 'lucide-react'
 import { salary, protectionBenefits } from '../../data/benefitsData'
 import { contacts } from '../../data/contacts'
+import { policyDocs } from '../../data/links'
 import { IconTile } from '../ui/primitives'
 
 /* ─────────────────────────── Benefits ─────────────────────────── */
@@ -26,6 +30,40 @@ export function Benefits() {
         Coverage amounts, policy terms and eligibility are shared by HR.
       </p>
     </div>
+  )
+}
+
+/* ─────────────────────────── Policies & documents ─────────────────────────── */
+const docIcons = { 'hr-manual': BookOpen, medical: HeartPulse, 'zoho-how-to': LifeBuoy, learning: GraduationCap, laptop: Laptop }
+
+export function PolicyDocs() {
+  return (
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {policyDocs.map((d) => (
+        <li key={d.id}>
+          <a
+            href={d.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${d.label} (opens in Zoho, new tab)`}
+            className="card card-hover group flex h-full flex-col p-5 hover:border-esy-green/50"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <IconTile icon={docIcons[d.id]} />
+              <ArrowUpRight
+                className="size-5 text-esy-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-esy-green"
+                aria-hidden="true"
+              />
+            </div>
+            <h3 className="mt-4 font-bold leading-snug text-esy-dark">{d.label}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-esy-text">{d.description}</p>
+            <span className="mt-auto pt-4 text-sm font-semibold text-esy-green-dark underline-offset-2 group-hover:text-esy-green group-hover:underline">
+              Open in Zoho
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
   )
 }
 

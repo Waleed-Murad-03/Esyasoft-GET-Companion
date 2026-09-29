@@ -1,5 +1,5 @@
 import { SectionHeader } from '../components/ui/primitives'
-import { Benefits, WhoToContact } from '../components/resources/ResourceSections'
+import { Benefits, PolicyDocs, WhoToContact } from '../components/resources/ResourceSections'
 
 export default function Resources() {
   return (
@@ -8,6 +8,11 @@ export default function Resources() {
         <section id="benefits" aria-labelledby="benefits-title">
           <SectionHeader title={<span id="benefits-title">Benefits</span>} />
           <Benefits />
+        </section>
+
+        <section id="policies" aria-labelledby="policies-title">
+          <SectionHeader title={<span id="policies-title">Policies &amp; documents</span>} />
+          <PolicyDocs />
         </section>
 
         <section id="contacts" aria-labelledby="contacts-title">

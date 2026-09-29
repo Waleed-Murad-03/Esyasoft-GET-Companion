@@ -40,6 +40,7 @@ const SITE_MAP = [
     label: 'Resources',
     sections: [
       { id: 'benefits', label: 'Benefits' },
+      { id: 'policies', label: 'Policies & documents' },
       { id: 'contacts', label: 'Contacts' },
     ],
   },
